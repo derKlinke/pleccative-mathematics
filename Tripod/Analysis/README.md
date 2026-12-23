@@ -31,5 +31,6 @@
 - [Hausdorff dimension](ZeroDimension.lean) uses the same prefix bound to prove that the zero set has vanishing Hausdorff measure in every positive dimension, including ordinary length.
 - [Order](ZeroOrder.lean) identifies the extreme zero radii by the first differing Taylor sign. Their codes are repetitions of `001` and `010`.
 - [Equations](ZeroEquations.lean) expresses the two endpoints using the same cubic root of unity as the unit evaluation. The itinerary consisting entirely of switches leads to `2t + exp(-t) = 2`.
+- [An exact zero](PiOverFour.lean) sums the signed terms for the alternating code `0101…` to obtain `1 − cos t + sin t`. This gives the radius π/4 on both nonidentity rays.
 - [Bounds](ZeroBounds.lean) certifies the three numerical enclosures using rational arithmetic and a Taylor remainder.
 - [Extremal words](ExtremalWords.lean) constructs the left and right endpoints for any admissible prefix. [Zero gaps](ZeroGaps.lean) proves the bounds behind the three magnifications in the paper.

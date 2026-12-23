@@ -24,6 +24,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Which derivatives agree at a shared face? | [Orthants](Tripod/Analysis/Chambers.lean) and [Jacobians](Tripod/Analysis/Jacobians.lean) |
 | How does the exponential act on the three units? | [Ordered series](Tripod/Analysis/Series.lean) and [exact values](Tripod/Analysis/UnitExponential.lean) |
 | How can an exponential have uncountably many zeros? | [Coding theorem](Tripod/Analysis/Decode.lean) and [Cantor set](Tripod/Analysis/CantorZeros.lean) |
+| Why does the exponential vanish at radius π/4? | [The alternating itinerary](Tripod/Analysis/PiOverFour.lean) |
 | Where are the first and last zeros in (0, 1)? | [Equations](Tripod/Analysis/ZeroEquations.lean) and [certified intervals](Tripod/Analysis/ZeroBounds.lean) |
 | How much of the interval do the zeros occupy? | [Hausdorff dimension zero](Tripod/Analysis/ZeroDimension.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |

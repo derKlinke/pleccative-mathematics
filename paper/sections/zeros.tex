@@ -134,6 +134,22 @@ The error estimate \eqref{eq:small-tail} and monotonicity give the stated interv
 \end{proof}
 \lean{codePolynomial, polynomial_error, bracket_root, first_zero_bounds, switch_zero_bounds, last_zero_bounds, zero_interval}%
 
+\begin{cor}[An exact zero]\label{cor:pi}
+The alternating itinerary $\overline{01}$ has radius $\pi/4$. In particular
+\[
+ \EP([1,\pi/4])=\EP([2,\pi/4])=o .
+\]
+\end{cor}
+\begin{proof}
+For this code $\varepsilon_k\varepsilon_{k+1}=-1$, so $\sigma_{k+2}=-\sigma_k$ and the signs repeat $(1,-1,-1,1)$. Equivalently $\sigma_k=\operatorname{Re}((1+\mathrm i)\mathrm i^k)$. Taking real parts in the Taylor series of $(1+\mathrm i)e^{\mathrm i t}$ gives
+\[
+ G_{\overline{01}}(t)=t+\frac{t^2}{2!}-\frac{t^3}{3!}-\frac{t^4}{4!}
+    +\frac{t^5}{5!}+\cdots=1-\cos t+\sin t .
+\]
+At $\pi/4\in(0,1)$ the sine and cosine agree. Theorem~\ref{thm:zeros} identifies the root and its itinerary.
+\end{proof}
+\lean{alternatingCode, alternating_admissible, alternating_pair, alternating_sign, trigTerm, trig_sum, alternating_term, alternating_value, pi_over_four_root, pi_over_four_zero, pi_over_four_code}%
+
 \subsection{Locating the gaps}
 For an admissible finite prefix $w$ let $Z_w$ be the set of zeros whose itineraries start with $w$. Let $I_w$ be the smallest closed interval containing $Z_w$.
 \begin{cor}[Extremes of a prefix]\label{cor:prefix}

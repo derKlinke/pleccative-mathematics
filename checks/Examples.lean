@@ -242,3 +242,12 @@ example (t : ℝ) (ht : t ∈ Set.Icc (0.768374256:ℝ) 0.785393117) : t ∉ uni
   rw [unitZeros_symmetry]
   intro h
   exact (zero_gap h).elim (not_lt_of_ge ht.1) (not_lt_of_ge ht.2)
+
+example : expP (branch 1 (Real.pi / 4)) = O := pi_over_four_zero.1
+
+example : expP (branch 2 (Real.pi / 4)) = O := pi_over_four_zero.2
+
+example (n : ℕ) : retains (Real.pi / 4) (2*n + 1) = true := by
+  rw [pi_over_four_code]
+  simp only [alternatingCode, decide_eq_true_eq]
+  omega

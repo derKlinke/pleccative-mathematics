@@ -531,6 +531,17 @@ import Tripod
 #print axioms Tripod.outward_deriv
 #print axioms Tripod.outgoing_sum
 
+-- Tripod/Analysis/PiOverFour.lean
+#print axioms Tripod.alternating_admissible
+#print axioms Tripod.alternating_pair
+#print axioms Tripod.alternating_sign
+#print axioms Tripod.trig_sum
+#print axioms Tripod.alternating_term
+#print axioms Tripod.alternating_value
+#print axioms Tripod.pi_over_four_root
+#print axioms Tripod.pi_over_four_zero
+#print axioms Tripod.pi_over_four_code
+
 -- Tripod/Analysis/PrefixWidth.lean
 #print axioms Tripod.samePrefix.symm
 #print axioms Tripod.codeSign_prefix

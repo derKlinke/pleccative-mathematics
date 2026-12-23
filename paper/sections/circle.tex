@@ -54,7 +54,7 @@ Form the disjoint union of nine copies of $[0,Q]$ indexed by $(i,j)$. Identify t
 $(\cos t-\cos u)^2+(\sin t-\sin u)^2=2-2\cos(t-u)$ by the cosine difference identity. This is a chord calculation. Travel along the arc is measured by integrating its speed.
 \lean{chart_distance}%
 
-Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean speed is $\sqrt{(-\sin t)^2+\cos^2t}=1$. The integral of this speed over $[0,Q]$ gives $Q$. Both $\int_0^Q\sin t\,dt$ and $\int_0^Q\cos t\,dt$ equal one. In particular the sum of the nine edge lengths, counting each edge once, is $9\pi/2$. Here $\pi$ is the ordinary real constant, fixed by the Euclidean metric of each orthant.
+Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean speed is $\sqrt{(-\sin t)^2+\cos^2t}=1$. The integral of this speed over $[0,Q]$ gives $Q$. Both $\int_0^Q\sin t\,dt$ and $\int_0^Q\cos t\,dt$ equal one. In particular the sum of the nine edge lengths, counting each edge once, is $9\pi/2$. The parameter at the midpoint of each arc is $Q/2=\pi/4$. By Corollary~\ref{cor:pi} this is exactly the zero radius selected by alternating switches and retentions. Thus both constructions recover the ordinary real constant $\pi$.
 \lean{chart_derivatives, speed_one, arc_length, arc_areas, graph_length, pi_bounds}%
 
 \subsection{Chord isometries}\label{sec:symmetry}

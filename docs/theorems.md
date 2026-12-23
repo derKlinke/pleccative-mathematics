@@ -1,6 +1,6 @@
 # Theorem index
 
-These 829 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 838 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -152,6 +152,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 32 named proofs
 
 [`radius_dist`](../Tripod/Analysis/Metric.lean#L22) · [`radius_cont`](../Tripod/Analysis/Metric.lean#L23) · [`branch_zero`](../Tripod/Analysis/Metric.lean#L29) · [`branch_pos`](../Tripod/Analysis/Metric.lean#L30) · [`radius_branch`](../Tripod/Analysis/Metric.lean#L32) · [`rad_branch`](../Tripod/Analysis/Metric.lean#L37) · [`point_rep`](../Tripod/Analysis/Metric.lean#L40) · [`product_branch`](../Tripod/Analysis/Metric.lean#L45) · [`cancel_branch`](../Tripod/Analysis/Metric.lean#L53) · [`branch_dist`](../Tripod/Analysis/Metric.lean#L58) · [`branch_cont`](../Tripod/Analysis/Metric.lean#L64) · [`half_iso`](../Tripod/Analysis/Metric.lean#L74) · [`all_rays`](../Tripod/Analysis/Metric.lean#L80) · [`complete_tripod`](../Tripod/Analysis/Metric.lean#L87) · [`fold_cont`](../Tripod/Analysis/Metric.lean#L107) · [`scalar_cont`](../Tripod/Analysis/Metric.lean#L114) · [`exp_obstruction`](../Tripod/Analysis/Metric.lean#L124) · [`real_obstruction`](../Tripod/Analysis/Metric.lean#L128) · [`growth_cont`](../Tripod/Analysis/Metric.lean#L136) · [`growth_pos`](../Tripod/Analysis/Metric.lean#L137) · [`growth_pair`](../Tripod/Analysis/Metric.lean#L138) · [`growth_log`](../Tripod/Analysis/Metric.lean#L141) · [`growth_separates`](../Tripod/Analysis/Metric.lean#L142) · [`radial_log`](../Tripod/Analysis/Metric.lean#L147) · [`e_bounds`](../Tripod/Analysis/Metric.lean#L153) · [`e_limit`](../Tripod/Analysis/Metric.lean#L155) · [`growth_ray`](../Tripod/Analysis/Metric.lean#L159) · [`unit_growth`](../Tripod/Analysis/Metric.lean#L165) · [`ray_derivative`](../Tripod/Analysis/Metric.lean#L168) · [`growth_integral`](../Tripod/Analysis/Metric.lean#L173) · [`outward_deriv`](../Tripod/Analysis/Metric.lean#L182) · [`outgoing_sum`](../Tripod/Analysis/Metric.lean#L189)
+
+## Tripod.Analysis.PiOverFour
+
+9 named proofs
+
+[`alternating_admissible`](../Tripod/Analysis/PiOverFour.lean#L14) · [`alternating_pair`](../Tripod/Analysis/PiOverFour.lean#L20) · [`alternating_sign`](../Tripod/Analysis/PiOverFour.lean#L25) · [`trig_sum`](../Tripod/Analysis/PiOverFour.lean#L35) · [`alternating_term`](../Tripod/Analysis/PiOverFour.lean#L48) · [`alternating_value`](../Tripod/Analysis/PiOverFour.lean#L54) · [`pi_over_four_root`](../Tripod/Analysis/PiOverFour.lean#L63) · [`pi_over_four_zero`](../Tripod/Analysis/PiOverFour.lean#L70) · [`pi_over_four_code`](../Tripod/Analysis/PiOverFour.lean#L77)
 
 ## Tripod.Analysis.PrefixWidth
 

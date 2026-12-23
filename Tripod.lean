@@ -25,6 +25,7 @@ public import Tripod.Analysis.Itineraries
 public import Tripod.Analysis.Jacobians
 public import Tripod.Analysis.Junction
 public import Tripod.Analysis.Metric
+public import Tripod.Analysis.PiOverFour
 public import Tripod.Analysis.PrefixWidth
 public import Tripod.Analysis.Series
 public import Tripod.Analysis.TaylorTails
