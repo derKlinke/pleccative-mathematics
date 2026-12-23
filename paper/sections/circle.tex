@@ -8,14 +8,17 @@ For $Q=\pi/2$ and $0\le t\le Q$ let
 \[
  \gamma_{ij}(t)=\big(B_i(\cos t),B_j(\sin t)\big).
 \]
-\begin{thm}[Nine quarter-circles]
-The nine continuous arcs $\gamma_{ij}$ cover $\mathcal S$. Each joins $X_i$ to $Y_j$. An interior point determines both labels and its parameter uniquely. The incidence graph is the complete bipartite graph $K_{3,3}$.
+\begin{thm}[Nine quarter-circles]\label{thm:unit-graph}
+The nine continuous arcs $\gamma_{ij}$ cover $\mathcal S$. Each joins $X_i$ to $Y_j$. An interior point determines both labels and its parameter uniquely. With the product topology, $\mathcal S$ is homeomorphic to the geometric realization of the complete bipartite graph $K_{3,3}$.
 \end{thm}
 \begin{proof}
 The branch maps preserve nonnegative radii, so $\cos^2t+\sin^2t=1$ puts each arc in $\mathcal S$. Evaluate at $0,Q$ for the endpoints. Conversely let $a=\rho(x)$, $b=\rho(y)$. Since $0\le a\le1$, take $t=\arccos a\in[0,Q]$, so $\sin t=\sqrt{1-a^2}=b$. Select the branches of $x,y$, allowing any label for a zero coordinate. The cosine recovers $t$ uniquely. In the interior both radii are positive, forcing both labels. Endpoint equalities identify exactly the three arcs incident with each of the six vertices.
+
+Form the disjoint union of nine copies of $[0,Q]$ indexed by $(i,j)$. Identify the left endpoints with common first label and the right endpoints with common second label. The arc maps induce a continuous bijection from the quotient to $\mathcal S$ by the preceding argument. The quotient is compact and the target Hausdorff, so this is a homeomorphism.
 \end{proof}
 \lean{unit_points, unit_separation, arc_cont, arc_unit, covers, angle_unique, interior_unique}%
 \lean{arc_start, arc_end, endpoints, arc_count}%
+\lean{UnitCircle, ArcSpace, edgeRel, arcMap, arcMap_continuous, arcMap_surjective, arcMap_fibre, edgeSetoid, UnitGraph, realizeGraph, realizeGraph_bijective, realizeGraph_continuous, unitGraphHomeo, unitGraph_homeomorphism, circle_compact}%
 
 \begin{figure}[htbp]
 \centering
@@ -54,7 +57,34 @@ $(\cos t-\cos u)^2+(\sin t-\sin u)^2=2-2\cos(t-u)$ by the cosine difference iden
 Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean speed is $\sqrt{(-\sin t)^2+\cos^2t}=1$. The integral of this speed over $[0,Q]$ gives $Q$. Both $\int_0^Q\sin t\,dt$ and $\int_0^Q\cos t\,dt$ equal one. In particular the sum of the nine edge lengths, counting each edge once, is $9\pi/2$. Here $\pi$ is the ordinary real constant, fixed by the Euclidean metric of each orthant.
 \lean{chart_derivatives, speed_one, arc_length, arc_areas, graph_length, pi_bounds}%
 
+\subsection{Chord isometries}\label{sec:symmetry}
+Write $\chi(z,w)=D(z,w)^2$ for the squared product distance restricted to $\mathcal S$. In this subsection an isometry is a bijection of $\mathcal S$ preserving this distance. A choice of path along the unit circle raises the question of whether its motion extends to an isometry of the whole circle.
+
+\begin{thm}[Symmetries of the unit circle]\label{thm:circle-symmetry}
+Every isometry is given by independent permutations of the ray labels in the two coordinates, followed by a possible exchange of the coordinates. There are exactly $2(3!)^2=72$ isometries. If $h_t$ is a family of isometries indexed by a connected space and $t\mapsto h_t(z)$ is continuous for every $z$, the family is constant.
+\end{thm}
+\begin{proof}
+For $z=(x,y)\in\mathcal S$ a direct calculation gives
+\begin{equation}\label{eq:vertex-fold}
+ \chi(X_i,z)=2-2F_i(x),\qquad \chi(Y_j,z)=2-2F_j(y).
+\end{equation}
+The six distances therefore determine $z$ by Theorem~\ref{thm:folding}. Two distinct vertices in one class are at distance $2$, and vertices in different classes are at distance $\sqrt2$.
+\lean{chordSq, vertex, circle_radii, chord_symm, unit_fold_distance, vertex_chord, vertex_distance, vertex_injective, folds_determine, vertex_distances_determine}%
+
+Call two points antipodal if their distance is $2$. The vertices are precisely the points whose distinct antipodes are pairwise antipodal. Indeed, \eqref{eq:vertex-fold} forces every antipode of $X_i$ to have first radius one and second radius zero. Thus its antipodes are the other two vertices in its class. The argument for $Y_j$ is identical. For an interior point $([i,r],[j,s])$ with $r,s>0$, consider
+\[
+ ([i+1,r],[j+1,s])\quad\text{and}\quad ([i+2,r],[j+1,s]).
+\]
+Each is at squared distance $4(r^2+s^2)=4$ from the original point. Their mutual distance is $2r\in(0,2)$.
+\lean{vertex_antipode, IsVertex, AntipodeCondition, vertex_condition, interior_fails_condition, vertex_iff_antipodes}%
+
+Consequently every isometry permutes the six vertices, preserving or exchanging their two classes. Conversely all such permutations are realized by relabeling the two tripods and possibly exchanging factors. These operations preserve $D$. Isometries agreeing at the vertices agree everywhere by \eqref{eq:vertex-fold}. This proves the count. For the final assertion each orbit $t\mapsto h_t(z)$ has connected image in a finite subset of a metric space, hence is constant.
+\end{proof}
+\lean{CircleIso, relabelRay, relabel_radius, relabel_distance, relabel_left, relabelCircle, labelSymmetry, swapCircle, swapSymmetry, afterSwap, SymmetryData, circleSymmetry, symmetry_X, symmetry_Y, circleSymmetry_injective}%
+\lean{iso_vertex, vertex_distance_two, image_vertex_classes, iso_ext, circleSymmetry_surjective, circleIsoEquiv, circle_symmetry_count, circle_isometric_family}%
+
 \subsection{Periodic coordinates along closed paths}
+Theorem~\ref{thm:circle-symmetry} rules out a nonconstant continuous family of rotations by chord isometries. Trigonometric coordinates can still be defined along a path by specifying which edges it traverses.
 A route is a continuous map $r:[0,L]\to\mathcal S$ with $L>0$ and specified endpoints. Reversal and concatenation at equal endpoints preserve continuity. For a closed route, the coordinate functions of its periodic extension are denoted by
 \[
  (\operatorname{Cos}_r(t),\operatorname{Sin}_r(t))=r(t\bmod L).

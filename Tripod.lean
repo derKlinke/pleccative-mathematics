@@ -34,8 +34,11 @@ public import Tripod.Analysis.ZeroEquations
 public import Tripod.Analysis.ZeroOrder
 public import Tripod.Analysis.ZeroSet
 public import Tripod.Geometry.Circle
+public import Tripod.Geometry.CircleSymmetry
 public import Tripod.Geometry.Euclidean
 public import Tripod.Geometry.Routes
+public import Tripod.Geometry.UnitGraph
+public import Tripod.Geometry.Vertices
 public import Tripod.Measure.Area
 public import Tripod.Measure.Green
 public import Tripod.Measure.Integral

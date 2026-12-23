@@ -677,6 +677,21 @@ import Tripod
 #print axioms Tripod.arc_length
 #print axioms Tripod.arc_areas
 
+-- Tripod/Geometry/CircleSymmetry.lean
+#print axioms Tripod.relabel_radius
+#print axioms Tripod.relabel_distance
+#print axioms Tripod.relabel_left
+#print axioms Tripod.symmetry_X
+#print axioms Tripod.symmetry_Y
+#print axioms Tripod.circleSymmetry_injective
+#print axioms Tripod.iso_vertex
+#print axioms Tripod.vertex_distance_two
+#print axioms Tripod.image_vertex_classes
+#print axioms Tripod.iso_ext
+#print axioms Tripod.circleSymmetry_surjective
+#print axioms Tripod.circle_symmetry_count
+#print axioms Tripod.circle_isometric_family
+
 -- Tripod/Geometry/Euclidean.lean
 #print axioms Tripod.D_nonneg
 #print axioms Tripod.D_symm
@@ -703,6 +718,29 @@ import Tripod
 #print axioms Tripod.six_at_two_pi
 #print axioms Tripod.six_not_two_pi
 #print axioms Tripod.graph_length
+
+-- Tripod/Geometry/UnitGraph.lean
+#print axioms Tripod.arcMap_continuous
+#print axioms Tripod.arcMap_surjective
+#print axioms Tripod.arcMap_fibre
+#print axioms Tripod.realizeGraph_bijective
+#print axioms Tripod.realizeGraph_continuous
+#print axioms Tripod.unitGraph_homeomorphism
+#print axioms Tripod.circle_compact
+
+-- Tripod/Geometry/Vertices.lean
+#print axioms Tripod.circle_radii
+#print axioms Tripod.chord_symm
+#print axioms Tripod.unit_fold_distance
+#print axioms Tripod.vertex_chord
+#print axioms Tripod.vertex_distance
+#print axioms Tripod.vertex_injective
+#print axioms Tripod.folds_determine
+#print axioms Tripod.vertex_distances_determine
+#print axioms Tripod.vertex_antipode
+#print axioms Tripod.vertex_condition
+#print axioms Tripod.interior_fails_condition
+#print axioms Tripod.vertex_iff_antipodes
 
 -- Tripod/Measure/Area.lean
 #print axioms Tripod.box_area

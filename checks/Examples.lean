@@ -229,3 +229,10 @@ example {A : M₂} (h : RowSparse A) (B : M₂) :
     detR (mm A B) = detR A * detR B := by
   rw [← mapDet_two, ← mapDet_two, ← mapDet_two]
   exact mapDet_product [false,true] (by decide) (by decide) h B
+
+example : Nonempty (UnitGraph ≃ₜ UnitCircle) := unitGraph_homeomorphism
+
+example : Nat.card CircleIso = 2 * (3 * 2) ^ 2 := circle_symmetry_count
+
+example (e : ℝ → CircleIso) (h : ∀ x, Continuous fun t => (e t).val x) :
+    e Real.pi = e 0 := circle_isometric_family e h _ _

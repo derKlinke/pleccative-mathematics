@@ -27,6 +27,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Where are the first and last zeros in (0, 1)? | [Equations](Tripod/Analysis/ZeroEquations.lean) and [certified intervals](Tripod/Analysis/ZeroBounds.lean) |
 | How much of the interval do the zeros occupy? | [Hausdorff dimension zero](Tripod/Analysis/ZeroDimension.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |
+| Can the unit circle rotate continuously? | [Classification of the 72 chord isometries](Tripod/Geometry/CircleSymmetry.lean) |
 | How does integration count the junction? | [Length and Green’s identity](Tripod/Measure/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
 | When does the sample mean reach the origin and stay there? | [Probability and Fréchet means](Tripod/Probability/README.md) |

@@ -1,6 +1,6 @@
 # Theorem index
 
-These 780 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 812 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -207,6 +207,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`unit_points`](../Tripod/Geometry/Circle.lean#L14) · [`unit_separation`](../Tripod/Geometry/Circle.lean#L16) · [`qpos`](../Tripod/Geometry/Circle.lean#L19) · [`pi_bounds`](../Tripod/Geometry/Circle.lean#L20) · [`arc_cont`](../Tripod/Geometry/Circle.lean#L22) · [`arc_start`](../Tripod/Geometry/Circle.lean#L24) · [`arc_end`](../Tripod/Geometry/Circle.lean#L25) · [`trig_nonneg`](../Tripod/Geometry/Circle.lean#L27) · [`arc_unit`](../Tripod/Geometry/Circle.lean#L33) · [`branch_rep`](../Tripod/Geometry/Circle.lean#L37) · [`covers`](../Tripod/Geometry/Circle.lean#L42) · [`angle_unique`](../Tripod/Geometry/Circle.lean#L58) · [`interior_unique`](../Tripod/Geometry/Circle.lean#L66) · [`endpoints`](../Tripod/Geometry/Circle.lean#L74) · [`arc_count`](../Tripod/Geometry/Circle.lean#L77) · [`chart_distance`](../Tripod/Geometry/Circle.lean#L79) · [`chart_derivatives`](../Tripod/Geometry/Circle.lean#L88) · [`speed_one`](../Tripod/Geometry/Circle.lean#L93) · [`arc_length`](../Tripod/Geometry/Circle.lean#L96) · [`arc_areas`](../Tripod/Geometry/Circle.lean#L98)
 
+## Tripod.Geometry.CircleSymmetry
+
+13 named proofs
+
+[`relabel_radius`](../Tripod/Geometry/CircleSymmetry.lean#L19) · [`relabel_distance`](../Tripod/Geometry/CircleSymmetry.lean#L22) · [`relabel_left`](../Tripod/Geometry/CircleSymmetry.lean#L26) · [`symmetry_X`](../Tripod/Geometry/CircleSymmetry.lean#L58) · [`symmetry_Y`](../Tripod/Geometry/CircleSymmetry.lean#L61) · [`circleSymmetry_injective`](../Tripod/Geometry/CircleSymmetry.lean#L64) · [`iso_vertex`](../Tripod/Geometry/CircleSymmetry.lean#L74) · [`vertex_distance_two`](../Tripod/Geometry/CircleSymmetry.lean#L83) · [`image_vertex_classes`](../Tripod/Geometry/CircleSymmetry.lean#L88) · [`iso_ext`](../Tripod/Geometry/CircleSymmetry.lean#L112) · [`circleSymmetry_surjective`](../Tripod/Geometry/CircleSymmetry.lean#L123) · [`circle_symmetry_count`](../Tripod/Geometry/CircleSymmetry.lean#L146) · [`circle_isometric_family`](../Tripod/Geometry/CircleSymmetry.lean#L153)
+
 ## Tripod.Geometry.Euclidean
 
 13 named proofs
@@ -218,6 +224,18 @@ Run `make refresh` after editing Lean files to update line references and the de
 10 named proofs
 
 [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66) · [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71) · [`Route.wave_unit`](../Tripod/Geometry/Routes.lean#L75) · [`Route.initial`](../Tripod/Geometry/Routes.lean#L81) · [`Route.trig`](../Tripod/Geometry/Routes.lean#L88) · [`four_period`](../Tripod/Geometry/Routes.lean#L94) · [`six_period`](../Tripod/Geometry/Routes.lean#L99) · [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105) · [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115) · [`graph_length`](../Tripod/Geometry/Routes.lean#L123)
+
+## Tripod.Geometry.UnitGraph
+
+7 named proofs
+
+[`arcMap_continuous`](../Tripod/Geometry/UnitGraph.lean#L23) · [`arcMap_surjective`](../Tripod/Geometry/UnitGraph.lean#L28) · [`arcMap_fibre`](../Tripod/Geometry/UnitGraph.lean#L33) · [`realizeGraph_bijective`](../Tripod/Geometry/UnitGraph.lean#L64) · [`realizeGraph_continuous`](../Tripod/Geometry/UnitGraph.lean#L75) · [`unitGraph_homeomorphism`](../Tripod/Geometry/UnitGraph.lean#L82) · [`circle_compact`](../Tripod/Geometry/UnitGraph.lean#L84)
+
+## Tripod.Geometry.Vertices
+
+12 named proofs
+
+[`circle_radii`](../Tripod/Geometry/Vertices.lean#L19) · [`chord_symm`](../Tripod/Geometry/Vertices.lean#L22) · [`unit_fold_distance`](../Tripod/Geometry/Vertices.lean#L26) · [`vertex_chord`](../Tripod/Geometry/Vertices.lean#L33) · [`vertex_distance`](../Tripod/Geometry/Vertices.lean#L43) · [`vertex_injective`](../Tripod/Geometry/Vertices.lean#L49) · [`folds_determine`](../Tripod/Geometry/Vertices.lean#L55) · [`vertex_distances_determine`](../Tripod/Geometry/Vertices.lean#L60) · [`vertex_antipode`](../Tripod/Geometry/Vertices.lean#L75) · [`vertex_condition`](../Tripod/Geometry/Vertices.lean#L97) · [`interior_fails_condition`](../Tripod/Geometry/Vertices.lean#L104) · [`vertex_iff_antipodes`](../Tripod/Geometry/Vertices.lean#L117)
 
 ## Tripod.Measure.Area
 

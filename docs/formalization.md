@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **780 named theorems**. The paper points to 774 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **812 named theorems**. The paper points to 828 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -40,8 +40,11 @@ The library has **780 named theorems**. The paper points to 774 distinct declara
 | [Analysis.ZeroOrder](../Tripod/Analysis/ZeroOrder.lean) | 13 |
 | [Analysis.ZeroSet](../Tripod/Analysis/ZeroSet.lean) | 16 |
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
+| [Geometry.CircleSymmetry](../Tripod/Geometry/CircleSymmetry.lean) | 13 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
 | [Geometry.Routes](../Tripod/Geometry/Routes.lean) | 10 |
+| [Geometry.UnitGraph](../Tripod/Geometry/UnitGraph.lean) | 7 |
+| [Geometry.Vertices](../Tripod/Geometry/Vertices.lean) | 12 |
 | [Measure.Area](../Tripod/Measure/Area.lean) | 18 |
 | [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
 | [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
@@ -181,12 +184,17 @@ The library has **780 named theorems**. The paper points to 774 distinct declara
 
 [LaTeX source](../paper/sections/circle.tex)
 
-- [Line 17](../paper/sections/circle.tex#L17) · [`unit_points`](../Tripod/Geometry/Circle.lean#L14), [`unit_separation`](../Tripod/Geometry/Circle.lean#L16), [`arc_cont`](../Tripod/Geometry/Circle.lean#L22), [`arc_unit`](../Tripod/Geometry/Circle.lean#L33), [`covers`](../Tripod/Geometry/Circle.lean#L42), [`angle_unique`](../Tripod/Geometry/Circle.lean#L58), [`interior_unique`](../Tripod/Geometry/Circle.lean#L66)
-- [Line 18](../paper/sections/circle.tex#L18) · [`arc_start`](../Tripod/Geometry/Circle.lean#L24), [`arc_end`](../Tripod/Geometry/Circle.lean#L25), [`endpoints`](../Tripod/Geometry/Circle.lean#L74), [`arc_count`](../Tripod/Geometry/Circle.lean#L77)
-- [Line 52](../paper/sections/circle.tex#L52) · [`chart_distance`](../Tripod/Geometry/Circle.lean#L79)
-- [Line 55](../paper/sections/circle.tex#L55) · [`chart_derivatives`](../Tripod/Geometry/Circle.lean#L88), [`speed_one`](../Tripod/Geometry/Circle.lean#L93), [`arc_length`](../Tripod/Geometry/Circle.lean#L96), [`arc_areas`](../Tripod/Geometry/Circle.lean#L98), [`graph_length`](../Tripod/Geometry/Routes.lean#L123), [`pi_bounds`](../Tripod/Geometry/Circle.lean#L20)
-- [Line 97](../paper/sections/circle.tex#L97) · [`Route.join`](../Tripod/Geometry/Routes.lean#L37), [`Route.reverse`](../Tripod/Geometry/Routes.lean#L27), [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66), [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71), [`Route.trig`](../Tripod/Geometry/Routes.lean#L88)
-- [Line 98](../paper/sections/circle.tex#L98) · [`four_period`](../Tripod/Geometry/Routes.lean#L94), [`six_period`](../Tripod/Geometry/Routes.lean#L99), [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105), [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115)
+- [Line 19](../paper/sections/circle.tex#L19) · [`unit_points`](../Tripod/Geometry/Circle.lean#L14), [`unit_separation`](../Tripod/Geometry/Circle.lean#L16), [`arc_cont`](../Tripod/Geometry/Circle.lean#L22), [`arc_unit`](../Tripod/Geometry/Circle.lean#L33), [`covers`](../Tripod/Geometry/Circle.lean#L42), [`angle_unique`](../Tripod/Geometry/Circle.lean#L58), [`interior_unique`](../Tripod/Geometry/Circle.lean#L66)
+- [Line 20](../paper/sections/circle.tex#L20) · [`arc_start`](../Tripod/Geometry/Circle.lean#L24), [`arc_end`](../Tripod/Geometry/Circle.lean#L25), [`endpoints`](../Tripod/Geometry/Circle.lean#L74), [`arc_count`](../Tripod/Geometry/Circle.lean#L77)
+- [Line 21](../paper/sections/circle.tex#L21) · [`UnitCircle`](../Tripod/Geometry/UnitGraph.lean#L12), [`ArcSpace`](../Tripod/Geometry/UnitGraph.lean#L13), [`edgeRel`](../Tripod/Geometry/UnitGraph.lean#L16), [`arcMap`](../Tripod/Geometry/UnitGraph.lean#L20), [`arcMap_continuous`](../Tripod/Geometry/UnitGraph.lean#L23), [`arcMap_surjective`](../Tripod/Geometry/UnitGraph.lean#L28), [`arcMap_fibre`](../Tripod/Geometry/UnitGraph.lean#L33), [`edgeSetoid`](../Tripod/Geometry/UnitGraph.lean#L50), [`UnitGraph`](../Tripod/Geometry/UnitGraph.lean#L59), [`realizeGraph`](../Tripod/Geometry/UnitGraph.lean#L61), [`realizeGraph_bijective`](../Tripod/Geometry/UnitGraph.lean#L64), [`realizeGraph_continuous`](../Tripod/Geometry/UnitGraph.lean#L75), [`unitGraphHomeo`](../Tripod/Geometry/UnitGraph.lean#L78), [`unitGraph_homeomorphism`](../Tripod/Geometry/UnitGraph.lean#L82), [`circle_compact`](../Tripod/Geometry/UnitGraph.lean#L84)
+- [Line 55](../paper/sections/circle.tex#L55) · [`chart_distance`](../Tripod/Geometry/Circle.lean#L79)
+- [Line 58](../paper/sections/circle.tex#L58) · [`chart_derivatives`](../Tripod/Geometry/Circle.lean#L88), [`speed_one`](../Tripod/Geometry/Circle.lean#L93), [`arc_length`](../Tripod/Geometry/Circle.lean#L96), [`arc_areas`](../Tripod/Geometry/Circle.lean#L98), [`graph_length`](../Tripod/Geometry/Routes.lean#L123), [`pi_bounds`](../Tripod/Geometry/Circle.lean#L20)
+- [Line 72](../paper/sections/circle.tex#L72) · [`chordSq`](../Tripod/Geometry/Vertices.lean#L12), [`vertex`](../Tripod/Geometry/Vertices.lean#L15), [`circle_radii`](../Tripod/Geometry/Vertices.lean#L19), [`chord_symm`](../Tripod/Geometry/Vertices.lean#L22), [`unit_fold_distance`](../Tripod/Geometry/Vertices.lean#L26), [`vertex_chord`](../Tripod/Geometry/Vertices.lean#L33), [`vertex_distance`](../Tripod/Geometry/Vertices.lean#L43), [`vertex_injective`](../Tripod/Geometry/Vertices.lean#L49), [`folds_determine`](../Tripod/Geometry/Vertices.lean#L55), [`vertex_distances_determine`](../Tripod/Geometry/Vertices.lean#L60)
+- [Line 79](../paper/sections/circle.tex#L79) · [`vertex_antipode`](../Tripod/Geometry/Vertices.lean#L75), [`IsVertex`](../Tripod/Geometry/Vertices.lean#L92), [`AntipodeCondition`](../Tripod/Geometry/Vertices.lean#L94), [`vertex_condition`](../Tripod/Geometry/Vertices.lean#L97), [`interior_fails_condition`](../Tripod/Geometry/Vertices.lean#L104), [`vertex_iff_antipodes`](../Tripod/Geometry/Vertices.lean#L117)
+- [Line 83](../paper/sections/circle.tex#L83) · [`CircleIso`](../Tripod/Geometry/CircleSymmetry.lean#L12), [`relabelRay`](../Tripod/Geometry/CircleSymmetry.lean#L15), [`relabel_radius`](../Tripod/Geometry/CircleSymmetry.lean#L19), [`relabel_distance`](../Tripod/Geometry/CircleSymmetry.lean#L22), [`relabel_left`](../Tripod/Geometry/CircleSymmetry.lean#L26), [`relabelCircle`](../Tripod/Geometry/CircleSymmetry.lean#L30), [`labelSymmetry`](../Tripod/Geometry/CircleSymmetry.lean#L34), [`swapCircle`](../Tripod/Geometry/CircleSymmetry.lean#L42), [`swapSymmetry`](../Tripod/Geometry/CircleSymmetry.lean#L45), [`afterSwap`](../Tripod/Geometry/CircleSymmetry.lean#L48), [`SymmetryData`](../Tripod/Geometry/CircleSymmetry.lean#L52), [`circleSymmetry`](../Tripod/Geometry/CircleSymmetry.lean#L54), [`symmetry_X`](../Tripod/Geometry/CircleSymmetry.lean#L58), [`symmetry_Y`](../Tripod/Geometry/CircleSymmetry.lean#L61), [`circleSymmetry_injective`](../Tripod/Geometry/CircleSymmetry.lean#L64)
+- [Line 84](../paper/sections/circle.tex#L84) · [`iso_vertex`](../Tripod/Geometry/CircleSymmetry.lean#L74), [`vertex_distance_two`](../Tripod/Geometry/CircleSymmetry.lean#L83), [`image_vertex_classes`](../Tripod/Geometry/CircleSymmetry.lean#L88), [`iso_ext`](../Tripod/Geometry/CircleSymmetry.lean#L112), [`circleSymmetry_surjective`](../Tripod/Geometry/CircleSymmetry.lean#L123), [`circleIsoEquiv`](../Tripod/Geometry/CircleSymmetry.lean#L143), [`circle_symmetry_count`](../Tripod/Geometry/CircleSymmetry.lean#L146), [`circle_isometric_family`](../Tripod/Geometry/CircleSymmetry.lean#L153)
+- [Line 127](../paper/sections/circle.tex#L127) · [`Route.join`](../Tripod/Geometry/Routes.lean#L37), [`Route.reverse`](../Tripod/Geometry/Routes.lean#L27), [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66), [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71), [`Route.trig`](../Tripod/Geometry/Routes.lean#L88)
+- [Line 128](../paper/sections/circle.tex#L128) · [`four_period`](../Tripod/Geometry/Routes.lean#L94), [`six_period`](../Tripod/Geometry/Routes.lean#L99), [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105), [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115)
 
 ## 10. Kirchhoff conditions on the tripod
 
