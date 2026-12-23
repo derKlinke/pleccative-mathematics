@@ -16,3 +16,10 @@
 7. [Jacobians](Jacobians.lean) identifies the signed real matrices on open
    regions of a two-coordinate matrix action. See `shear_cusp` for a
    failure of differentiability at the boundary of two regions.
+
+## The zero set of the ordered exponential
+
+- [Taylor tails](TaylorTails.lean) bounds the tail by half the last included term from degree two on the unit interval.
+- [Itineraries](Itineraries.lean) turns each binary sequence into a strictly increasing real function with a unique solution of `codeValue c t = 1`.
+- [Zero set](ZeroSet.lean) realizes every admissible sequence as a zero. A zero bit means the incoming ray wins. A one means the current ray is retained.
+- [Decoding](Decode.lean) recovers a unique sequence from each zero on the open unit segment. The admissible sequences start with zero and have no consecutive ones.

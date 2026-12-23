@@ -11,7 +11,7 @@
 \definecolor{red}{HTML}{A23B56}
 \usepackage[colorlinks,linkcolor=ink,urlcolor=sea,citecolor=sea,
  pdftitle={Pleccative Mathematics — Arithmetic and analysis on the real tripod},
- pdfsubject={Nonassociative arithmetic, matrix spectra and metric geometry},
+ pdfsubject={Nonassociative arithmetic, matrix spectra, zeros of ordered series and Fréchet means},
  pdfkeywords={pleccative numbers, multisign algebra, metric tripod, eigenvalues, branched spaces, Lean}]{hyperref}
 
 \title{Pleccative Mathematics\\[4pt]\large Arithmetic and analysis on the real tripod}
@@ -57,7 +57,7 @@
 % The anonymous manuscript has no author or date block.
 \vspace{-3.4em}
 \begin{abstract}
-Motivated by the pleccative numbers meme, we study three-sign arithmetic on the real metric tripod with addition by cancellation and multiplication of signs in the cyclic group of order three. A translation has a two-point fibre precisely over a strict predecessor of the translating point in the rooted order. A two-by-two matrix admits a nonzero null vector if and only if the real determinant of its entrywise radii vanishes. This can occur even for a matrix with a two-sided inverse under matrix multiplication. We reduce the nonzero eigenvalue problem to positive eigenvectors of signed real matrices and show that a two-by-two matrix has one, two or three distinct eigenvalues. All three cases occur. The real matrices in this test arise as Jacobians on open subsets of the product orthants. For a square matrix of size $n$, the spectrum is finite with at most $3n\,2^{n(n-1)}$ points. In dimension three a change of summation order can change the spectrum. Further applications concern ordered power series, the unit circle in the product of two tripods, integration with Kirchhoff conditions at the common vertex, and Fréchet means. For $n$ pairwise independent, identically distributed observations on the tripod, a planar comparison bounds the mean squared error of the empirical Fréchet mean by the population variance divided by $n$. Equality holds for laws supported on two rays. The main results are formalized in Lean~4.
+Motivated by the pleccative numbers meme, we study the real metric tripod with addition by cancellation and multiplication of signs in the cyclic group of order three. Nonassociativity makes the order of summation part of the definition of matrix actions and power series. For two-by-two matrices, the real determinant of entrywise radii detects nonzero null vectors, even for some matrices with a two-sided inverse. The possible spectral cardinalities are exactly $1,2,3$. In dimension $n$ we bound the spectrum by $3n\,2^{n(n-1)}$ points through a reduction to signed real matrices. The ordered exponential has continuum many zeros on each nonidentity ray between radii zero and one. We describe these zeros by binary sequences with no consecutive ones. A separate application of the folding maps gives a sharp mean squared error bound of $V/n$ for the Fréchet mean of $n$ pairwise independent, identically distributed observations of variance $V$. The main results are formalized in Lean~4.
 \end{abstract}
 
 \input{sections/introduction}
@@ -67,6 +67,7 @@ Motivated by the pleccative numbers meme, we study three-sign arithmetic on the 
 \input{sections/eigenvalues}
 \input{sections/calculus}
 \input{sections/series}
+\input{sections/zeros}
 \input{sections/circle}
 \input{sections/junction}
 \input{sections/integration}

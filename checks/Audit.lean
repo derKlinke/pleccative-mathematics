@@ -273,6 +273,19 @@ import Tripod
 #print axioms Tripod.HasChartDeriv.mul
 #print axioms Tripod.HasChartDeriv.interior_min
 
+-- Tripod/Analysis/Decode.lean
+#print axioms Tripod.zero_radius_bound
+#print axioms Tripod.zero_next_small
+#print axioms Tripod.zero_off_ray
+#print axioms Tripod.zero_no_tie
+#print axioms Tripod.zero_recursion
+#print axioms Tripod.decoded_admissible
+#print axioms Tripod.radius_difference
+#print axioms Tripod.decode_zero
+#print axioms Tripod.unitZeros_image
+#print axioms Tripod.zero_bijection
+#print axioms Tripod.zero_cardinality
+
 -- Tripod/Analysis/Functions.lean
 #print axioms Tripod.homogeneous_maps
 #print axioms Tripod.homogeneous_cont
@@ -301,6 +314,31 @@ import Tripod
 #print axioms Tripod.projection_bound
 #print axioms Tripod.projection_optimal
 #print axioms Tripod.project_short
+
+-- Tripod/Analysis/Itineraries.lean
+#print axioms Tripod.stepSign_abs
+#print axioms Tripod.stepSign_sq
+#print axioms Tripod.codeSign_abs
+#print axioms Tripod.codeSign_sq
+#print axioms Tripod.codeTerm_abs
+#print axioms Tripod.code_summable
+#print axioms Tripod.codeTail_abs
+#print axioms Tripod.codeTail_succ
+#print axioms Tripod.codeRadius_abs
+#print axioms Tripod.codeRadius_succ
+#print axioms Tripod.codeRadius_pos
+#print axioms Tripod.codeTail_continuous
+#print axioms Tripod.codeValue_continuous
+#print axioms Tripod.codeValue_zero
+#print axioms Tripod.codeValue_one
+#print axioms Tripod.codeTail_change
+#print axioms Tripod.codeValue_slope
+#print axioms Tripod.codeValue_strict
+#print axioms Tripod.code_equation
+#print axioms Tripod.codeRoot_mem
+#print axioms Tripod.codeRoot_eq
+#print axioms Tripod.codeRoot_unique
+#print axioms Tripod.codeRoot_initial
 
 -- Tripod/Analysis/Jacobians.lean
 #print axioms Tripod.asLinear_mul
@@ -391,6 +429,23 @@ import Tripod
 #print axioms Tripod.negative_exp
 #print axioms Tripod.series_not_exp_law
 
+-- Tripod/Analysis/TaylorTails.lean
+#print axioms Tripod.taylor_pos
+#print axioms Tripod.taylor_nonneg
+#print axioms Tripod.taylor_mono
+#print axioms Tripod.taylor_summable
+#print axioms Tripod.taylor_tail_exp
+#print axioms Tripod.taylor_tail_succ
+#print axioms Tripod.taylor_tail_nonneg
+#print axioms Tripod.taylor_tail_mono
+#print axioms Tripod.taylor_tail_limit
+#print axioms Tripod.taylor_step
+#print axioms Tripod.taylor_ratio
+#print axioms Tripod.taylor_tail_half
+#print axioms Tripod.taylor_tail_bound
+#print axioms Tripod.unit_power_change
+#print axioms Tripod.taylor_change
+
 -- Tripod/Analysis/UnitExponential.lean
 #print axioms Tripod.star_isometry
 #print axioms Tripod.star_power
@@ -411,6 +466,24 @@ import Tripod
 #print axioms Tripod.unitRadius_pos
 #print axioms Tripod.exp_second_unit
 #print axioms Tripod.exp_third_unit
+
+-- Tripod/Analysis/ZeroSet.lean
+#print axioms Tripod.incoming_step
+#print axioms Tripod.initial_prefix
+#print axioms Tripod.incoming_term
+#print axioms Tripod.prefix_step
+#print axioms Tripod.ordered_tail_bound
+#print axioms Tripod.realized_prefix
+#print axioms Tripod.realized_radius
+#print axioms Tripod.codeRoot_zero
+#print axioms Tripod.recover_code
+#print axioms Tripod.codeRoot_injective
+#print axioms Tripod.unitZeros_symmetry
+#print axioms Tripod.unitZeros_positive
+#print axioms Tripod.spaced_admissible
+#print axioms Tripod.spaced_injective
+#print axioms Tripod.zeroEmbedding_injective
+#print axioms Tripod.unitZeros_uncountable
 
 -- Tripod/Geometry/Circle.lean
 #print axioms Tripod.unit_points

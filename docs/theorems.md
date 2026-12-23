@@ -1,6 +1,6 @@
 # Theorem index
 
-These 567 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 632 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -69,6 +69,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`radii_nonneg`](../Tripod/Analysis/Chambers.lean#L20) · [`radii_chart`](../Tripod/Analysis/Chambers.lean#L22) · [`chart_covers`](../Tripod/Analysis/Chambers.lean#L25) · [`chart_cont`](../Tripod/Analysis/Chambers.lean#L28) · [`chart_gluing`](../Tripod/Analysis/Chambers.lean#L31) · [`square_fold`](../Tripod/Analysis/Chambers.lean#L48) · [`chart_distance_sq`](../Tripod/Analysis/Chambers.lean#L63) · [`chart_distance_to`](../Tripod/Analysis/Chambers.lean#L71) · [`orthant_nhds`](../Tripod/Analysis/Chambers.lean#L76) · [`orthant_unique`](../Tripod/Analysis/Chambers.lean#L81) · [`HasChartDeriv.unique`](../Tripod/Analysis/Chambers.lean#L94) · [`HasChartDeriv.interior`](../Tripod/Analysis/Chambers.lean#L97) · [`HasChartDeriv.post`](../Tripod/Analysis/Chambers.lean#L101) · [`HasChartDeriv.pullback`](../Tripod/Analysis/Chambers.lean#L106) · [`HasChartDeriv.outgoing`](../Tripod/Analysis/Chambers.lean#L112) · [`HasChartDeriv.face`](../Tripod/Analysis/Chambers.lean#L122) · [`HasChartDeriv.min_nonneg`](../Tripod/Analysis/Chambers.lean#L136) · [`radii_cont`](../Tripod/Analysis/Chambers.lean#L144) · [`charts_continuous_iff`](../Tripod/Analysis/Chambers.lean#L147) · [`HasChartDeriv.add`](../Tripod/Analysis/Chambers.lean#L170) · [`HasChartDeriv.mul`](../Tripod/Analysis/Chambers.lean#L174) · [`HasChartDeriv.interior_min`](../Tripod/Analysis/Chambers.lean#L179)
 
+## Tripod.Analysis.Decode
+
+11 named proofs
+
+[`zero_radius_bound`](../Tripod/Analysis/Decode.lean#L14) · [`zero_next_small`](../Tripod/Analysis/Decode.lean#L21) · [`zero_off_ray`](../Tripod/Analysis/Decode.lean#L28) · [`zero_no_tie`](../Tripod/Analysis/Decode.lean#L42) · [`zero_recursion`](../Tripod/Analysis/Decode.lean#L57) · [`decoded_admissible`](../Tripod/Analysis/Decode.lean#L75) · [`radius_difference`](../Tripod/Analysis/Decode.lean#L94) · [`decode_zero`](../Tripod/Analysis/Decode.lean#L103) · [`unitZeros_image`](../Tripod/Analysis/Decode.lean#L118) · [`zero_bijection`](../Tripod/Analysis/Decode.lean#L125) · [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
+
 ## Tripod.Analysis.Functions
 
 12 named proofs
@@ -80,6 +86,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 13 named proofs
 
 [`pairing_apply`](../Tripod/Analysis/Gradients.lean#L16) · [`pairing_basis`](../Tripod/Analysis/Gradients.lean#L19) · [`squareGradient_apply`](../Tripod/Analysis/Gradients.lean#L30) · [`square_differential`](../Tripod/Analysis/Gradients.lean#L33) · [`square_hessian`](../Tripod/Analysis/Gradients.lean#L46) · [`hessian_form`](../Tripod/Analysis/Gradients.lean#L50) · [`hessian_pos`](../Tripod/Analysis/Gradients.lean#L54) · [`square_taylor`](../Tripod/Analysis/Gradients.lean#L62) · [`projectR_nonneg`](../Tripod/Analysis/Gradients.lean#L76) · [`project_fixed`](../Tripod/Analysis/Gradients.lean#L80) · [`projection_bound`](../Tripod/Analysis/Gradients.lean#L89) · [`projection_optimal`](../Tripod/Analysis/Gradients.lean#L102) · [`project_short`](../Tripod/Analysis/Gradients.lean#L112)
+
+## Tripod.Analysis.Itineraries
+
+23 named proofs
+
+[`stepSign_abs`](../Tripod/Analysis/Itineraries.lean#L32) · [`stepSign_sq`](../Tripod/Analysis/Itineraries.lean#L35) · [`codeSign_abs`](../Tripod/Analysis/Itineraries.lean#L38) · [`codeSign_sq`](../Tripod/Analysis/Itineraries.lean#L41) · [`codeTerm_abs`](../Tripod/Analysis/Itineraries.lean#L44) · [`code_summable`](../Tripod/Analysis/Itineraries.lean#L47) · [`codeTail_abs`](../Tripod/Analysis/Itineraries.lean#L51) · [`codeTail_succ`](../Tripod/Analysis/Itineraries.lean#L55) · [`codeRadius_abs`](../Tripod/Analysis/Itineraries.lean#L60) · [`codeRadius_succ`](../Tripod/Analysis/Itineraries.lean#L65) · [`codeRadius_pos`](../Tripod/Analysis/Itineraries.lean#L72) · [`codeTail_continuous`](../Tripod/Analysis/Itineraries.lean#L80) · [`codeValue_continuous`](../Tripod/Analysis/Itineraries.lean#L90) · [`codeValue_zero`](../Tripod/Analysis/Itineraries.lean#L93) · [`codeValue_one`](../Tripod/Analysis/Itineraries.lean#L96) · [`codeTail_change`](../Tripod/Analysis/Itineraries.lean#L100) · [`codeValue_slope`](../Tripod/Analysis/Itineraries.lean#L123) · [`codeValue_strict`](../Tripod/Analysis/Itineraries.lean#L131) · [`code_equation`](../Tripod/Analysis/Itineraries.lean#L135) · [`codeRoot_mem`](../Tripod/Analysis/Itineraries.lean#L147) · [`codeRoot_eq`](../Tripod/Analysis/Itineraries.lean#L149) · [`codeRoot_unique`](../Tripod/Analysis/Itineraries.lean#L151) · [`codeRoot_initial`](../Tripod/Analysis/Itineraries.lean#L154)
 
 ## Tripod.Analysis.Jacobians
 
@@ -105,11 +117,23 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`step_distance`](../Tripod/Analysis/Series.lean#L10) · [`series_limit`](../Tripod/Analysis/Series.lean#L17) · [`prefix_bound`](../Tripod/Analysis/Series.lean#L25) · [`radius_power`](../Tripod/Analysis/Series.lean#L40) · [`radius_product`](../Tripod/Analysis/Series.lean#L45) · [`term_size`](../Tripod/Analysis/Series.lean#L48) · [`exp_exists`](../Tripod/Analysis/Series.lean#L52) · [`expP_limit`](../Tripod/Analysis/Series.lean#L58) · [`size_limit`](../Tripod/Analysis/Series.lean#L61) · [`exp_error`](../Tripod/Analysis/Series.lean#L67) · [`origin_exp`](../Tripod/Analysis/Series.lean#L75) · [`pos_exp`](../Tripod/Analysis/Series.lean#L81) · [`e_value`](../Tripod/Analysis/Series.lean#L106) · [`negative_prefix`](../Tripod/Analysis/Series.lean#L108) · [`negative_exp`](../Tripod/Analysis/Series.lean#L113) · [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
 
+## Tripod.Analysis.TaylorTails
+
+15 named proofs
+
+[`taylor_pos`](../Tripod/Analysis/TaylorTails.lean#L16) · [`taylor_nonneg`](../Tripod/Analysis/TaylorTails.lean#L19) · [`taylor_mono`](../Tripod/Analysis/TaylorTails.lean#L22) · [`taylor_summable`](../Tripod/Analysis/TaylorTails.lean#L26) · [`taylor_tail_exp`](../Tripod/Analysis/TaylorTails.lean#L30) · [`taylor_tail_succ`](../Tripod/Analysis/TaylorTails.lean#L35) · [`taylor_tail_nonneg`](../Tripod/Analysis/TaylorTails.lean#L41) · [`taylor_tail_mono`](../Tripod/Analysis/TaylorTails.lean#L44) · [`taylor_tail_limit`](../Tripod/Analysis/TaylorTails.lean#L48) · [`taylor_step`](../Tripod/Analysis/TaylorTails.lean#L51) · [`taylor_ratio`](../Tripod/Analysis/TaylorTails.lean#L56) · [`taylor_tail_half`](../Tripod/Analysis/TaylorTails.lean#L61) · [`taylor_tail_bound`](../Tripod/Analysis/TaylorTails.lean#L72) · [`unit_power_change`](../Tripod/Analysis/TaylorTails.lean#L76) · [`taylor_change`](../Tripod/Analysis/TaylorTails.lean#L87)
+
 ## Tripod.Analysis.UnitExponential
 
 19 named proofs
 
 [`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11) · [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17) · [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22) · [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26) · [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32) · [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37) · [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49) · [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63) · [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70) · [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92) · [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97) · [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113) · [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128) · [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135) · [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143) · [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152) · [`unitRadius_pos`](../Tripod/Analysis/UnitExponential.lean#L159) · [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161) · [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
+
+## Tripod.Analysis.ZeroSet
+
+16 named proofs
+
+[`incoming_step`](../Tripod/Analysis/ZeroSet.lean#L16) · [`initial_prefix`](../Tripod/Analysis/ZeroSet.lean#L19) · [`incoming_term`](../Tripod/Analysis/ZeroSet.lean#L26) · [`prefix_step`](../Tripod/Analysis/ZeroSet.lean#L30) · [`ordered_tail_bound`](../Tripod/Analysis/ZeroSet.lean#L36) · [`realized_prefix`](../Tripod/Analysis/ZeroSet.lean#L45) · [`realized_radius`](../Tripod/Analysis/ZeroSet.lean#L80) · [`codeRoot_zero`](../Tripod/Analysis/ZeroSet.lean#L85) · [`recover_code`](../Tripod/Analysis/ZeroSet.lean#L101) · [`codeRoot_injective`](../Tripod/Analysis/ZeroSet.lean#L109) · [`unitZeros_symmetry`](../Tripod/Analysis/ZeroSet.lean#L116) · [`unitZeros_positive`](../Tripod/Analysis/ZeroSet.lean#L129) · [`spaced_admissible`](../Tripod/Analysis/ZeroSet.lean#L139) · [`spaced_injective`](../Tripod/Analysis/ZeroSet.lean#L147) · [`zeroEmbedding_injective`](../Tripod/Analysis/ZeroSet.lean#L156) · [`unitZeros_uncountable`](../Tripod/Analysis/ZeroSet.lean#L161)
 
 ## Tripod.Geometry.Circle
 

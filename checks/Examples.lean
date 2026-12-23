@@ -157,3 +157,12 @@ example : 0.298434491 < radius (expP (U 2)) ∧ radius (expP (U 2)) < 0.29843449
 example : expP (U 1) ⊕ₚ expP (U 2) = O := by
   rw [exp_second_unit,exp_third_unit]
   exact cancel unitRadius_pos (by decide)
+
+-- The all-switch sequence is a valid itinerary.
+example : expP (branch 1 (codeRoot fun _ => false)) = O :=
+  codeRoot_zero (by simp [admissible])
+
+example : Cardinal.mk (unitZeros 2) = Cardinal.mk ℝ :=
+  unitZeros_symmetry ▸ zero_cardinality
+
+example : ¬(unitZeros 1).Countable := unitZeros_uncountable

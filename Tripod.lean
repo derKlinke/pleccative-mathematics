@@ -11,13 +11,17 @@ public import Tripod.Algebra.SpectralReduction
 public import Tripod.Algebra.SpectrumBound
 public import Tripod.Algebra.SpectrumExistence
 public import Tripod.Analysis.Chambers
+public import Tripod.Analysis.Decode
 public import Tripod.Analysis.Functions
 public import Tripod.Analysis.Gradients
+public import Tripod.Analysis.Itineraries
 public import Tripod.Analysis.Jacobians
 public import Tripod.Analysis.Junction
 public import Tripod.Analysis.Metric
 public import Tripod.Analysis.Series
+public import Tripod.Analysis.TaylorTails
 public import Tripod.Analysis.UnitExponential
+public import Tripod.Analysis.ZeroSet
 public import Tripod.Geometry.Circle
 public import Tripod.Geometry.Euclidean
 public import Tripod.Geometry.Routes

@@ -1,0 +1,58 @@
+\section{Zeros of the ordered exponential}\label{sec:zeros}
+The values $\EP(o)=U_0$ and $\EP(U_1)=\p r$ force a zero between the two inputs, since the image of a connected path joining different open rays contains the vertex. In fact there are continuum many such zeros. We identify them by recording which summand determines the surviving sign at each step.
+
+\begin{defn}[Itineraries]
+For $0<t<1$ let $a_n(t)=t^n/n!$ and put $Q_k(t)=P_{k+2}([1,t])$. Thus $Q_0(t)=[0,1-t]$, and the next term added to $Q_k(t)$ has radius $a_{k+2}(t)$ and label $k+2$ modulo three. Write $c_k=1$ for \emph{retention} when $\rho(Q_k)>a_{k+2}$ and $c_k=0$ for a \emph{switch} when $\rho(Q_k)<a_{k+2}$. At the zeros considered below equality cannot occur. Let
+\[
+ \Sigma=\{c\in\{0,1\}^{\N}:c_0=0,\ c_k c_{k+1}=0\text{ for all }k\ge0\}.
+\]
+For any binary sequence $c$, set $\varepsilon_k=2c_k-1$, $\sigma_0=1$ and $\sigma_{k+1}=\sigma_k\varepsilon_k$.
+\end{defn}
+\lean{Itinerary, incoming, orderedPrefix, retains, initial_prefix, incoming_term, prefix_step, admissible, stepSign, codeSign}%
+
+\begin{thm}[Coding the zeros]\label{thm:zeros}
+For each $c\in\Sigma$ the scalar equation
+\begin{equation}\label{eq:itinerary}
+ G_c(t):=t+\sum_{k=0}^\infty \sigma_k a_{k+2}(t)=1
+\end{equation}
+has exactly one solution $\tau(c)\in(0,1)$. The map $c\mapsto\tau(c)$ is a bijection from $\Sigma$ onto
+\[
+ Z=\{t\in(0,1):\EP([1,t])=o\}.
+\]
+The same set of radii gives the zeros of $\EP([2,t])$ on this interval. Its cardinality is that of $\R$.
+\end{thm}
+
+\begin{proof}
+\emph{Tail estimates.} Put $T_n(t)=\sum_{j\ge n}a_j(t)$. For $0\le t\le1$ and $n\ge2$, one has $3a_{n+1}\le a_n$. Summing this inequality over all subsequent indices gives $3T_{n+1}\le T_n$ and hence
+\begin{equation}\label{eq:small-tail}
+ T_{n+1}\le\tfrac12 a_n,\qquad T_n\le\tfrac32 a_n .
+\end{equation}
+For any $c$ define
+\[
+ R_k(t)=\sigma_k\sum_{j\ge k}\sigma_j a_{j+2}(t).
+\]
+The first term dominates the rest, so
+\begin{equation}\label{eq:radius-code}
+ \tfrac12 a_{k+2}\le R_k\le T_{k+2},\qquad
+ R_k=a_{k+2}+\varepsilon_k R_{k+1}.
+\end{equation}
+In particular $R_k>0$ for $t>0$.
+\lean{taylorSize, taylorTail, taylor_summable, taylor_tail_exp, taylor_step, taylor_ratio, taylor_tail_half, taylor_tail_bound, taylor_tail_limit}%
+\lean{codeTerm, codeTail, codeRadius, codeTerm_abs, code_summable, codeTail_abs, codeTail_succ, codeRadius_abs, codeRadius_succ, codeRadius_pos}%
+
+\emph{The scalar equation.} Uniform convergence on $[0,1]$ follows by comparison with $\sum 1/n!$. Furthermore $G_c(0)=0$ and $G_c(1)=1+R_0(1)>1$. For $0\le s\le t\le1$, the inequality $t^n-s^n\le n(t-s)$ bounds the change of all terms of degree at least three in absolute value by $T_2(1)(t-s)\le3(t-s)/4$. The quadratic term is nondecreasing. Consequently
+\begin{equation}\label{eq:code-slope}
+ G_c(t)-G_c(s)\ge(t-s)/4 .
+\end{equation}
+Continuity and strict increase give the unique solution. This part applies even to binary sequences outside $\Sigma$.
+\lean{unit_power_change, taylor_change, codeValue, codeTail_continuous, codeValue_continuous, codeValue_zero, codeValue_one, codeTail_change, codeValue_slope, codeValue_strict, code_equation, codeRoot, codeRoot_eq, codeRoot_unique}%
+
+\emph{Realization.} Fix $c\in\Sigma$ and $t=\tau(c)$. By \eqref{eq:itinerary}, $R_0=1-t=\rho(Q_0)$. We claim that $\rho(Q_k)=R_k$ and the label of $Q_k$ differs from $k+2$ at every step. At $k=0$ the labels are $0$ and $2$. Suppose the claim holds at $k$. If $c_k=0$, \eqref{eq:radius-code} gives $R_k<a_{k+2}$. Cancellation therefore leaves radius $R_{k+1}$ on label $k+2$, different from the next incoming label. If $c_k=1$, then $k>0$ and the preceding step was a switch. Thus $Q_k$ has label $k+1$. Now $R_k>a_{k+2}$, so the new point retains that label with radius $R_{k+1}$. Its label also differs from the next incoming label $k+3$. The induction proves the claim and recovers the entire sequence from the strict comparisons. Since $R_k\le T_{k+2}\to0$, the exponential is $o$. Recovery proves injectivity.
+\lean{codeRoot_initial, realized_prefix, realized_radius, codeRoot_zero, recover_code, codeRoot_injective}%
+
+\emph{Exhaustion.} Let $t\in Z$ and put $r_k=\rho(Q_k(t))$. The error bound from Section~\ref{sec:series} gives $r_k\le T_{k+2}$. By \eqref{eq:small-tail}, $r_{k+1}<a_{k+2}$. Hence $Q_k$ cannot be $o$ or have the incoming label. A tie would force $Q_{k+1}=o$, so all comparisons are strict. Retaining the initial label would make it equal to the next incoming label. Two successive retentions would require the same label to differ from three consecutive residues. Both are impossible. Thus the comparisons define $c\in\Sigma$ and $r_k=a_{k+2}+\varepsilon_k r_{k+1}$. It follows that $|r_k-R_k|=|r_{k+1}-R_{k+1}|$ for every $k$. Both radii tend to zero, hence $1-t=r_0=R_0$. This proves \eqref{eq:itinerary} and surjectivity.
+\lean{ordered_tail_bound, zero_radius_bound, zero_next_small, zero_off_ray, zero_no_tie, zero_recursion, decoded_admissible, radius_difference, decode_zero, unitZeros_image, zero_bijection}%
+
+Conjugation exchanges rays $1$ and $2$ and commutes with $\EP$. Finally $\Sigma$ contains every sequence with $c_{2k}=0$ and $c_{2k+1}$ arbitrary. This embeds the power set of $\N$ into $Z\subset\R$, proving the cardinality assertion.
+\end{proof}
+\lean{unitZeros, unitZeros_symmetry, unitZeros_positive, spacedCode, spaced_admissible, spaced_injective, zeroEmbedding_injective, unitZeros_uncountable, zero_cardinality}%

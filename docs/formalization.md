@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **567 named theorems**. The paper points to 534 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **632 named theorems**. The paper points to 603 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -17,13 +17,17 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 | [Algebra.SpectrumBound](../Tripod/Algebra/SpectrumBound.lean) | 17 |
 | [Algebra.SpectrumExistence](../Tripod/Algebra/SpectrumExistence.lean) | 15 |
 | [Analysis.Chambers](../Tripod/Analysis/Chambers.lean) | 22 |
+| [Analysis.Decode](../Tripod/Analysis/Decode.lean) | 11 |
 | [Analysis.Functions](../Tripod/Analysis/Functions.lean) | 12 |
 | [Analysis.Gradients](../Tripod/Analysis/Gradients.lean) | 13 |
+| [Analysis.Itineraries](../Tripod/Analysis/Itineraries.lean) | 23 |
 | [Analysis.Jacobians](../Tripod/Analysis/Jacobians.lean) | 18 |
 | [Analysis.Junction](../Tripod/Analysis/Junction.lean) | 15 |
 | [Analysis.Metric](../Tripod/Analysis/Metric.lean) | 32 |
 | [Analysis.Series](../Tripod/Analysis/Series.lean) | 16 |
+| [Analysis.TaylorTails](../Tripod/Analysis/TaylorTails.lean) | 15 |
 | [Analysis.UnitExponential](../Tripod/Analysis/UnitExponential.lean) | 19 |
+| [Analysis.ZeroSet](../Tripod/Analysis/ZeroSet.lean) | 16 |
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
 | [Geometry.Routes](../Tripod/Geometry/Routes.lean) | 10 |
@@ -135,7 +139,19 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 - [Line 110](../paper/sections/series.tex#L110) · [`phaseTerm`](../Tripod/Analysis/UnitExponential.lean#L61), [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63), [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70), [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92), [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97), [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113), [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128), [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135), [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143), [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152), [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161), [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
 - [Line 113](../paper/sections/series.tex#L113) · [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
 
-## 8. The unit circle and trigonometric coordinates
+## 8. Zeros of the ordered exponential
+
+[LaTeX source](../paper/sections/zeros.tex)
+
+- [Line 11](../paper/sections/zeros.tex#L11) · [`Itinerary`](../Tripod/Analysis/Itineraries.lean#L12), [`incoming`](../Tripod/Analysis/ZeroSet.lean#L10), [`orderedPrefix`](../Tripod/Analysis/ZeroSet.lean#L11), [`retains`](../Tripod/Analysis/ZeroSet.lean#L12), [`initial_prefix`](../Tripod/Analysis/ZeroSet.lean#L19), [`incoming_term`](../Tripod/Analysis/ZeroSet.lean#L26), [`prefix_step`](../Tripod/Analysis/ZeroSet.lean#L30), [`admissible`](../Tripod/Analysis/Itineraries.lean#L15), [`stepSign`](../Tripod/Analysis/Itineraries.lean#L17), [`codeSign`](../Tripod/Analysis/Itineraries.lean#L19)
+- [Line 40](../paper/sections/zeros.tex#L40) · [`taylorSize`](../Tripod/Analysis/TaylorTails.lean#L11), [`taylorTail`](../Tripod/Analysis/TaylorTails.lean#L12), [`taylor_summable`](../Tripod/Analysis/TaylorTails.lean#L26), [`taylor_tail_exp`](../Tripod/Analysis/TaylorTails.lean#L30), [`taylor_step`](../Tripod/Analysis/TaylorTails.lean#L51), [`taylor_ratio`](../Tripod/Analysis/TaylorTails.lean#L56), [`taylor_tail_half`](../Tripod/Analysis/TaylorTails.lean#L61), [`taylor_tail_bound`](../Tripod/Analysis/TaylorTails.lean#L72), [`taylor_tail_limit`](../Tripod/Analysis/TaylorTails.lean#L48)
+- [Line 41](../paper/sections/zeros.tex#L41) · [`codeTerm`](../Tripod/Analysis/Itineraries.lean#L23), [`codeTail`](../Tripod/Analysis/Itineraries.lean#L26), [`codeRadius`](../Tripod/Analysis/Itineraries.lean#L27), [`codeTerm_abs`](../Tripod/Analysis/Itineraries.lean#L44), [`code_summable`](../Tripod/Analysis/Itineraries.lean#L47), [`codeTail_abs`](../Tripod/Analysis/Itineraries.lean#L51), [`codeTail_succ`](../Tripod/Analysis/Itineraries.lean#L55), [`codeRadius_abs`](../Tripod/Analysis/Itineraries.lean#L60), [`codeRadius_succ`](../Tripod/Analysis/Itineraries.lean#L65), [`codeRadius_pos`](../Tripod/Analysis/Itineraries.lean#L72)
+- [Line 48](../paper/sections/zeros.tex#L48) · [`unit_power_change`](../Tripod/Analysis/TaylorTails.lean#L76), [`taylor_change`](../Tripod/Analysis/TaylorTails.lean#L87), [`codeValue`](../Tripod/Analysis/Itineraries.lean#L28), [`codeTail_continuous`](../Tripod/Analysis/Itineraries.lean#L80), [`codeValue_continuous`](../Tripod/Analysis/Itineraries.lean#L90), [`codeValue_zero`](../Tripod/Analysis/Itineraries.lean#L93), [`codeValue_one`](../Tripod/Analysis/Itineraries.lean#L96), [`codeTail_change`](../Tripod/Analysis/Itineraries.lean#L100), [`codeValue_slope`](../Tripod/Analysis/Itineraries.lean#L123), [`codeValue_strict`](../Tripod/Analysis/Itineraries.lean#L131), [`code_equation`](../Tripod/Analysis/Itineraries.lean#L135), [`codeRoot`](../Tripod/Analysis/Itineraries.lean#L145), [`codeRoot_eq`](../Tripod/Analysis/Itineraries.lean#L149), [`codeRoot_unique`](../Tripod/Analysis/Itineraries.lean#L151)
+- [Line 51](../paper/sections/zeros.tex#L51) · [`codeRoot_initial`](../Tripod/Analysis/Itineraries.lean#L154), [`realized_prefix`](../Tripod/Analysis/ZeroSet.lean#L45), [`realized_radius`](../Tripod/Analysis/ZeroSet.lean#L80), [`codeRoot_zero`](../Tripod/Analysis/ZeroSet.lean#L85), [`recover_code`](../Tripod/Analysis/ZeroSet.lean#L101), [`codeRoot_injective`](../Tripod/Analysis/ZeroSet.lean#L109)
+- [Line 54](../paper/sections/zeros.tex#L54) · [`ordered_tail_bound`](../Tripod/Analysis/ZeroSet.lean#L36), [`zero_radius_bound`](../Tripod/Analysis/Decode.lean#L14), [`zero_next_small`](../Tripod/Analysis/Decode.lean#L21), [`zero_off_ray`](../Tripod/Analysis/Decode.lean#L28), [`zero_no_tie`](../Tripod/Analysis/Decode.lean#L42), [`zero_recursion`](../Tripod/Analysis/Decode.lean#L57), [`decoded_admissible`](../Tripod/Analysis/Decode.lean#L75), [`radius_difference`](../Tripod/Analysis/Decode.lean#L94), [`decode_zero`](../Tripod/Analysis/Decode.lean#L103), [`unitZeros_image`](../Tripod/Analysis/Decode.lean#L118), [`zero_bijection`](../Tripod/Analysis/Decode.lean#L125)
+- [Line 58](../paper/sections/zeros.tex#L58) · [`unitZeros`](../Tripod/Analysis/ZeroSet.lean#L114), [`unitZeros_symmetry`](../Tripod/Analysis/ZeroSet.lean#L116), [`unitZeros_positive`](../Tripod/Analysis/ZeroSet.lean#L129), [`spacedCode`](../Tripod/Analysis/ZeroSet.lean#L136), [`spaced_admissible`](../Tripod/Analysis/ZeroSet.lean#L139), [`spaced_injective`](../Tripod/Analysis/ZeroSet.lean#L147), [`zeroEmbedding_injective`](../Tripod/Analysis/ZeroSet.lean#L156), [`unitZeros_uncountable`](../Tripod/Analysis/ZeroSet.lean#L161), [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
+
+## 9. The unit circle and trigonometric coordinates
 
 [LaTeX source](../paper/sections/circle.tex)
 
@@ -146,7 +162,7 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 - [Line 97](../paper/sections/circle.tex#L97) · [`Route.join`](../Tripod/Geometry/Routes.lean#L37), [`Route.reverse`](../Tripod/Geometry/Routes.lean#L27), [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66), [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71), [`Route.trig`](../Tripod/Geometry/Routes.lean#L88)
 - [Line 98](../paper/sections/circle.tex#L98) · [`four_period`](../Tripod/Geometry/Routes.lean#L94), [`six_period`](../Tripod/Geometry/Routes.lean#L99), [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105), [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115)
 
-## 9. Kirchhoff conditions on the tripod
+## 10. Kirchhoff conditions on the tripod
 
 [LaTeX source](../paper/sections/junction.tex)
 
@@ -154,7 +170,7 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 - [Line 33](../paper/sections/junction.tex#L33) · [`scatter_formula`](../Tripod/Analysis/Junction.lean#L23), [`scatter_total`](../Tripod/Analysis/Junction.lean#L25), [`scatter_twice`](../Tripod/Analysis/Junction.lean#L27), [`scatter_const`](../Tripod/Analysis/Junction.lean#L29), [`scatter_balanced`](../Tripod/Analysis/Junction.lean#L31)
 - [Line 34](../paper/sections/junction.tex#L34) · [`conserved`](../Tripod/Analysis/Junction.lean#L35), [`decompose`](../Tripod/Analysis/Junction.lean#L37), [`continuity_rule`](../Tripod/Analysis/Junction.lean#L43), [`flux_rule`](../Tripod/Analysis/Junction.lean#L46)
 
-## 10. Length measure and integration
+## 11. Length measure and integration
 
 [LaTeX source](../paper/sections/integration.tex)
 
@@ -169,7 +185,7 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 - [Line 72](../paper/sections/integration.tex#L72) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123), [`harmonic_second`](../Tripod/Measure/Green.lean#L128), [`oscillation_equation`](../Tripod/Measure/Green.lean#L144), [`oscillation_flux`](../Tripod/Measure/Green.lean#L149)
 - [Line 73](../paper/sections/integration.tex#L73) · [`symmetric_mode`](../Tripod/Measure/Green.lean#L153), [`balanced_mode`](../Tripod/Measure/Green.lean#L159), [`distinct_modes`](../Tripod/Measure/Green.lean#L165)
 
-## 11. Area on the product of two tripods
+## 12. Area on the product of two tripods
 
 [LaTeX source](../paper/sections/area.tex)
 
@@ -179,7 +195,7 @@ The library has **567 named theorems**. The paper points to 534 distinct declara
 - [Line 29](../paper/sections/area.tex#L29) · [`radius_level_null`](../Tripod/Measure/Area.lean#L128), [`circle_area_zero`](../Tripod/Measure/Area.lean#L136)
 - [Line 41](../paper/sections/area.tex#L41) · [`cell_image_volume`](../Tripod/Measure/Area.lean#L150), [`cell_change_variables`](../Tripod/Measure/Area.lean#L160)
 
-## 12. Fréchet means and probability on the tripod
+## 13. Fréchet means and probability on the tripod
 
 [LaTeX source](../paper/sections/probability.tex)
 
