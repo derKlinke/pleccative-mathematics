@@ -1,5 +1,5 @@
 module
-public import Tripod.Coordinates
+public import Tripod.Algebra.Coordinates
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds

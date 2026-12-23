@@ -1,41 +1,43 @@
 # Pleccative mathematics
 
-This project studies the real three-ray metric tripod using Lean 4 and Mathlib.
-The three signs are labelled 0 (positive), 1 (negative) and 2 (pleccative).
-A point carries one positive radius or is the common origin.
-The order of parentheses is part of any sum with three or more terms.
+What happens when a number can point in **three** directions? This project
+studies a real metric tripod, with cancellation across different rays and
+cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
 
-## Reading the project
+[Theorem index](docs/theorems.md) · [Interactive unit graph](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
-Start with [the scalar theory](Tripod.lean). The three labels form a cyclic
-group under multiplication of signs, while addition is nonassociative.
-[Coordinates](Tripod/Coordinates.lean) develops matrix products, conjugation and a
-collapse theorem for associative images. [Euclidean geometry](Tripod/Euclidean.lean)
-provides lengths and the product metric. [Analysis](Tripod/Analysis.lean),
-[series](Tripod/Series.lean) and [functions](Tripod/Functions.lean) cover limits and
-exponentials. The [circle](Tripod/Circle.lean), [routes](Tripod/Routes.lean) and
-[junction](Tripod/Junction.lean) modules give the unit graph and waves.
+## Explore
 
-Download [UnitGraph.html](UnitGraph.html) and open it locally to compare the
-four-arc and six-arc routes. It runs offline.
+| Question | Start here |
+| --- | --- |
+| When does subtraction have two answers? | [Scalar arithmetic](Tripod/Algebra/Scalar.lean) |
+| Can a matrix fail to be linear? | [Coordinate algebra](Tripod/Algebra/Coordinates.lean) |
+| Where does the exponential of the negative unit land? | [Series](Tripod/Analysis/Series.lean) |
+| What takes the place of the unit circle? | [Unit graph and routes](Tripod/Geometry/README.md) |
+| How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
 
-The unified paper and its extensions to determinants, eigenvalues, calculus
-and probability are in development on this branch.
+The unified article and new chapters are under development on this branch.
+The Lean library and the paper share one notation guide in [Tripod/](Tripod/README.md).
 
-## Reproduction
+## Run locally
 
-With elan installed, run the following commands in the project directory.
+Install [elan](https://lean-lang.org/install/), Python 3.10+ and GNU Make.
+The toolchain and dependency commits are pinned. From the project root run
 
-    lake exe cache get
-    lake build
-    lake env lean Examples.lean
-    lake env lean AuditAll.lean
+```sh
+make cache
+make verify
+```
 
-The first run downloads dependencies. The exact Mathlib commit and Lean version
-are pinned. The build uses the standard Lean library and Mathlib. The output of
-the dependency audit is recorded in [audit-all.txt](audit-all.txt). After
-adding named theorems, run the audit generator with Python 3.
+The first command requests the Mathlib modules imported here and their dependencies.
+The second builds the Lean sources, checks worked examples, and verifies the
+axiom report. [Checks](checks/README.md) explains what is covered.
 
-The included [arXiv preprint style](arxiv.sty) is from
-[George Kour](https://github.com/kourgeorge/arxiv-style) under the
-[MIT license](arxiv-license.txt).
+## Layout
+
+- [Tripod/](Tripod/README.md) contains the mathematical definitions and proofs.
+- [paper/](paper/README.md) contains the LaTeX preprint.
+- [demos/](demos/README.md) contains interactive local visualizations.
+- [docs/](docs/theorems.md) indexes theorem names and exact source lines.
+- [checks/](checks/README.md) contains examples and dependency checks.
+- [scripts/](scripts/) contains the index and audit tools.

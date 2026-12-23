@@ -1,5 +1,5 @@
 module
-public import Tripod.Circle
+public import Tripod.Geometry.Circle
 @[expose] public section
 noncomputable section
 namespace Tripod

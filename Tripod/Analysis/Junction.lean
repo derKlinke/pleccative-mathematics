@@ -1,5 +1,5 @@
 module
-public import Tripod.Analysis
+public import Tripod.Analysis.Metric
 @[expose] public section
 noncomputable section
 namespace Tripod

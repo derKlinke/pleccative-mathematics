@@ -1,5 +1,5 @@
 module
-public import Tripod
+public import Tripod.Algebra.Scalar
 @[expose] public section
 noncomputable section
 namespace Tripod
@@ -11,19 +11,19 @@ def sumV (x y : Vec I) : Vec I := fun i => x i ⊕ₚ y i
 def act (a : Point) (x : Vec I) : Vec I := fun i => a ⊗ₚ x i
 
 theorem vector_comm (x y : Vec I) : sumV x y = sumV y x :=
-  funext fun _ => plus_comm .. 
+  funext fun _ => plus_comm ..
 theorem vector_zero (x : Vec I) : sumV x (fun _ => O) = x :=
   funext fun _ => plus_O _
 theorem vector_unit (x : Vec I) : act unit x = x :=
   funext fun _ => unit_times _
 theorem vector_assoc (a b : Point) (x : Vec I) : act (a ⊗ₚ b) x = act a (act b x) :=
-  funext fun _ => times_assoc .. 
+  funext fun _ => times_assoc ..
 theorem vector_distrib (a : Point) (x y : Vec I) :
     act a (sumV x y) = sumV (act a x) (act a y) :=
-  funext fun _ => distribute .. 
+  funext fun _ => distribute ..
 theorem scalar_distrib (a b : Point) (x : Vec I) :
     act (a ⊕ₚ b) x = sumV (act a x) (act b x) :=
-  funext fun _ => distribute_right .. 
+  funext fun _ => distribute_right ..
 
 def U (s : Sign) := ray s 1 one_pos
 theorem witness : (U 0 ⊕ₚ U 1) ⊕ₚ U 2 ≠ U 0 ⊕ₚ (U 1 ⊕ₚ U 2) :=

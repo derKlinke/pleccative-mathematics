@@ -1,16 +1,33 @@
 module
 
 import Tripod
-import Tripod.Analysis
-import Tripod.Circle
-import Tripod.Coordinates
-import Tripod.Euclidean
-import Tripod.Functions
-import Tripod.Junction
-import Tripod.Routes
-import Tripod.Series
 
--- Tripod.lean
+-- Tripod/Algebra/Coordinates.lean
+#print axioms Tripod.vector_comm
+#print axioms Tripod.vector_zero
+#print axioms Tripod.vector_unit
+#print axioms Tripod.vector_assoc
+#print axioms Tripod.vector_distrib
+#print axioms Tripod.scalar_distrib
+#print axioms Tripod.witness
+#print axioms Tripod.vector_failure
+#print axioms Tripod.star_twice
+#print axioms Tripod.star_product
+#print axioms Tripod.star_sum
+#print axioms Tripod.reduce_scale
+#print axioms Tripod.reduce_star
+#print axioms Tripod.hermitian
+#print axioms Tripod.dot_scale
+#print axioms Tripod.pos_add
+#print axioms Tripod.energy
+#print axioms Tripod.homogeneous
+#print axioms Tripod.id_left
+#print axioms Tripod.id_right
+#print axioms Tripod.matrix_failure
+#print axioms Tripod.linear_failure
+#print axioms Tripod.collapse
+
+-- Tripod/Algebra/Scalar.lean
 #print axioms Tripod.d_symm
 #print axioms Tripod.d_zero
 #print axioms Tripod.plus_O
@@ -75,7 +92,38 @@ import Tripod.Series
 #print axioms Tripod.sign_count
 #print axioms Tripod.quadratic
 
--- Tripod/Analysis.lean
+-- Tripod/Analysis/Functions.lean
+#print axioms Tripod.homogeneous_maps
+#print axioms Tripod.homogeneous_cont
+#print axioms Tripod.homogeneous_additive
+#print axioms Tripod.product_bound
+#print axioms Tripod.continuous_product
+#print axioms Tripod.translation_short
+#print axioms Tripod.sum_bound
+#print axioms Tripod.continuous_sum
+#print axioms Tripod.powers_cont
+#print axioms Tripod.polynomial_cont
+#print axioms Tripod.prefix_cont
+#print axioms Tripod.expP_cont
+
+-- Tripod/Analysis/Junction.lean
+#print axioms Tripod.balanced_iff
+#print axioms Tripod.scatter_formula
+#print axioms Tripod.scatter_total
+#print axioms Tripod.scatter_twice
+#print axioms Tripod.scatter_const
+#print axioms Tripod.scatter_balanced
+#print axioms Tripod.conserved
+#print axioms Tripod.decompose
+#print axioms Tripod.continuity_rule
+#print axioms Tripod.flux_rule
+#print axioms Tripod.mode_cont
+#print axioms Tripod.mode_ray
+#print axioms Tripod.profile_deriv
+#print axioms Tripod.harmonic
+#print axioms Tripod.mode_derivative
+
+-- Tripod/Analysis/Metric.lean
 #print axioms Tripod.radius_nonneg
 #print axioms Tripod.radius_dist
 #print axioms Tripod.radius_cont
@@ -106,7 +154,25 @@ import Tripod.Series
 #print axioms Tripod.outward_deriv
 #print axioms Tripod.outgoing_sum
 
--- Tripod/Circle.lean
+-- Tripod/Analysis/Series.lean
+#print axioms Tripod.step_distance
+#print axioms Tripod.series_limit
+#print axioms Tripod.prefix_bound
+#print axioms Tripod.radius_power
+#print axioms Tripod.radius_product
+#print axioms Tripod.term_size
+#print axioms Tripod.exp_exists
+#print axioms Tripod.expP_limit
+#print axioms Tripod.size_limit
+#print axioms Tripod.exp_error
+#print axioms Tripod.origin_exp
+#print axioms Tripod.pos_exp
+#print axioms Tripod.e_value
+#print axioms Tripod.negative_prefix
+#print axioms Tripod.negative_exp
+#print axioms Tripod.series_not_exp_law
+
+-- Tripod/Geometry/Circle.lean
 #print axioms Tripod.unit_points
 #print axioms Tripod.unit_separation
 #print axioms Tripod.qpos
@@ -128,32 +194,7 @@ import Tripod.Series
 #print axioms Tripod.arc_length
 #print axioms Tripod.arc_areas
 
--- Tripod/Coordinates.lean
-#print axioms Tripod.vector_comm
-#print axioms Tripod.vector_zero
-#print axioms Tripod.vector_unit
-#print axioms Tripod.vector_assoc
-#print axioms Tripod.vector_distrib
-#print axioms Tripod.scalar_distrib
-#print axioms Tripod.witness
-#print axioms Tripod.vector_failure
-#print axioms Tripod.star_twice
-#print axioms Tripod.star_product
-#print axioms Tripod.star_sum
-#print axioms Tripod.reduce_scale
-#print axioms Tripod.reduce_star
-#print axioms Tripod.hermitian
-#print axioms Tripod.dot_scale
-#print axioms Tripod.pos_add
-#print axioms Tripod.energy
-#print axioms Tripod.homogeneous
-#print axioms Tripod.id_left
-#print axioms Tripod.id_right
-#print axioms Tripod.matrix_failure
-#print axioms Tripod.linear_failure
-#print axioms Tripod.collapse
-
--- Tripod/Euclidean.lean
+-- Tripod/Geometry/Euclidean.lean
 #print axioms Tripod.D_nonneg
 #print axioms Tripod.D_symm
 #print axioms Tripod.D_sq
@@ -168,38 +209,7 @@ import Tripod.Series
 #print axioms Tripod.schwarz
 #print axioms Tripod.norm_triangle
 
--- Tripod/Functions.lean
-#print axioms Tripod.homogeneous_maps
-#print axioms Tripod.homogeneous_cont
-#print axioms Tripod.homogeneous_additive
-#print axioms Tripod.product_bound
-#print axioms Tripod.continuous_product
-#print axioms Tripod.translation_short
-#print axioms Tripod.sum_bound
-#print axioms Tripod.continuous_sum
-#print axioms Tripod.powers_cont
-#print axioms Tripod.polynomial_cont
-#print axioms Tripod.prefix_cont
-#print axioms Tripod.expP_cont
-
--- Tripod/Junction.lean
-#print axioms Tripod.balanced_iff
-#print axioms Tripod.scatter_formula
-#print axioms Tripod.scatter_total
-#print axioms Tripod.scatter_twice
-#print axioms Tripod.scatter_const
-#print axioms Tripod.scatter_balanced
-#print axioms Tripod.conserved
-#print axioms Tripod.decompose
-#print axioms Tripod.continuity_rule
-#print axioms Tripod.flux_rule
-#print axioms Tripod.mode_cont
-#print axioms Tripod.mode_ray
-#print axioms Tripod.profile_deriv
-#print axioms Tripod.harmonic
-#print axioms Tripod.mode_derivative
-
--- Tripod/Routes.lean
+-- Tripod/Geometry/Routes.lean
 #print axioms Tripod.Route.wave_cont
 #print axioms Tripod.Route.wave_period
 #print axioms Tripod.Route.wave_unit
@@ -210,21 +220,3 @@ import Tripod.Series
 #print axioms Tripod.six_at_two_pi
 #print axioms Tripod.six_not_two_pi
 #print axioms Tripod.graph_length
-
--- Tripod/Series.lean
-#print axioms Tripod.step_distance
-#print axioms Tripod.series_limit
-#print axioms Tripod.prefix_bound
-#print axioms Tripod.radius_power
-#print axioms Tripod.radius_product
-#print axioms Tripod.term_size
-#print axioms Tripod.exp_exists
-#print axioms Tripod.expP_limit
-#print axioms Tripod.size_limit
-#print axioms Tripod.exp_error
-#print axioms Tripod.origin_exp
-#print axioms Tripod.pos_exp
-#print axioms Tripod.e_value
-#print axioms Tripod.negative_prefix
-#print axioms Tripod.negative_exp
-#print axioms Tripod.series_not_exp_law

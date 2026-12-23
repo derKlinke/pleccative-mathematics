@@ -1,5 +1,5 @@
 module
-public import Tripod.Series
+public import Tripod.Analysis.Series
 @[expose] public section
 noncomputable section
 namespace Tripod
