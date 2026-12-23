@@ -391,6 +391,27 @@ import Tripod
 #print axioms Tripod.negative_exp
 #print axioms Tripod.series_not_exp_law
 
+-- Tripod/Analysis/UnitExponential.lean
+#print axioms Tripod.star_isometry
+#print axioms Tripod.star_power
+#print axioms Tripod.star_term
+#print axioms Tripod.star_prefix
+#print axioms Tripod.star_exp
+#print axioms Tripod.partial_distance_three
+#print axioms Tripod.unit_prefix_ray
+#print axioms Tripod.unit_term_fold
+#print axioms Tripod.unit_prefix_fold
+#print axioms Tripod.cubicPhase_cube
+#print axioms Tripod.cubicPhase_coeff
+#print axioms Tripod.phase_hasSum
+#print axioms Tripod.unitRadius_trig
+#print axioms Tripod.unitRadius_fold
+#print axioms Tripod.unitRadius_approx
+#print axioms Tripod.unitRadius_bounds
+#print axioms Tripod.unitRadius_pos
+#print axioms Tripod.exp_second_unit
+#print axioms Tripod.exp_third_unit
+
 -- Tripod/Geometry/Circle.lean
 #print axioms Tripod.unit_points
 #print axioms Tripod.unit_separation

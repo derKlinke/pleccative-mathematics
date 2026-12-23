@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **548 named theorems**. The paper points to 515 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **567 named theorems**. The paper points to 534 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -23,6 +23,7 @@ The library has **548 named theorems**. The paper points to 515 distinct declara
 | [Analysis.Junction](../Tripod/Analysis/Junction.lean) | 15 |
 | [Analysis.Metric](../Tripod/Analysis/Metric.lean) | 32 |
 | [Analysis.Series](../Tripod/Analysis/Series.lean) | 16 |
+| [Analysis.UnitExponential](../Tripod/Analysis/UnitExponential.lean) | 19 |
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
 | [Geometry.Routes](../Tripod/Geometry/Routes.lean) | 10 |
@@ -130,7 +131,9 @@ The library has **548 named theorems**. The paper points to 515 distinct declara
 - [Line 52](../paper/sections/series.tex#L52) · [`growth_ray`](../Tripod/Analysis/Metric.lean#L159), [`unit_growth`](../Tripod/Analysis/Metric.lean#L165), [`outward_deriv`](../Tripod/Analysis/Metric.lean#L182), [`growth_integral`](../Tripod/Analysis/Metric.lean#L173), [`outgoing_sum`](../Tripod/Analysis/Metric.lean#L189)
 - [Line 68](../paper/sections/series.tex#L68) · [`term_size`](../Tripod/Analysis/Series.lean#L48), [`exp_exists`](../Tripod/Analysis/Series.lean#L52), [`size_limit`](../Tripod/Analysis/Series.lean#L61), [`exp_error`](../Tripod/Analysis/Series.lean#L67), [`prefix_cont`](../Tripod/Analysis/Functions.lean#L86), [`expP_cont`](../Tripod/Analysis/Functions.lean#L89)
 - [Line 78](../paper/sections/series.tex#L78) · [`origin_exp`](../Tripod/Analysis/Series.lean#L75), [`pos_exp`](../Tripod/Analysis/Series.lean#L81), [`e_value`](../Tripod/Analysis/Series.lean#L106), [`e_limit`](../Tripod/Analysis/Metric.lean#L155), [`e_bounds`](../Tripod/Analysis/Metric.lean#L153)
-- [Line 111](../paper/sections/series.tex#L111) · [`negative_prefix`](../Tripod/Analysis/Series.lean#L108), [`negative_exp`](../Tripod/Analysis/Series.lean#L113), [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
+- [Line 109](../paper/sections/series.tex#L109) · [`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11), [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17), [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22), [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26), [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32), [`negative_prefix`](../Tripod/Analysis/Series.lean#L108), [`negative_exp`](../Tripod/Analysis/Series.lean#L113), [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37), [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49)
+- [Line 110](../paper/sections/series.tex#L110) · [`phaseTerm`](../Tripod/Analysis/UnitExponential.lean#L61), [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63), [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70), [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92), [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97), [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113), [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128), [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135), [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143), [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152), [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161), [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
+- [Line 113](../paper/sections/series.tex#L113) · [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
 
 ## 8. The unit circle and trigonometric coordinates
 

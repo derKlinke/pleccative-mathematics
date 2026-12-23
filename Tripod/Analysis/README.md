@@ -4,6 +4,8 @@
    studies real exponential charts obtained by folding.
 2. [Series](Series.lean) works directly on the tripod. Ordered partial sums
    converge whenever the real sum of radii converges.
+   [Unit exponential](UnitExponential.lean) computes the two nonidentity
+   unit values exactly and proves the numerical bounds.
 3. [Functions](Functions.lean) proves continuity estimates and studies homogeneous maps.
 4. [Junction](Junction.lean) treats **real** amplitudes carried by the branches,
    including a Kirchhoff condition and an energy-preserving scattering map.

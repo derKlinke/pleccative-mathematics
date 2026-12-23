@@ -1,6 +1,6 @@
 # Theorem index
 
-These 548 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 567 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -104,6 +104,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 16 named proofs
 
 [`step_distance`](../Tripod/Analysis/Series.lean#L10) · [`series_limit`](../Tripod/Analysis/Series.lean#L17) · [`prefix_bound`](../Tripod/Analysis/Series.lean#L25) · [`radius_power`](../Tripod/Analysis/Series.lean#L40) · [`radius_product`](../Tripod/Analysis/Series.lean#L45) · [`term_size`](../Tripod/Analysis/Series.lean#L48) · [`exp_exists`](../Tripod/Analysis/Series.lean#L52) · [`expP_limit`](../Tripod/Analysis/Series.lean#L58) · [`size_limit`](../Tripod/Analysis/Series.lean#L61) · [`exp_error`](../Tripod/Analysis/Series.lean#L67) · [`origin_exp`](../Tripod/Analysis/Series.lean#L75) · [`pos_exp`](../Tripod/Analysis/Series.lean#L81) · [`e_value`](../Tripod/Analysis/Series.lean#L106) · [`negative_prefix`](../Tripod/Analysis/Series.lean#L108) · [`negative_exp`](../Tripod/Analysis/Series.lean#L113) · [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
+
+## Tripod.Analysis.UnitExponential
+
+19 named proofs
+
+[`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11) · [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17) · [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22) · [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26) · [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32) · [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37) · [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49) · [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63) · [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70) · [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92) · [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97) · [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113) · [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128) · [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135) · [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143) · [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152) · [`unitRadius_pos`](../Tripod/Analysis/UnitExponential.lean#L159) · [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161) · [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
 
 ## Tripod.Geometry.Circle
 

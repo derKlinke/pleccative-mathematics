@@ -149,3 +149,11 @@ example : specP (applyM [0,1,2] (orderMatrix unit)) ≠
     specP (applyM [1,0,2] (orderMatrix unit)) := by
   intro e
   exact ordered_kernel_trivial (e.symm ▸ reordered_zero_eigen)
+
+example : 0.298434491 < radius (expP (U 2)) ∧ radius (expP (U 2)) < 0.298434492 := by
+  rw [exp_third_unit]
+  exact unitRadius_bounds
+
+example : expP (U 1) ⊕ₚ expP (U 2) = O := by
+  rw [exp_second_unit,exp_third_unit]
+  exact cancel unitRadius_pos (by decide)

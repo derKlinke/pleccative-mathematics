@@ -17,6 +17,7 @@ public import Tripod.Analysis.Jacobians
 public import Tripod.Analysis.Junction
 public import Tripod.Analysis.Metric
 public import Tripod.Analysis.Series
+public import Tripod.Analysis.UnitExponential
 public import Tripod.Geometry.Circle
 public import Tripod.Geometry.Euclidean
 public import Tripod.Geometry.Routes

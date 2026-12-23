@@ -77,37 +77,37 @@ On the positive ray all Taylor terms have sign zero. The ordinary exponential th
 Indeed the radius of each positive prefix equals the corresponding real sum, by induction. Continuity of $B_0$ identifies its limit. At $o$ the constant term is the only nonzero term. The limit and numerical bounds concern the ordinary real constant $e$.
 \lean{origin_exp, pos_exp, e_value, e_limit, e_bounds}%
 
-\begin{thm}[Branch of the exponential at $U_1$]
-There exists $r$ with $0.28<r<0.72$ such that $\EP(U_1)=\p r$.
+\begin{thm}[Evaluation at the remaining units]\label{thm:unit-exp}
+One has $\EP(U_1)=\p r$ and $\EP(U_2)=\uB r$, where
+\begin{align}
+ r&=2-\frac e3-\frac{2e^{-1/2}}3
+   \left(\cos\frac{\sqrt3}2+\sqrt3\sin\frac{\sqrt3}2\right),\label{eq:unit-radius}\\
+ 0.298434491&<r<0.298434492.\notag
+\end{align}
 \end{thm}
 \begin{proof}
-Because $U_1^{[2]}=U_2$, the first three terms in order give
+Conjugation $[i,t]\mapsto[-i,t]$ is an isometry preserving both binary operations. It therefore commutes with every partial sum of the exponential and with its limit. It suffices to treat $U_1$.
+
+Write $P_m=P_m(U_1)$. The first three prefixes are
 \[
- P_1=U_0,\qquad P_2=U_0\m U_1=o,\qquad
- P_3=o\m[2,1/2]=\p{1/2}.
+ P_1=U_0,\qquad P_2=U_0\m U_1=o,\qquad P_3=\p{1/2}.
 \]
-The remaining possible displacement is bounded by
+Every later prefix and the limit are within $e-5/2<0.22$ of $P_3$. Hence each stays on the open third ray. At each step from $P_2$ onwards, folding at label $2$ converts the update into real addition. Define $c_j=1$ if $j\equiv2\pmod 3$ and $c_j=-1$ otherwise. Since $c_0=c_1=-1$, for $m\ge2$ we obtain
 \[
- d(\p{1/2},\EP(U_1))\le e-(1+1+1/2)<0.22 .
+ F_2(P_m)=2+\sum_{j=0}^{m-1}\frac{c_j}{j!},
+ \qquad r=2+\sum_{j=0}^{\infty}\frac{c_j}{j!}.
 \]
-Reaching the junction would require a displacement of $1/2$. Thus the limit is still on ray $2$, and $|r-1/2|<0.22$.
+The term $2$ accounts for the initial cancellation. To evaluate the remaining real series let $\omega=(-1+\mathrm i\sqrt3)/2$. Then $\omega^3=1$ and
+$c_j=(4\operatorname{Re}(\omega^{j+1})-1)/3$. Summing gives
+$r=2+(4\operatorname{Re}(\omega e^\omega)-e)/3$, which expands to \eqref{eq:unit-radius}. To certify the decimal interval, the first thirteen terms and the tail estimate yield
+\[
+ \left|r-\frac{12995509}{43545600}\right|
+ \le e-\frac{260412269}{95800320}.
+\]
+The upper bound for $e$ above gives both strict inequalities.
 \end{proof}
+\lean{star_isometry, star_power, star_term, star_prefix, star_exp, negative_prefix, negative_exp, partial_distance_three, unit_prefix_ray}%
+\lean{phaseTerm, unit_term_fold, unit_prefix_fold, cubicPhase_cube, cubicPhase_coeff, phase_hasSum, unitRadius_trig, unitRadius_fold, unitRadius_approx, unitRadius_bounds, exp_second_unit, exp_third_unit}%
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=stealth]
-\draw[->,thick,ink] (0,0)--(-1.15,1);
-\draw[->,thick,sea] (0,0)--(-1.15,-1);
-\draw[->,thick,red] (0,0)--(9,0) node[right] {$\mathsf P$};
-\draw[red,line width=4pt,opacity=.28] (2.24,0)--(5.76,0);
-\foreach \x/\lab in {0/o,2.24/0.28,4/0.50,5.76/0.72,8/1}{
-\draw (\x,-.09)--(\x,.09) node[below=6pt] {$\lab$};}
-\fill[red] (4,0) circle(2.5pt);
-\node[above=4pt] at (4,0) {$P_3$};
-\draw[<->,red] (2.24,.86)--(5.76,.86) node[midway,above,font=\small] {Certified interval};
-\end{tikzpicture}
-\caption{The radius interval for $\EP(U_1)$ obtained from the third partial sum and the tail estimate.}
-\end{figure}
-\lean{negative_prefix, negative_exp, series_not_exp_law}%
-
-For comparison, $G_0(U_1)=e^{-1}$ is real and positive. The ordered series takes values in $\T$ and fails the exponential addition law. Indeed $U_0\m U_1=o$, but $\EP(U_0)\g\EP(U_1)$ lies on ray two. This calculation depends on the order of evaluation fixed above.
+In particular $\EP(U_1)\m\EP(U_2)=o$. For comparison, $G_0(U_1)=e^{-1}$ is real and positive. The ordered series fails the exponential addition law. Indeed $U_0\m U_1=o$, whereas $\EP(U_0)\g\EP(U_1)$ lies on the open third ray.
+\lean{series_not_exp_law}%
