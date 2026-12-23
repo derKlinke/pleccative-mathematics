@@ -362,3 +362,47 @@ import Tripod
 #print axioms Tripod.six_at_two_pi
 #print axioms Tripod.six_not_two_pi
 #print axioms Tripod.graph_length
+
+-- Tripod/Measure/Green.lean
+#print axioms Tripod.green_identity
+#print axioms Tripod.green_boundary
+#print axioms Tripod.energyPair_symm
+#print axioms Tripod.starPair_symm
+#print axioms Tripod.laplace_symmetric
+#print axioms Tripod.energyPair_nonneg
+#print axioms Tripod.starPair_nonneg
+#print axioms Tripod.laplace_eigen_pair
+#print axioms Tripod.laplace_orthogonal
+#print axioms Tripod.rayleigh_quotient
+#print axioms Tripod.laplace_nonneg
+#print axioms Tripod.starPair_integral
+#print axioms Tripod.sum_amplitudes
+#print axioms Tripod.harmonic_first
+#print axioms Tripod.harmonic_second
+#print axioms Tripod.oscillation_equation
+#print axioms Tripod.oscillation_flux
+#print axioms Tripod.symmetric_mode
+#print axioms Tripod.balanced_mode
+#print axioms Tripod.distinct_modes
+
+-- Tripod/Measure/Integral.lean
+#print axioms Tripod.integrable_length_iff
+#print axioms Tripod.length_integral
+#print axioms Tripod.root_ball_restrict
+#print axioms Tripod.length_integral_ball
+#print axioms Tripod.continuous_integrable_ball
+#print axioms Tripod.radial_integral
+#print axioms Tripod.radial_moment
+#print axioms Tripod.radial_derivative
+#print axioms Tripod.star_FTC
+
+-- Tripod/Measure/Length.lean
+#print axioms Tripod.compact_closed_ball
+#print axioms Tripod.rayLength_apply
+#print axioms Tripod.length_apply
+#print axioms Tripod.length_singleton
+#print axioms Tripod.branch_distance_formula
+#print axioms Tripod.ball_preimage
+#print axioms Tripod.ray_ball
+#print axioms Tripod.length_ball
+#print axioms Tripod.length_ball_root

@@ -1,0 +1,73 @@
+\section{Length measure and integration}\label{sec:length}
+The closed balls of $\T$ are compact. Indeed, the closed ball of radius $R$ about $x$ is a closed subset of the union of the three images $B_i([0,R+\rho(x)])$. We equip $\T$ with its Borel $\sigma$-algebra. Let $\lambda$ denote Lebesgue measure on $\R$ and define
+\[
+ \ell=\sum_{i\in C}(B_i)_*\bigl(\lambda|_{(0,\infty)}\bigr).
+\]
+In particular every singleton has measure zero. On each open ray the preimage of a point is either empty or a singleton. The origin has empty preimage under all three restricted maps.
+\lean{compact_closed_ball, rayLength_apply, length_apply, length_singleton}%
+
+\begin{prop}[Lengths of balls]\label{prop:length}
+For $R\ge0$ and $x\in\T$,
+\[
+ \ell(B(x,R))=2R+(R-\rho(x))_+,\qquad u_+=\max(u,0).
+\]
+In particular $\ell$ is locally finite and $\ell(B(o,R))=3R$.
+\end{prop}
+\begin{proof}
+Write $x=[j,a]$, allowing any label when $a=0$. On ray $j$ the preimage of the open ball in $(0,\infty)$ is $(\max(0,a-R),a+R)$. On each other ray it is $(0,R-a)$, interpreted as empty when $R\le a$. The first interval has length $2\min(R,a)+(R-a)_+$. Adding twice $(R-a)_+$ gives the result.
+\end{proof}
+\lean{branch_distance_formula, ball_preimage, ray_ball, length_ball, length_ball_root}%
+
+\subsection{Integration along rays}
+A Borel function $f:\T\to\R$ is integrable if and only if all three restrictions $f_i=f\circ B_i$ are integrable on $(0,\infty)$. In that case
+\[
+ \int_{\T} f\,d\ell=\sum_{i\in C}\int_0^\infty f_i(t)\,dt .
+\]
+The equality follows by integration against the finite sum of pushforward measures. Restriction to $B(o,R)$ gives the analogous formula with upper endpoint $R$. Continuous functions are integrable on this ball by compactness of its closure. For continuous $g:\R\to\R$,
+\begin{equation}\label{eq:radial}
+ \int_{B(o,R)} g(\rho(x))\,d\ell(x)=3\int_0^R g(t)\,dt.
+\end{equation}
+Differentiation with respect to $R>0$ gives $3g(R)$. The integral of $\rho^n$ for $n\in\N$ equals $3R^{n+1}/(n+1)$.
+\lean{integrable_length_iff, length_integral, root_ball_restrict, length_integral_ball}%
+\lean{continuous_integrable_ball, radial_integral, radial_derivative, radial_moment}%
+
+If $f$ is continuous, each $f_i$ is differentiable on $(0,R)$ and the derivatives are integrable on $[0,R]$, the real fundamental theorem of calculus on the three edges gives
+\[
+ \sum_i\int_0^R f_i'(t)\,dt=\sum_i f_i(R)-3f(o).
+\]
+The factor three counts incident edges. The vertex itself still has zero length.
+\lean{star_FTC}%
+
+\subsection{Green's identity on a finite star}\label{sec:green}
+Fix $R>0$ and restrict each ray to $[0,R]$. Let $f=(f_i)$ and $g=(g_i)$ be real functions on the resulting star. We assume that their edge profiles have a common vertex value for each function, are twice differentiable on $[0,R]$ with one-sided endpoint derivatives, and have integrable first and second derivatives. Write
+\[
+ (f,g)_R=\sum_i\int_0^R f_i(t)g_i(t)\,dt,\qquad
+ \mathcal D_R(f,g)=\sum_i\int_0^R f_i'(t)g_i'(t)\,dt,\qquad
+ (Lg)_i=-g_i''.
+\]
+The first pairing agrees with the length integral of the product for continuous restrictions from $\T$. The edgewise operator $L$ need not have a common value at the vertex. The notation $(f,Lg)_R$ denotes the corresponding sum of integrals.
+\lean{StarField, starPair_integral, energyPair, laplacePair}%
+
+\begin{thm}[Green's identity and boundary conditions]\label{thm:green}
+Under these hypotheses
+\[
+ (f,Lg)_R=\mathcal D_R(f,g)
+    -\sum_i f_i(R)g_i'(R)+f(o)\sum_i g_i'(0).
+\]
+Suppose both functions satisfy the Kirchhoff condition $\sum_i f_i'(0)=0$ at the centre and the Dirichlet condition $f_i(R)=0$ at every outer endpoint, with the analogous equations for $g$. Then $(f,Lg)_R=(Lf,g)_R$. If $Lf=\alpha f$ and $(f,f)_R>0$, then
+\[
+ \alpha=\frac{\mathcal D_R(f,f)}{(f,f)_R}\ge0 .
+\]
+If in addition $Lg=\beta g$ with $\alpha\ne\beta$, then $(f,g)_R=0$.
+\end{thm}
+\begin{proof}
+Integrating $-f_i g_i''$ by parts on each interval gives endpoint contributions $f_i(0)g_i'(0)-f_i(R)g_i'(R)$. Continuity at the centre permits the common factor $f(o)$. Under the boundary conditions both endpoint sums vanish, leaving the symmetric form $\mathcal D_R$. Its diagonal is a sum of integrals of squares. Substitution of the two eigenvalue equations gives the quotient and $(\alpha-\beta)(f,g)_R=0$.
+\end{proof}
+\lean{green_identity, green_boundary, energyPair_symm, laplace_symmetric, energyPair_nonneg}%
+\lean{laplace_eigen_pair, laplace_orthogonal, rayleigh_quotient, laplace_nonneg}%
+
+\begin{example}[Two families of modes]
+For real $\omega$, the profiles $a\cos(\omega t)+b_i\sin(\omega t)$ have eigenvalue $\omega^2$ when nonzero and satisfy the vertex flux condition when $\sum_i b_i=0$. The symmetric family with $b=0$ satisfies the outer boundary condition if $\cos(\omega R)=0$. For $a=0$ and $\sum_i b_i=0$ it suffices that $\sin(\omega R)=0$. At $R=\pi/2$ the profiles $\cos t$ and $b_i\sin(2t)$ are therefore orthogonal, with eigenvalues $1$ and $4$ for nonzero $b$ of zero sum.
+\end{example}
+\lean{harmonic_first, harmonic_second, oscillation_equation, oscillation_flux}%
+\lean{symmetric_mode, balanced_mode, distinct_modes}%

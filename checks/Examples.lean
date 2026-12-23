@@ -57,3 +57,12 @@ example : detR paradoxA = 0 ∧
     paradox_jacobian (r := ![1,2]) (by norm_num) (by norm_num)⟩
 
 example : ¬ DifferentiableAt ℝ (actionR shear ![0,1]) ![1,1] := shear_cusp
+
+open MeasureTheory in
+example : (∫ x in Metric.ball O 1, radius x ^ 2 ∂lengthMeasure) = 1 := by
+  rw [radial_moment 2 zero_le_one]
+  norm_num
+
+example {b : Amplitude} (hb : b ∈ balanced) :
+    starPair (oscillation (Real.pi/2) 1 1 0) (oscillation (Real.pi/2) 0 2 b) = 0 :=
+  distinct_modes hb

@@ -17,6 +17,6 @@ The generated [index](../docs/theorems.md) links to individual declarations.
 | H | `dot` | Right-nested conjugate dot product on an ordered list |
 
 Start with [Algebra](Algebra/README.md), then [Analysis](Analysis/README.md)
-and [Geometry](Geometry/README.md). Repeating an operation in different orders is
+[Geometry](Geometry/README.md) and [Measure](Measure/README.md). Repeating an operation in different orders is
 mathematically significant. In particular `partials` in the series module and
 `reduce` in the coordinate module deliberately use different parentheses.

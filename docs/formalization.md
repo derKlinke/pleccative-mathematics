@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **331 named theorems**. The paper points to 279 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **369 named theorems**. The paper points to 317 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -21,6 +21,9 @@ The library has **331 named theorems**. The paper points to 279 distinct declara
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
 | [Geometry.Routes](../Tripod/Geometry/Routes.lean) | 10 |
+| [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
+| [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
+| [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
 
 ## 2. Scalar operations on the real tripod
 
@@ -125,3 +128,18 @@ The library has **331 named theorems**. The paper points to 279 distinct declara
 - [Line 18](../paper/sections/junction.tex#L18) · [`flux`](../Tripod/Analysis/Junction.lean#L10), [`balanced_iff`](../Tripod/Analysis/Junction.lean#L16), [`mode_cont`](../Tripod/Analysis/Junction.lean#L56), [`mode_ray`](../Tripod/Analysis/Junction.lean#L63), [`profile_deriv`](../Tripod/Analysis/Junction.lean#L75), [`harmonic`](../Tripod/Analysis/Junction.lean#L81), [`mode_derivative`](../Tripod/Analysis/Junction.lean#L86)
 - [Line 33](../paper/sections/junction.tex#L33) · [`scatter_formula`](../Tripod/Analysis/Junction.lean#L23), [`scatter_total`](../Tripod/Analysis/Junction.lean#L25), [`scatter_twice`](../Tripod/Analysis/Junction.lean#L27), [`scatter_const`](../Tripod/Analysis/Junction.lean#L29), [`scatter_balanced`](../Tripod/Analysis/Junction.lean#L31)
 - [Line 34](../paper/sections/junction.tex#L34) · [`conserved`](../Tripod/Analysis/Junction.lean#L35), [`decompose`](../Tripod/Analysis/Junction.lean#L37), [`continuity_rule`](../Tripod/Analysis/Junction.lean#L43), [`flux_rule`](../Tripod/Analysis/Junction.lean#L46)
+
+## 10. Length measure and integration
+
+[LaTeX source](../paper/sections/integration.tex)
+
+- [Line 7](../paper/sections/integration.tex#L7) · [`compact_closed_ball`](../Tripod/Measure/Length.lean#L14), [`rayLength_apply`](../Tripod/Measure/Length.lean#L32), [`length_apply`](../Tripod/Measure/Length.lean#L37), [`length_singleton`](../Tripod/Measure/Length.lean#L41)
+- [Line 19](../paper/sections/integration.tex#L19) · [`branch_distance_formula`](../Tripod/Measure/Length.lean#L53), [`ball_preimage`](../Tripod/Measure/Length.lean#L59), [`ray_ball`](../Tripod/Measure/Length.lean#L69), [`length_ball`](../Tripod/Measure/Length.lean#L78), [`length_ball_root`](../Tripod/Measure/Length.lean#L100)
+- [Line 31](../paper/sections/integration.tex#L31) · [`integrable_length_iff`](../Tripod/Measure/Integral.lean#L11), [`length_integral`](../Tripod/Measure/Integral.lean#L18), [`root_ball_restrict`](../Tripod/Measure/Integral.lean#L26), [`length_integral_ball`](../Tripod/Measure/Integral.lean#L41)
+- [Line 32](../paper/sections/integration.tex#L32) · [`continuous_integrable_ball`](../Tripod/Measure/Integral.lean#L53), [`radial_integral`](../Tripod/Measure/Integral.lean#L58), [`radial_derivative`](../Tripod/Measure/Integral.lean#L73), [`radial_moment`](../Tripod/Measure/Integral.lean#L68)
+- [Line 39](../paper/sections/integration.tex#L39) · [`star_FTC`](../Tripod/Measure/Integral.lean#L82)
+- [Line 49](../paper/sections/integration.tex#L49) · [`StarField`](../Tripod/Measure/Green.lean#L14), [`starPair_integral`](../Tripod/Measure/Green.lean#L106), [`energyPair`](../Tripod/Measure/Green.lean#L36), [`laplacePair`](../Tripod/Measure/Green.lean#L37)
+- [Line 66](../paper/sections/integration.tex#L66) · [`green_identity`](../Tripod/Measure/Green.lean#L40), [`green_boundary`](../Tripod/Measure/Green.lean#L52), [`energyPair_symm`](../Tripod/Measure/Green.lean#L57), [`laplace_symmetric`](../Tripod/Measure/Green.lean#L65), [`energyPair_nonneg`](../Tripod/Measure/Green.lean#L69)
+- [Line 67](../paper/sections/integration.tex#L67) · [`laplace_eigen_pair`](../Tripod/Measure/Green.lean#L77), [`laplace_orthogonal`](../Tripod/Measure/Green.lean#L89), [`rayleigh_quotient`](../Tripod/Measure/Green.lean#L96), [`laplace_nonneg`](../Tripod/Measure/Green.lean#L101)
+- [Line 72](../paper/sections/integration.tex#L72) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123), [`harmonic_second`](../Tripod/Measure/Green.lean#L128), [`oscillation_equation`](../Tripod/Measure/Green.lean#L144), [`oscillation_flux`](../Tripod/Measure/Green.lean#L149)
+- [Line 73](../paper/sections/integration.tex#L73) · [`symmetric_mode`](../Tripod/Measure/Green.lean#L153), [`balanced_mode`](../Tripod/Measure/Green.lean#L159), [`distinct_modes`](../Tripod/Measure/Green.lean#L165)

@@ -1,6 +1,6 @@
 # Theorem index
 
-These 331 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 369 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -92,3 +92,21 @@ Run `make refresh` after editing Lean files to update line references and the de
 10 named proofs
 
 [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66) · [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71) · [`Route.wave_unit`](../Tripod/Geometry/Routes.lean#L75) · [`Route.initial`](../Tripod/Geometry/Routes.lean#L81) · [`Route.trig`](../Tripod/Geometry/Routes.lean#L88) · [`four_period`](../Tripod/Geometry/Routes.lean#L94) · [`six_period`](../Tripod/Geometry/Routes.lean#L99) · [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105) · [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115) · [`graph_length`](../Tripod/Geometry/Routes.lean#L123)
+
+## Tripod.Measure.Green
+
+20 named proofs
+
+[`green_identity`](../Tripod/Measure/Green.lean#L40) · [`green_boundary`](../Tripod/Measure/Green.lean#L52) · [`energyPair_symm`](../Tripod/Measure/Green.lean#L57) · [`starPair_symm`](../Tripod/Measure/Green.lean#L61) · [`laplace_symmetric`](../Tripod/Measure/Green.lean#L65) · [`energyPair_nonneg`](../Tripod/Measure/Green.lean#L69) · [`starPair_nonneg`](../Tripod/Measure/Green.lean#L73) · [`laplace_eigen_pair`](../Tripod/Measure/Green.lean#L77) · [`laplace_orthogonal`](../Tripod/Measure/Green.lean#L89) · [`rayleigh_quotient`](../Tripod/Measure/Green.lean#L96) · [`laplace_nonneg`](../Tripod/Measure/Green.lean#L101) · [`starPair_integral`](../Tripod/Measure/Green.lean#L106) · [`sum_amplitudes`](../Tripod/Measure/Green.lean#L118) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123) · [`harmonic_second`](../Tripod/Measure/Green.lean#L128) · [`oscillation_equation`](../Tripod/Measure/Green.lean#L144) · [`oscillation_flux`](../Tripod/Measure/Green.lean#L149) · [`symmetric_mode`](../Tripod/Measure/Green.lean#L153) · [`balanced_mode`](../Tripod/Measure/Green.lean#L159) · [`distinct_modes`](../Tripod/Measure/Green.lean#L165)
+
+## Tripod.Measure.Integral
+
+9 named proofs
+
+[`integrable_length_iff`](../Tripod/Measure/Integral.lean#L11) · [`length_integral`](../Tripod/Measure/Integral.lean#L18) · [`root_ball_restrict`](../Tripod/Measure/Integral.lean#L26) · [`length_integral_ball`](../Tripod/Measure/Integral.lean#L41) · [`continuous_integrable_ball`](../Tripod/Measure/Integral.lean#L53) · [`radial_integral`](../Tripod/Measure/Integral.lean#L58) · [`radial_moment`](../Tripod/Measure/Integral.lean#L68) · [`radial_derivative`](../Tripod/Measure/Integral.lean#L73) · [`star_FTC`](../Tripod/Measure/Integral.lean#L82)
+
+## Tripod.Measure.Length
+
+9 named proofs
+
+[`compact_closed_ball`](../Tripod/Measure/Length.lean#L14) · [`rayLength_apply`](../Tripod/Measure/Length.lean#L32) · [`length_apply`](../Tripod/Measure/Length.lean#L37) · [`length_singleton`](../Tripod/Measure/Length.lean#L41) · [`branch_distance_formula`](../Tripod/Measure/Length.lean#L53) · [`ball_preimage`](../Tripod/Measure/Length.lean#L59) · [`ray_ball`](../Tripod/Measure/Length.lean#L69) · [`length_ball`](../Tripod/Measure/Length.lean#L78) · [`length_ball_root`](../Tripod/Measure/Length.lean#L100)
