@@ -1,6 +1,6 @@
 # Theorem index
 
-These 660 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 692 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -137,15 +137,33 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 ## Tripod.Analysis.UnitExponential
 
-19 named proofs
+20 named proofs
 
-[`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11) · [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17) · [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22) · [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26) · [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32) · [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37) · [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49) · [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63) · [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70) · [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92) · [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97) · [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113) · [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128) · [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135) · [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143) · [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152) · [`unitRadius_pos`](../Tripod/Analysis/UnitExponential.lean#L159) · [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161) · [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
+[`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11) · [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17) · [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22) · [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26) · [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32) · [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37) · [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49) · [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63) · [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70) · [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92) · [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97) · [`cubicFilter_sum`](../Tripod/Analysis/UnitExponential.lean#L120) · [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L137) · [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L144) · [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L151) · [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L159) · [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L168) · [`unitRadius_pos`](../Tripod/Analysis/UnitExponential.lean#L175) · [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L177) · [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L185)
+
+## Tripod.Analysis.ZeroBounds
+
+6 named proofs
+
+[`polynomial_error`](../Tripod/Analysis/ZeroBounds.lean#L14) · [`bracket_root`](../Tripod/Analysis/ZeroBounds.lean#L20) · [`first_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L34) · [`switch_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L39) · [`last_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L44) · [`zero_interval`](../Tripod/Analysis/ZeroBounds.lean#L49)
 
 ## Tripod.Analysis.ZeroDimension
 
 7 named proofs
 
 [`zero_cover`](../Tripod/Analysis/ZeroDimension.lean#L18) · [`cylinder_width`](../Tripod/Analysis/ZeroDimension.lean#L21) · [`prefix_cost_limit`](../Tripod/Analysis/ZeroDimension.lean#L34) · [`cylinder_cost`](../Tripod/Analysis/ZeroDimension.lean#L49) · [`hausdorff_zero`](../Tripod/Analysis/ZeroDimension.lean#L64) · [`zero_dimension`](../Tripod/Analysis/ZeroDimension.lean#L74) · [`unitZeros_null`](../Tripod/Analysis/ZeroDimension.lean#L83)
+
+## Tripod.Analysis.ZeroEquations
+
+12 named proofs
+
+[`switch_admissible`](../Tripod/Analysis/ZeroEquations.lean#L14) · [`switch_sign`](../Tripod/Analysis/ZeroEquations.lean#L16) · [`switch_value`](../Tripod/Analysis/ZeroEquations.lean#L21) · [`left_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L33) · [`right_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L40) · [`filter_prefix`](../Tripod/Analysis/ZeroEquations.lean#L45) · [`left_value`](../Tripod/Analysis/ZeroEquations.lean#L52) · [`right_value`](../Tripod/Analysis/ZeroEquations.lean#L58) · [`left_equation`](../Tripod/Analysis/ZeroEquations.lean#L70) · [`right_equation`](../Tripod/Analysis/ZeroEquations.lean#L80) · [`switch_equation`](../Tripod/Analysis/ZeroEquations.lean#L90) · [`switch_zero`](../Tripod/Analysis/ZeroEquations.lean#L100)
+
+## Tripod.Analysis.ZeroOrder
+
+13 named proofs
+
+[`firstCodeDifference`](../Tripod/Analysis/ZeroOrder.lean#L13) · [`firstSign_opposite`](../Tripod/Analysis/ZeroOrder.lean#L17) · [`codeValue_order`](../Tripod/Analysis/ZeroOrder.lean#L22) · [`codeRoot_order`](../Tripod/Analysis/ZeroOrder.lean#L38) · [`left_admissible`](../Tripod/Analysis/ZeroOrder.lean#L54) · [`right_admissible`](../Tripod/Analysis/ZeroOrder.lean#L60) · [`left_sign`](../Tripod/Analysis/ZeroOrder.lean#L66) · [`right_sign`](../Tripod/Analysis/ZeroOrder.lean#L73) · [`difference_after_switch`](../Tripod/Analysis/ZeroOrder.lean#L81) · [`leftCode_le`](../Tripod/Analysis/ZeroOrder.lean#L92) · [`le_rightCode`](../Tripod/Analysis/ZeroOrder.lean#L102) · [`first_zero`](../Tripod/Analysis/ZeroOrder.lean#L112) · [`last_unit_zero`](../Tripod/Analysis/ZeroOrder.lean#L117)
 
 ## Tripod.Analysis.ZeroSet
 

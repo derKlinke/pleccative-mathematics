@@ -23,7 +23,10 @@ public import Tripod.Analysis.PrefixWidth
 public import Tripod.Analysis.Series
 public import Tripod.Analysis.TaylorTails
 public import Tripod.Analysis.UnitExponential
+public import Tripod.Analysis.ZeroBounds
 public import Tripod.Analysis.ZeroDimension
+public import Tripod.Analysis.ZeroEquations
+public import Tripod.Analysis.ZeroOrder
 public import Tripod.Analysis.ZeroSet
 public import Tripod.Geometry.Circle
 public import Tripod.Geometry.Euclidean

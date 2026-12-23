@@ -178,3 +178,15 @@ example : dimH (unitZeros 2) = 0 := by
 
 example : MeasureTheory.volume (unitZeros 2) = 0 := by
   rw [unitZeros_symmetry, unitZeros_null]
+
+example : IsLeast (unitZeros 2) (codeRoot leftCode) := by
+  rw [unitZeros_symmetry]
+  exact first_zero
+
+example {t : ℝ} (ht : t ∈ unitZeros 1) : 0.765509925 < t ∧ t < 0.785856178 :=
+  zero_interval ht
+
+example {t : ℝ} (ht : t ∈ Set.Ioo (0:ℝ) 1) (he : 2*t + Real.exp (-t) = 2) :
+    t ∈ unitZeros 2 := by
+  rw [unitZeros_symmetry]
+  exact ⟨ht, switch_zero ht he⟩

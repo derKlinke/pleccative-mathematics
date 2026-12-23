@@ -483,6 +483,7 @@ import Tripod
 #print axioms Tripod.unit_prefix_fold
 #print axioms Tripod.cubicPhase_cube
 #print axioms Tripod.cubicPhase_coeff
+#print axioms Tripod.cubicFilter_sum
 #print axioms Tripod.phase_hasSum
 #print axioms Tripod.unitRadius_trig
 #print axioms Tripod.unitRadius_fold
@@ -492,6 +493,14 @@ import Tripod
 #print axioms Tripod.exp_second_unit
 #print axioms Tripod.exp_third_unit
 
+-- Tripod/Analysis/ZeroBounds.lean
+#print axioms Tripod.polynomial_error
+#print axioms Tripod.bracket_root
+#print axioms Tripod.first_zero_bounds
+#print axioms Tripod.switch_zero_bounds
+#print axioms Tripod.last_zero_bounds
+#print axioms Tripod.zero_interval
+
 -- Tripod/Analysis/ZeroDimension.lean
 #print axioms Tripod.zero_cover
 #print axioms Tripod.cylinder_width
@@ -500,6 +509,35 @@ import Tripod
 #print axioms Tripod.hausdorff_zero
 #print axioms Tripod.zero_dimension
 #print axioms Tripod.unitZeros_null
+
+-- Tripod/Analysis/ZeroEquations.lean
+#print axioms Tripod.switch_admissible
+#print axioms Tripod.switch_sign
+#print axioms Tripod.switch_value
+#print axioms Tripod.left_filter_term
+#print axioms Tripod.right_filter_term
+#print axioms Tripod.filter_prefix
+#print axioms Tripod.left_value
+#print axioms Tripod.right_value
+#print axioms Tripod.left_equation
+#print axioms Tripod.right_equation
+#print axioms Tripod.switch_equation
+#print axioms Tripod.switch_zero
+
+-- Tripod/Analysis/ZeroOrder.lean
+#print axioms Tripod.firstCodeDifference
+#print axioms Tripod.firstSign_opposite
+#print axioms Tripod.codeValue_order
+#print axioms Tripod.codeRoot_order
+#print axioms Tripod.left_admissible
+#print axioms Tripod.right_admissible
+#print axioms Tripod.left_sign
+#print axioms Tripod.right_sign
+#print axioms Tripod.difference_after_switch
+#print axioms Tripod.leftCode_le
+#print axioms Tripod.le_rightCode
+#print axioms Tripod.first_zero
+#print axioms Tripod.last_unit_zero
 
 -- Tripod/Analysis/ZeroSet.lean
 #print axioms Tripod.incoming_step

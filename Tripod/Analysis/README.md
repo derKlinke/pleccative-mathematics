@@ -26,3 +26,6 @@
 - [Prefix estimates](PrefixWidth.lean) bound the change in a root by `12 / (k+2)!` for two codes with the same first `k` bits.
 - [Cantor set](CantorZeros.lean) constructs a homeomorphism from the middle-thirds Cantor set to the zero radii. Each binary digit encodes one block, either `0` or `01`.
 - [Hausdorff dimension](ZeroDimension.lean) uses the same prefix bound to prove that the zero set has vanishing Hausdorff measure in every positive dimension, including ordinary length.
+- [Order](ZeroOrder.lean) identifies the extreme zero radii by the first differing Taylor sign. Their codes are repetitions of `001` and `010`.
+- [Equations](ZeroEquations.lean) expresses the two endpoints using the same cubic root of unity as the unit evaluation. The itinerary consisting entirely of switches leads to `2t + exp(-t) = 2`.
+- [Bounds](ZeroBounds.lean) certifies the three numerical enclosures using rational arithmetic and a Taylor remainder.

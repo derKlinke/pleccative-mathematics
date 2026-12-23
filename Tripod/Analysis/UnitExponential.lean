@@ -110,20 +110,36 @@ theorem cubicPhase_coeff (n : ℕ) :
 
 def unitRadius : ℝ := 2 + (4 * (cubicPhase * Complex.exp cubicPhase).re - Real.exp 1) / 3
 
-theorem phase_hasSum : HasSum phaseTerm (unitRadius - 2) := by
-  have h : HasSum (fun n => cubicPhase ^ n / n.factorial) (Complex.exp cubicPhase) := by
+/-- Real exponential filter for a sequence of period three. -/
+def cubicFilter (z : ℂ) (t : ℝ) :=
+  (4 * (z * Complex.exp (cubicPhase * t)).re - Real.exp t) / 3
+
+def filterTerm (z : ℂ) (t : ℝ) (n : ℕ) : ℝ :=
+  (4 * (z * cubicPhase ^ n).re - 1) / 3 * (t ^ n / n.factorial)
+
+theorem cubicFilter_sum (z : ℂ) (t : ℝ) :
+    HasSum (filterTerm z t) (cubicFilter z t) := by
+  have h : HasSum (fun n => (cubicPhase * t) ^ n / n.factorial)
+      (Complex.exp (cubicPhase * t)) := by
     rw [Complex.exp_eq_exp_ℂ]
     exact NormedSpace.expSeries_div_hasSum_exp _
-  have h' : HasSum (fun n => (1:ℝ) ^ n / n.factorial) (Real.exp 1) := by
+  have h' : HasSum (fun n => t ^ n / n.factorial) (Real.exp t) := by
     rw [Real.exp_eq_exp_ℝ]
     exact NormedSpace.expSeries_div_hasSum_exp _
-  have t := (((Complex.reCLM.hasSum (h.mul_left cubicPhase)).mul_left 4).sub h').div_const 3
-  have e (n : ℕ) : (4 * (cubicPhase * (cubicPhase ^ n / n.factorial)).re -
-      (1:ℝ) ^ n / n.factorial) / 3 = phaseTerm n := by
-    rw [phaseTerm,← cubicPhase_coeff,← mul_div_assoc,Complex.div_natCast_re,one_pow]
+  have hs := (((Complex.reCLM.hasSum (h.mul_left z)).mul_left 4).sub h').div_const 3
+  have e (n : ℕ) : (4 * (z * ((cubicPhase * t) ^ n / n.factorial)).re -
+      t ^ n / n.factorial) / 3 = filterTerm z t n := by
+    rw [filterTerm,← mul_div_assoc,Complex.div_natCast_re,mul_pow,← mul_assoc,
+      ← Complex.ofReal_pow,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im]
     ring
-  simp only [Complex.reCLM_apply,e] at t
-  simpa only [unitRadius,add_sub_cancel_left] using t
+  simpa only [Complex.reCLM_apply,e,cubicFilter] using hs
+
+theorem phase_hasSum : HasSum phaseTerm (unitRadius - 2) := by
+  have h : filterTerm cubicPhase 1 = phaseTerm := by
+    funext n
+    rw [filterTerm,phaseTerm,cubicPhase_coeff,one_pow]
+    ring
+  simpa [h,cubicFilter,unitRadius] using cubicFilter_sum cubicPhase 1
 
 theorem unitRadius_trig :
     unitRadius = 2 - Real.exp 1/3 -
