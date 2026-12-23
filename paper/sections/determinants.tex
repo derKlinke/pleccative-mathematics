@@ -58,3 +58,47 @@ $q\in\Delta(J)$, so the set of pairwise products contains $q\g q=r$. Yet $\Delta
 \subsection{A surjective shear with two preimages}
 The shear $S=\left(\begin{smallmatrix}p&p\\o&p\end{smallmatrix}\right)$ has $\delta(S)=1$. Given $(u,v)$, solve $S(x,y)=(u,v)$ by taking $y=v$ and any $x\in u\subt v$. Every target is attained. However, $(q,p)$ and $(r,p)$ both go to $(o,p)$. Thus a trivial null fibre can coexist with a two-valued fibre elsewhere. The usual deduction of injectivity from the null-vector criterion would require cancellation.
 \lean{shear_regular, shear_surjective, shear_not_injective}%
+
+\subsection{A multiplicative determinant for additive maps}\label{sec:additive-det}
+Theorem~\ref{thm:linear} identifies a class of matrices on which the real determinant regains its usual properties. It also allows us to treat additive maps involving conjugation. For a map $F:V_J\to V_I$ between finite products define its real matrix of radii and its set of active input coordinates by
+\[
+ R(F)_{ij}=\rho\bigl(F(e_j(\mathbf1))_i\bigr),\qquad
+ U(F)=\{j\in J:R(F)_{ij}>0\text{ for some }i\in I\}.
+\]
+For a matrix action this simply takes the radii of all entries, by evaluation on coordinate vectors. Write $\rho(x)$ for the column of radii of the entries of a vector $x$.
+
+\begin{prop}[Fibres and distances]\label{prop:map-radii}
+If $F$ is additive then
+\begin{align}
+ F(x)=F(y)&\iff x_j=y_j\quad\text{for every }j\in U(F),\label{eq:fibres}\\
+ \rho(F(x))&=R(F)\rho(x),\label{eq:map-radii}\\
+ D(F(x),F(y))^2&=\sum_{j\in J}\left(\sum_{i\in I}R(F)_{ij}^2\right)d(x_j,y_j)^2 .
+\end{align}
+In particular $F$ preserves distances if and only if each column of $R(F)$ has Euclidean norm one.
+\end{prop}
+\begin{proof}
+Every nonzero output component is a bijective similarity of a single input coordinate by Theorems~\ref{thm:additive} and~\ref{thm:linear}. Its scale is the unique positive entry in that row of $R(F)$. This gives the fibre and radius formulas. Summing the squared distances of all output components and grouping by the selected input gives the distance formula. Test it on $e_j(\mathbf1)$ and zero for necessity of the column condition. Sufficiency is immediate.
+\end{proof}
+\lean{mapRadii, usedInputs, mapRadii_apply, row_distance, map_origin, map_fibres, additive_kernel, inactive_axis, axis_ne_zero, map_injective_iff, sum_mapRadii, squared_distance_row, additive_distance, column_length, axis_length, additive_isometry_iff}%
+
+\begin{thm}[Determinant on additive maps]\label{thm:additive-det}
+For $F:V_I\to V_I$ put $\delta(F)=\det R(F)$. Then $\delta(\operatorname{id})=1$. If $F$ is additive, then
+\[
+ \delta(F\circ G)=\delta(F)\delta(G)
+\]
+for every map $G:V_I\to V_I$. For such an $F$ the conditions below are equivalent.
+\[
+ \delta(F)\ne0,\qquad U(F)=I,\qquad F^{-1}(0)=\{0\},\qquad
+ F\text{ injective},\qquad F\text{ surjective}.
+\]
+If they hold, $F^{-1}$ is additive. When $F$ is also homogeneous, it is a coordinate permutation followed by independent nonzero scalar multiplications.
+\end{thm}
+\begin{proof}
+Equation~\eqref{eq:map-radii} on the vectors $G(e_j(\mathbf1))$ yields $R(F\circ G)=R(F)R(G)$. Take real determinants. The identity has radius matrix $I$. If a column is zero then the determinant vanishes. Equation~\eqref{eq:fibres} proves the equivalence of full input support, trivial null fibre and injectivity.
+
+If $U(F)=I$, choose for each column a row with a positive entry there. The chosen rows are distinct by Theorem~\ref{thm:linear}. Finiteness makes this choice a permutation. The corresponding coordinate maps are bijections, so every target has a preimage. Conversely a surjective $F$ admits a right inverse $G$, and then $\delta(F)\delta(G)=1$. Applying $F$ to the defining equation for additivity of its inverse proves that equation by injectivity. The same argument preserves homogeneity. The permutation description in the homogeneous case follows from the single-entry formula for each row.
+\end{proof}
+\lean{active_permutation, additive_surjective_of_full, mapDet, mapRadii_id, mapDet_id, mapRadii_comp, mapDet_comp, mapDet_ne_of_surjective, full_of_mapDet_ne, mapDet_ne_iff, mapDet_injective_iff, mapDet_surjective_iff, mapDet_kernel_iff, additive_inverse, linear_inverse, linear_permutation}%
+
+For square matrices in any finite dimension write $\delta(A)$ for the determinant of the entrywise radii, extending the two-dimensional definition. The composition formula in Theorem~\ref{thm:linear} now gives $\delta(AB)=\delta(A)\delta(B)$ whenever $A$ has at most one nonzero entry per row. The right factor $B$ is arbitrary.
+\lean{mapDet_two, mapDet_product}%

@@ -1,7 +1,13 @@
 # Theorem index
 
-These 749 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 780 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
+
+## Tripod.Algebra.AdditiveDeterminant
+
+16 named proofs
+
+[`active_permutation`](../Tripod/Algebra/AdditiveDeterminant.lean#L16) · [`additive_surjective_of_full`](../Tripod/Algebra/AdditiveDeterminant.lean#L26) · [`mapRadii_id`](../Tripod/Algebra/AdditiveDeterminant.lean#L43) · [`mapDet_id`](../Tripod/Algebra/AdditiveDeterminant.lean#L49) · [`mapDet_comp`](../Tripod/Algebra/AdditiveDeterminant.lean#L52) · [`mapDet_ne_of_surjective`](../Tripod/Algebra/AdditiveDeterminant.lean#L56) · [`full_of_mapDet_ne`](../Tripod/Algebra/AdditiveDeterminant.lean#L64) · [`mapDet_ne_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L73) · [`mapDet_injective_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L81) · [`mapDet_surjective_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L86) · [`mapDet_kernel_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L90) · [`mapDet_two`](../Tripod/Algebra/AdditiveDeterminant.lean#L104) · [`additive_inverse`](../Tripod/Algebra/AdditiveDeterminant.lean#L112) · [`linear_inverse`](../Tripod/Algebra/AdditiveDeterminant.lean#L122) · [`linear_permutation`](../Tripod/Algebra/AdditiveDeterminant.lean#L135) · [`mapDet_product`](../Tripod/Algebra/AdditiveDeterminant.lean#L148)
 
 ## Tripod.Algebra.AdditiveRows
 
@@ -32,6 +38,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 15 named proofs
 
 [`additive_components`](../Tripod/Algebra/LinearMaps.lean#L27) · [`additive_columns`](../Tripod/Algebra/LinearMaps.lean#L33) · [`reduce_zeros`](../Tripod/Algebra/LinearMaps.lean#L37) · [`applyM_axis`](../Tripod/Algebra/LinearMaps.lean#L43) · [`recover_matrix`](../Tripod/Algebra/LinearMaps.lean#L51) · [`matrix_action_injective`](../Tripod/Algebra/LinearMaps.lean#L56) · [`zero_row_action`](../Tripod/Algebra/LinearMaps.lean#L62) · [`sparse_action`](../Tripod/Algebra/LinearMaps.lean#L67) · [`sparse_additive`](../Tripod/Algebra/LinearMaps.lean#L79) · [`matrix_additive_iff`](../Tripod/Algebra/LinearMaps.lean#L91) · [`sparse_order_independent`](../Tripod/Algebra/LinearMaps.lean#L99) · [`represent_linear`](../Tripod/Algebra/LinearMaps.lean#L109) · [`linear_representation`](../Tripod/Algebra/LinearMaps.lean#L124) · [`sparse_composition`](../Tripod/Algebra/LinearMaps.lean#L137) · [`sparse_product`](../Tripod/Algebra/LinearMaps.lean#L154)
+
+## Tripod.Algebra.MapRadii
+
+15 named proofs
+
+[`mapRadii_apply`](../Tripod/Algebra/MapRadii.lean#L21) · [`row_distance`](../Tripod/Algebra/MapRadii.lean#L24) · [`map_origin`](../Tripod/Algebra/MapRadii.lean#L32) · [`map_fibres`](../Tripod/Algebra/MapRadii.lean#L35) · [`additive_kernel`](../Tripod/Algebra/MapRadii.lean#L52) · [`inactive_axis`](../Tripod/Algebra/MapRadii.lean#L56) · [`axis_ne_zero`](../Tripod/Algebra/MapRadii.lean#L61) · [`map_injective_iff`](../Tripod/Algebra/MapRadii.lean#L66) · [`sum_mapRadii`](../Tripod/Algebra/MapRadii.lean#L75) · [`mapRadii_comp`](../Tripod/Algebra/MapRadii.lean#L90) · [`squared_distance_row`](../Tripod/Algebra/MapRadii.lean#L96) · [`additive_distance`](../Tripod/Algebra/MapRadii.lean#L110) · [`column_length`](../Tripod/Algebra/MapRadii.lean#L118) · [`axis_length`](../Tripod/Algebra/MapRadii.lean#L126) · [`additive_isometry_iff`](../Tripod/Algebra/MapRadii.lean#L133)
 
 ## Tripod.Algebra.OrderExample
 

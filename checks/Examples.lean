@@ -216,3 +216,16 @@ example : ¬ AdditiveMap (applyM [false,true] (mat2 unit unit O O)) := by
 example (f : Vec Bool → Vec Bool) (hf : LinearP f) :
     ∃! A, RowSparse A ∧ applyM [false,true] A = f :=
   (linear_representation [false,true] (by decide) (by decide) f).mp hf
+
+example (F : Vec (Fin 5) → Vec (Fin 5)) (h : AdditiveMap F) :
+    Function.Injective F ↔ Function.Surjective F := by
+  rw [← mapDet_injective_iff h, ← mapDet_surjective_iff h]
+
+example {A : M₂} (h : RowSparse A) : detR A ≠ 0 ↔ Function.Bijective (mult₂ A) := by
+  rw [← mapDet_two]
+  exact mapDet_ne_iff (sparse_additive [false,true] (by decide) (by decide) h)
+
+example {A : M₂} (h : RowSparse A) (B : M₂) :
+    detR (mm A B) = detR A * detR B := by
+  rw [← mapDet_two, ← mapDet_two, ← mapDet_two]
+  exact mapDet_product [false,true] (by decide) (by decide) h B

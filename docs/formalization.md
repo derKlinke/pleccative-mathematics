@@ -2,15 +2,17 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **749 named theorems**. The paper points to 740 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **780 named theorems**. The paper points to 774 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
+| [Algebra.AdditiveDeterminant](../Tripod/Algebra/AdditiveDeterminant.lean) | 16 |
 | [Algebra.AdditiveRows](../Tripod/Algebra/AdditiveRows.lean) | 13 |
 | [Algebra.Coordinates](../Tripod/Algebra/Coordinates.lean) | 23 |
 | [Algebra.Determinants](../Tripod/Algebra/Determinants.lean) | 34 |
 | [Algebra.Eigenvalues](../Tripod/Algebra/Eigenvalues.lean) | 17 |
 | [Algebra.LinearMaps](../Tripod/Algebra/LinearMaps.lean) | 15 |
+| [Algebra.MapRadii](../Tripod/Algebra/MapRadii.lean) | 15 |
 | [Algebra.OrderExample](../Tripod/Algebra/OrderExample.lean) | 7 |
 | [Algebra.Scalar](../Tripod/Algebra/Scalar.lean) | 76 |
 | [Algebra.SignedRadii](../Tripod/Algebra/SignedRadii.lean) | 16 |
@@ -101,6 +103,9 @@ The library has **749 named theorems**. The paper points to 740 distinct declara
 - [Line 46](../paper/sections/determinants.tex#L46) · [`paradox_null`](../Tripod/Algebra/Determinants.lean#L176), [`paradox_det`](../Tripod/Algebra/Determinants.lean#L179), [`null_vector_explicit`](../Tripod/Algebra/Determinants.lean#L236), [`opposite_units`](../Tripod/Algebra/Determinants.lean#L191), [`inverse_paradox`](../Tripod/Algebra/Determinants.lean#L200)
 - [Line 56](../paper/sections/determinants.tex#L56) · [`no_kernel_determinant`](../Tripod/Algebra/Determinants.lean#L213), [`no_native_determinant`](../Tripod/Algebra/Determinants.lean#L244), [`no_relational_multiplicativity`](../Tripod/Algebra/Determinants.lean#L220)
 - [Line 60](../paper/sections/determinants.tex#L60) · [`shear_regular`](../Tripod/Algebra/Determinants.lean#L253), [`shear_surjective`](../Tripod/Algebra/Determinants.lean#L256), [`shear_not_injective`](../Tripod/Algebra/Determinants.lean#L267)
+- [Line 82](../paper/sections/determinants.tex#L82) · [`mapRadii`](../Tripod/Algebra/MapRadii.lean#L16), [`usedInputs`](../Tripod/Algebra/MapRadii.lean#L19), [`mapRadii_apply`](../Tripod/Algebra/MapRadii.lean#L21), [`row_distance`](../Tripod/Algebra/MapRadii.lean#L24), [`map_origin`](../Tripod/Algebra/MapRadii.lean#L32), [`map_fibres`](../Tripod/Algebra/MapRadii.lean#L35), [`additive_kernel`](../Tripod/Algebra/MapRadii.lean#L52), [`inactive_axis`](../Tripod/Algebra/MapRadii.lean#L56), [`axis_ne_zero`](../Tripod/Algebra/MapRadii.lean#L61), [`map_injective_iff`](../Tripod/Algebra/MapRadii.lean#L66), [`sum_mapRadii`](../Tripod/Algebra/MapRadii.lean#L75), [`squared_distance_row`](../Tripod/Algebra/MapRadii.lean#L96), [`additive_distance`](../Tripod/Algebra/MapRadii.lean#L110), [`column_length`](../Tripod/Algebra/MapRadii.lean#L118), [`axis_length`](../Tripod/Algebra/MapRadii.lean#L126), [`additive_isometry_iff`](../Tripod/Algebra/MapRadii.lean#L133)
+- [Line 101](../paper/sections/determinants.tex#L101) · [`active_permutation`](../Tripod/Algebra/AdditiveDeterminant.lean#L16), [`additive_surjective_of_full`](../Tripod/Algebra/AdditiveDeterminant.lean#L26), [`mapDet`](../Tripod/Algebra/AdditiveDeterminant.lean#L40), [`mapRadii_id`](../Tripod/Algebra/AdditiveDeterminant.lean#L43), [`mapDet_id`](../Tripod/Algebra/AdditiveDeterminant.lean#L49), [`mapRadii_comp`](../Tripod/Algebra/MapRadii.lean#L90), [`mapDet_comp`](../Tripod/Algebra/AdditiveDeterminant.lean#L52), [`mapDet_ne_of_surjective`](../Tripod/Algebra/AdditiveDeterminant.lean#L56), [`full_of_mapDet_ne`](../Tripod/Algebra/AdditiveDeterminant.lean#L64), [`mapDet_ne_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L73), [`mapDet_injective_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L81), [`mapDet_surjective_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L86), [`mapDet_kernel_iff`](../Tripod/Algebra/AdditiveDeterminant.lean#L90), [`additive_inverse`](../Tripod/Algebra/AdditiveDeterminant.lean#L112), [`linear_inverse`](../Tripod/Algebra/AdditiveDeterminant.lean#L122), [`linear_permutation`](../Tripod/Algebra/AdditiveDeterminant.lean#L135)
+- [Line 104](../paper/sections/determinants.tex#L104) · [`mapDet_two`](../Tripod/Algebra/AdditiveDeterminant.lean#L104), [`mapDet_product`](../Tripod/Algebra/AdditiveDeterminant.lean#L148)
 
 ## 5. Spectra of tripod matrix actions
 

@@ -20,6 +20,12 @@ number `detR` is the determinant after taking entrywise radii. Its vanishing
 is equivalent to a nonzero null vector (`kernel_criterion`). For the limits
 of this test see `inverse_paradox` and `shear_not_injective`.
 
+[Map radii](MapRadii.lean) computes fibres, distances and the criterion for an
+additive map to preserve distances. [Additive determinant](AdditiveDeterminant.lean)
+proves that the real determinant of the radii is multiplicative for additive
+maps on finite products and detects bijectivity. In dimension two this is
+exactly the earlier determinant `detR`.
+
 [Eigenvalues](Eigenvalues.lean) defines the spectrum by a nonzero vector
 equation. For a weighted shift in dimension n, see `shift_matrix_spectrum`.
 [Spectral reduction](SpectralReduction.lean) gives an exact two-by-two test.

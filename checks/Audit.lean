@@ -2,6 +2,24 @@ module
 
 import Tripod
 
+-- Tripod/Algebra/AdditiveDeterminant.lean
+#print axioms Tripod.active_permutation
+#print axioms Tripod.additive_surjective_of_full
+#print axioms Tripod.mapRadii_id
+#print axioms Tripod.mapDet_id
+#print axioms Tripod.mapDet_comp
+#print axioms Tripod.mapDet_ne_of_surjective
+#print axioms Tripod.full_of_mapDet_ne
+#print axioms Tripod.mapDet_ne_iff
+#print axioms Tripod.mapDet_injective_iff
+#print axioms Tripod.mapDet_surjective_iff
+#print axioms Tripod.mapDet_kernel_iff
+#print axioms Tripod.mapDet_two
+#print axioms Tripod.additive_inverse
+#print axioms Tripod.linear_inverse
+#print axioms Tripod.linear_permutation
+#print axioms Tripod.mapDet_product
+
 -- Tripod/Algebra/AdditiveRows.lean
 #print axioms Tripod.axis_decomposition
 #print axioms Tripod.axis_sum
@@ -113,6 +131,23 @@ import Tripod
 #print axioms Tripod.linear_representation
 #print axioms Tripod.sparse_composition
 #print axioms Tripod.sparse_product
+
+-- Tripod/Algebra/MapRadii.lean
+#print axioms Tripod.mapRadii_apply
+#print axioms Tripod.row_distance
+#print axioms Tripod.map_origin
+#print axioms Tripod.map_fibres
+#print axioms Tripod.additive_kernel
+#print axioms Tripod.inactive_axis
+#print axioms Tripod.axis_ne_zero
+#print axioms Tripod.map_injective_iff
+#print axioms Tripod.sum_mapRadii
+#print axioms Tripod.mapRadii_comp
+#print axioms Tripod.squared_distance_row
+#print axioms Tripod.additive_distance
+#print axioms Tripod.column_length
+#print axioms Tripod.axis_length
+#print axioms Tripod.additive_isometry_iff
 
 -- Tripod/Algebra/OrderExample.lean
 #print axioms Tripod.same_radii_three
