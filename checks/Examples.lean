@@ -140,3 +140,12 @@ example : ¬ ∃ A : M₂, specP (mult₂ A) = ∅ := by
 
 example : ∃ A : M₂, (specP (mult₂ A)).ncard = 2 :=
   (spectrum_all_sizes 2).mpr (by decide)
+
+example (A : Mat (Fin 3) (Fin 3)) :
+    (specP (applyM [0,1,2] A)).Finite ∧ (specP (applyM [0,1,2] A)).ncard ≤ 576 := by
+  simpa using finite_spectrum A [0,1,2] (by decide) (by decide)
+
+example : specP (applyM [0,1,2] (orderMatrix unit)) ≠
+    specP (applyM [1,0,2] (orderMatrix unit)) := by
+  intro e
+  exact ordered_kernel_trivial (e.symm ▸ reordered_zero_eigen)

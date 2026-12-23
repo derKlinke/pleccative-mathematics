@@ -29,3 +29,10 @@ two-by-two spectrum has at most three points. The twelve test candidates in
 [Spectrum existence](SpectrumExistence.lean) proves sufficiency of the sign
 conditions, the triangular formula, and existence by real intermediate values.
 The theorem `spectrum_all_sizes` gives the complete list of possible cardinalities.
+
+[Signed radii](SignedRadii.lean) proves that every square matrix has finite
+spectrum when its rows are evaluated in a fixed order through all columns.
+The theorem `finite_spectrum` gives a bound in every dimension.
+[Order example](OrderExample.lean) shows why the two-by-two null-vector
+criterion does not extend to three-by-three matrices. Changing one label
+or just the evaluation order can change the answer.

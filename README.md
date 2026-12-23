@@ -18,6 +18,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Can a matrix fail to be linear? | [Coordinate algebra](Tripod/Algebra/Coordinates.lean) |
 | When does a two-by-two matrix have a nonzero null vector? | [Determinants](Tripod/Algebra/Determinants.lean) |
 | How many eigenvalues can a 2×2 matrix have? | [One, two or three](Tripod/Algebra/SpectrumExistence.lean) |
+| Are spectra finite in every dimension? | [Signed real matrices](Tripod/Algebra/SignedRadii.lean) and [dependence on order](Tripod/Algebra/OrderExample.lean) |
 | Which derivatives agree at a shared face? | [Orthants](Tripod/Analysis/Chambers.lean) and [Jacobians](Tripod/Analysis/Jacobians.lean) |
 | Which ray contains the ordered exponential of the second unit? | [Series](Tripod/Analysis/Series.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |

@@ -2,14 +2,16 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **525 named theorems**. The paper points to 489 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **548 named theorems**. The paper points to 515 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
 | [Algebra.Coordinates](../Tripod/Algebra/Coordinates.lean) | 23 |
 | [Algebra.Determinants](../Tripod/Algebra/Determinants.lean) | 34 |
 | [Algebra.Eigenvalues](../Tripod/Algebra/Eigenvalues.lean) | 17 |
+| [Algebra.OrderExample](../Tripod/Algebra/OrderExample.lean) | 7 |
 | [Algebra.Scalar](../Tripod/Algebra/Scalar.lean) | 76 |
+| [Algebra.SignedRadii](../Tripod/Algebra/SignedRadii.lean) | 16 |
 | [Algebra.SpectralGaps](../Tripod/Algebra/SpectralGaps.lean) | 6 |
 | [Algebra.SpectralReduction](../Tripod/Algebra/SpectralReduction.lean) | 16 |
 | [Algebra.SpectrumBound](../Tripod/Algebra/SpectrumBound.lean) | 17 |
@@ -98,6 +100,9 @@ The library has **525 named theorems**. The paper points to 489 distinct declara
 - [Line 124](../paper/sections/eigenvalues.tex#L124) · [`gap_equation_unique`](../Tripod/Algebra/SpectrumBound.lean#L14), [`upper_product`](../Tripod/Algebra/SpectrumBound.lean#L26), [`upper_bound`](../Tripod/Algebra/SpectrumBound.lean#L30), [`lower_nonzero`](../Tripod/Algebra/SpectrumBound.lean#L38), [`lower_bound`](../Tripod/Algebra/SpectrumBound.lean#L56), [`lower_det`](../Tripod/Algebra/SpectrumBound.lean#L71), [`upper_label`](../Tripod/Algebra/SpectrumBound.lean#L89)
 - [Line 125](../paper/sections/eigenvalues.tex#L125) · [`mixed_product`](../Tripod/Algebra/SpectrumBound.lean#L76), [`mixed_label`](../Tripod/Algebra/SpectrumBound.lean#L80), [`mixed_trace_pos`](../Tripod/Algebra/SpectrumBound.lean#L97), [`mixed_single_label`](../Tripod/Algebra/SpectrumBound.lean#L107), [`mixed_unique`](../Tripod/Algebra/SpectrumBound.lean#L113), [`mixed_ray_bound`](../Tripod/Algebra/SpectrumBound.lean#L130), [`mixed_bound`](../Tripod/Algebra/SpectrumBound.lean#L144), [`mixed_outer_bound`](../Tripod/Algebra/SpectrumBound.lean#L159), [`spectrum_bound_three`](../Tripod/Algebra/SpectrumBound.lean#L179), [`spectrum_bound_sharp`](../Tripod/Algebra/SpectrumBound.lean#L198), [`spectrum_size`](../Tripod/Algebra/SpectrumExistence.lean#L242), [`spectrum_all_sizes`](../Tripod/Algebra/SpectrumExistence.lean#L246)
 - [Line 176](../paper/sections/eigenvalues.tex#L176) · [`threeMatrix_vectors`](../Tripod/Algebra/SpectralReduction.lean#L196), [`threeMatrix_excludes_eight`](../Tripod/Algebra/SpectralReduction.lean#L207), [`threeMatrix_spectrum`](../Tripod/Algebra/SpectralReduction.lean#L218)
+- [Line 192](../paper/sections/eigenvalues.tex#L192) · [`polarity`](../Tripod/Algebra/SignedRadii.lean#L11), [`signed_radius_add`](../Tripod/Algebra/SignedRadii.lean#L19), [`signed_radius_reduce`](../Tripod/Algebra/SignedRadii.lean#L36), [`signedRadii`](../Tripod/Algebra/SignedRadii.lean#L53), [`signed_action`](../Tripod/Algebra/SignedRadii.lean#L58), [`signed_eigenvector`](../Tripod/Algebra/SignedRadii.lean#L70), [`signed_charpoly`](../Tripod/Algebra/SignedRadii.lean#L84), [`signed_null_test`](../Tripod/Algebra/SignedRadii.lean#L93)
+- [Line 193](../paper/sections/eigenvalues.tex#L193) · [`fillColumn`](../Tripod/Algebra/SignedRadii.lean#L103), [`normalizeSigns`](../Tripod/Algebra/SignedRadii.lean#L106), [`column_polarity`](../Tripod/Algebra/SignedRadii.lean#L110), [`normalized_eigenvector`](../Tripod/Algebra/SignedRadii.lean#L119), [`normalized_root`](../Tripod/Algebra/SignedRadii.lean#L145), [`column_count`](../Tripod/Algebra/SignedRadii.lean#L154), [`signed_test_bound`](../Tripod/Algebra/SignedRadii.lean#L181), [`signed_candidates_cover`](../Tripod/Algebra/SignedRadii.lean#L170), [`signed_candidates_bound`](../Tripod/Algebra/SignedRadii.lean#L191), [`finite_spectrum`](../Tripod/Algebra/SignedRadii.lean#L202)
+- [Line 206](../paper/sections/eigenvalues.tex#L206) · [`orderMatrix`](../Tripod/Algebra/OrderExample.lean#L13), [`same_radii_three`](../Tripod/Algebra/OrderExample.lean#L16), [`radius_det_three`](../Tripod/Algebra/OrderExample.lean#L20), [`ordered_kernel_trivial`](../Tripod/Algebra/OrderExample.lean#L24), [`reordered_zero_eigen`](../Tripod/Algebra/OrderExample.lean#L42), [`relabelled_zero_eigen`](../Tripod/Algebra/OrderExample.lean#L52), [`signed_null_not_sufficient`](../Tripod/Algebra/OrderExample.lean#L61), [`no_radial_kernel_test`](../Tripod/Algebra/OrderExample.lean#L68)
 
 ## 6. Differential calculus on products of tripods
 

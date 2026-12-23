@@ -82,6 +82,15 @@ import Tripod
 #print axioms Tripod.spectrum_empty
 #print axioms Tripod.swap_unique
 
+-- Tripod/Algebra/OrderExample.lean
+#print axioms Tripod.same_radii_three
+#print axioms Tripod.radius_det_three
+#print axioms Tripod.ordered_kernel_trivial
+#print axioms Tripod.reordered_zero_eigen
+#print axioms Tripod.relabelled_zero_eigen
+#print axioms Tripod.signed_null_not_sufficient
+#print axioms Tripod.no_radial_kernel_test
+
 -- Tripod/Algebra/Scalar.lean
 #print axioms Tripod.radius_nonneg
 #print axioms Tripod.rad_zero
@@ -159,6 +168,24 @@ import Tripod
 #print axioms Tripod.unique_division
 #print axioms Tripod.sign_count
 #print axioms Tripod.quadratic
+
+-- Tripod/Algebra/SignedRadii.lean
+#print axioms Tripod.polarity_mul
+#print axioms Tripod.polarity_sq
+#print axioms Tripod.signed_radius_add
+#print axioms Tripod.signed_radius_reduce
+#print axioms Tripod.signed_action
+#print axioms Tripod.signed_eigenvector
+#print axioms Tripod.signed_charpoly
+#print axioms Tripod.signed_null_test
+#print axioms Tripod.column_polarity
+#print axioms Tripod.normalized_eigenvector
+#print axioms Tripod.normalized_root
+#print axioms Tripod.column_count
+#print axioms Tripod.signed_candidates_cover
+#print axioms Tripod.signed_test_bound
+#print axioms Tripod.signed_candidates_bound
+#print axioms Tripod.finite_spectrum
 
 -- Tripod/Algebra/SpectralGaps.lean
 #print axioms Tripod.spectral_product

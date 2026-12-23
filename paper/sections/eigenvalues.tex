@@ -174,3 +174,33 @@ The eigenvectors are displayed in Figure~\ref{fig:spectrum}. For example the sec
  \boxed{\operatorname{Spec}_{\T}(A)=\{\uA1,\uA4,\uA5\}.}
 \]
 \lean{threeMatrix_vectors, threeMatrix_excludes_eight, threeMatrix_spectrum}%
+
+\subsection{Finiteness in arbitrary dimension}\label{sec:signed}
+For a square matrix $A$ of size $n$ write $R_{ij}=\rho(A_{ij})$. We assume that each column occurs exactly once in the order of summation. For a sign matrix $\varepsilon\in\{1,-1\}^{n\times n}$ write $M_\varepsilon=(\varepsilon_{ij}R_{ij})$.
+
+\begin{thm}[Signed real matrices]\label{thm:signed}
+For every eigenvalue $z$ of $A$, some $M_\varepsilon$ has the real eigenvalue $\rho(z)$ with a nonzero, componentwise nonnegative eigenvector. In particular, a nonzero null vector forces $\det M_\varepsilon=0$ for some choice of signs. The spectrum is finite and
+\[
+ \#\operatorname{Spec}_{\T}(A)\le 3n\,2^{n(n-1)}.
+\]
+\end{thm}
+\begin{proof}
+For any two points $x,y$, the radius of their sum is one of $\rho(x)+\rho(y)$, $\rho(x)-\rho(y)$ and $\rho(y)-\rho(x)$. Thus, by induction on a row reduction, its radius is a real signed sum of the radii of its terms. In the equation $Av=z\g v$, choose these signs separately in each row. Writing $r_i=\rho(v_i)$ gives $M_\varepsilon r=\rho(z)r$. The signs chosen in this argument can depend on $v$.
+
+For $n>0$ fix a column $k$. Let $J$ be diagonal with $J_{ii}=\varepsilon_{ik}$ and put $s=\varepsilon_{kk}$. The matrix $sJM_\varepsilon J$ has column $k$ equal to the corresponding column of $R$, since $s\varepsilon_{ik}\varepsilon_{ik}\varepsilon_{kk}=1$. Its eigenvector $Jr$ has eigenvalue $s\rho(z)$. Thus every required radius is the absolute value of a real characteristic root of one of at most $2^{n(n-1)}$ matrices with only $n-1$ free columns. Each characteristic polynomial has degree $n$, and each radius gives at most three points. For $n=0$ there is no nonzero vector.
+\end{proof}
+\lean{polarity, signed_radius_add, signed_radius_reduce, signedRadii, signed_action, signed_eigenvector, signed_charpoly, signed_null_test}%
+\lean{fillColumn, normalizeSigns, column_polarity, normalized_eigenvector, normalized_root, column_count, signed_test_bound, signed_candidates_cover, signed_candidates_bound, finite_spectrum}%
+
+\begin{example}[Dependence on order and labels]\label{ex:order}
+Put $p=U_0$, $q=U_1$, $r=U_2$ and consider
+\[
+ T(w)=\begin{pmatrix}
+ p&p&o\\ o&p&p\\ \uA2&p&w
+ \end{pmatrix}.
+\]
+For $T(p)$ and the order $(0,1,2)$, the first two rows of a null equation are $x\m y=o$ and $y\m z=o$. The third row reduces to $(\uA2\g x)\m(y\m z)=o$, forcing $x=o$ and then $y=z=o$. For order $(1,0,2)$ the same matrix annihilates $(p,q,r)^{\mathsf T}$, since the last row becomes $q\m(\uA2\m r)=q\m p=o$. It follows from Theorem~\ref{thm:signed} that a singular signing exists, although the original order has no nonzero null vector.
+
+Keeping the original order and changing the last entry to $q$ produces the nonzero null vector $(p,q,p)^{\mathsf T}$. The two matrices have identical entrywise radii, of determinant $2$. Consequently no test depending only on the radii can characterize the null fibre in dimension three.
+\end{example}
+\lean{orderMatrix, same_radii_three, radius_det_three, ordered_kernel_trivial, reordered_zero_eigen, relabelled_zero_eigen, signed_null_not_sufficient, no_radial_kernel_test}%
