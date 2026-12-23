@@ -5,7 +5,7 @@ Let $C=\Z/3\Z$. Define the pointed set
  \T=\{o\}\sqcup(C\times\R_{>0}),\qquad
  [0,r]=\uA r,\quad [1,r]=\uB r,\quad [2,r]=\p r .
 \]
-We adopt the convention $[i,0]=o$ for every label. We write $\rho(o)=0$, $\rho([i,r])=r$, $U_i=[i,1]$ and $\mathbf1=U_0$. The labels in order are also denoted by $\mathsf A,\mathsf B,\mathsf P$. The choice of $\mathsf A$ as the unit label belongs to the multiplication law. The path distance is
+We adopt the convention $[i,0]=o$ for every label. We write $\rho(o)=0$, $\rho([i,r])=r$, $U_i=[i,1]$ and $\mathbf1=U_0$. The symbols $\uA r,\uB r,\p r$ correspond to the positive, negative and pleccative forms $+r,-r,\vert r$ in the original drawing. Here the term \emph{negative} designates a ray. It does not single out an additive inverse. The path distance is
 \[
  d(o,x)=d(x,o)=\rho(x),\qquad
  d([i,a],[j,b])=
@@ -74,10 +74,10 @@ Moreover $x\m y=o=x\m z$ although $y\ne z$. Consequently, a translation by a non
 \fill[sea] (1.55,0) circle(2.5pt) node[above] {$\uA r$};
 \fill[ink] (-1.55,0) circle(2.5pt) node[above] {$\uB r$};
 \begin{scope}[xshift=6.7cm,yshift=0.26cm]
-\foreach \a/\lab/\col in {25/{\uA r}/sea,155/{\uB r}/ink,270/{\p r}/red}{
+\foreach \a/\lab/\col in {25/{\uA r\,(+r)}/sea,155/{\uB r\,(-r)}/ink,270/{\p r\,(\vert r)}/red}{
 \draw[->,\col] (0,0)--(\a:1.42);
 \fill[\col] (\a:1) circle(2pt);
-\node[\col] at (\a:1.83) {$\lab$};}
+\node[\col] at (\a:2.28) {$\lab$};}
 \fill (0,0) circle(2pt) node[left=4pt] {$o$};
 \end{scope}
 \end{tikzpicture}

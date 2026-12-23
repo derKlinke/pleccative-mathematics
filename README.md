@@ -1,6 +1,10 @@
-# Arithmetic and analysis on the real tripod
+# Pleccative Mathematics
 
-A formal study of three-sign arithmetic on a metric tree. The constructions
+*Arithmetic and analysis on the real tripod*
+
+The [pleccative numbers meme](https://knowyourmeme.com/memes/pleccative-numbers)
+suggests a third sign alongside positive and negative. What happens if
+ordinary addition has to work on every pair of rays? The constructions
 use real magnitudes, cancellation between different rays and cyclic
 multiplication of the labels. The proof library is written in Lean 4 with Mathlib.
 
