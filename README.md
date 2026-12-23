@@ -21,7 +21,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Are spectra finite in every dimension? | [Signed real matrices](Tripod/Algebra/SignedRadii.lean) and [dependence on order](Tripod/Algebra/OrderExample.lean) |
 | Which derivatives agree at a shared face? | [Orthants](Tripod/Analysis/Chambers.lean) and [Jacobians](Tripod/Analysis/Jacobians.lean) |
 | How does the exponential act on the three units? | [Ordered series](Tripod/Analysis/Series.lean) and [exact values](Tripod/Analysis/UnitExponential.lean) |
-| How can an exponential have uncountably many zeros? | [The coding theorem](Tripod/Analysis/Decode.lean) |
+| How can an exponential have uncountably many zeros? | [Coding theorem](Tripod/Analysis/Decode.lean) and [Cantor set](Tripod/Analysis/CantorZeros.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |
 | How does integration count the junction? | [Length and Green’s identity](Tripod/Measure/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |

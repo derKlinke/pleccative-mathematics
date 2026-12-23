@@ -249,6 +249,19 @@ import Tripod
 #print axioms Tripod.spectrum_size
 #print axioms Tripod.spectrum_all_sizes
 
+-- Tripod/Analysis/CantorZeros.lean
+#print axioms Tripod.expand_zero
+#print axioms Tripod.expand_one
+#print axioms Tripod.expand_admissible
+#print axioms Tripod.nextWord_admissible
+#print axioms Tripod.nextWord_expand
+#print axioms Tripod.parse_expand
+#print axioms Tripod.shift_parse
+#print axioms Tripod.expand_parse
+#print axioms Tripod.expandBits_continuous
+#print axioms Tripod.zero_cantor
+#print axioms Tripod.zero_compact
+
 -- Tripod/Analysis/Chambers.lean
 #print axioms Tripod.radii_nonneg
 #print axioms Tripod.radii_chart
@@ -410,6 +423,18 @@ import Tripod
 #print axioms Tripod.growth_integral
 #print axioms Tripod.outward_deriv
 #print axioms Tripod.outgoing_sum
+
+-- Tripod/Analysis/PrefixWidth.lean
+#print axioms Tripod.samePrefix.symm
+#print axioms Tripod.codeSign_prefix
+#print axioms Tripod.codeTail_prefix
+#print axioms Tripod.codeValue_prefix
+#print axioms Tripod.codeRoot_change
+#print axioms Tripod.codeRoot_distance
+#print axioms Tripod.prefixWidth_pos
+#print axioms Tripod.prefixWidth_limit
+#print axioms Tripod.eventually_samePrefix
+#print axioms Tripod.codeRoot_continuous
 
 -- Tripod/Analysis/Series.lean
 #print axioms Tripod.step_distance

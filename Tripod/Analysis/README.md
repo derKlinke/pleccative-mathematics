@@ -23,3 +23,5 @@
 - [Itineraries](Itineraries.lean) turns each binary sequence into a strictly increasing real function with a unique solution of `codeValue c t = 1`.
 - [Zero set](ZeroSet.lean) realizes every admissible sequence as a zero. A zero bit means the incoming ray wins. A one means the current ray is retained.
 - [Decoding](Decode.lean) recovers a unique sequence from each zero on the open unit segment. The admissible sequences start with zero and have no consecutive ones.
+- [Prefix estimates](PrefixWidth.lean) bound the change in a root by `12 / (k+2)!` for two codes with the same first `k` bits.
+- [Cantor set](CantorZeros.lean) constructs a homeomorphism from the middle-thirds Cantor set to the zero radii. Each binary digit encodes one block, either `0` or `01`.

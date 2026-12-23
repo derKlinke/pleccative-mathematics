@@ -1,6 +1,6 @@
 # Theorem index
 
-These 632 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 653 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -63,6 +63,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`row_solve`](../Tripod/Algebra/SpectrumExistence.lean#L12) · [`triangular_spectrum`](../Tripod/Algebra/SpectrumExistence.lean#L21) · [`gap_labels`](../Tripod/Algebra/SpectrumExistence.lean#L44) · [`match_gap`](../Tripod/Algebra/SpectrumExistence.lean#L60) · [`gap_sufficient`](../Tripod/Algebra/SpectrumExistence.lean#L67) · [`gap_criterion`](../Tripod/Algebra/SpectrumExistence.lean#L102) · [`upper_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L117) · [`lower_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L142) · [`mixed_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L156) · [`upper_exists`](../Tripod/Algebra/SpectrumExistence.lean#L167) · [`lower_exists`](../Tripod/Algebra/SpectrumExistence.lean#L183) · [`mixed_exists`](../Tripod/Algebra/SpectrumExistence.lean#L206) · [`spectrum_nonempty`](../Tripod/Algebra/SpectrumExistence.lean#L230) · [`spectrum_size`](../Tripod/Algebra/SpectrumExistence.lean#L242) · [`spectrum_all_sizes`](../Tripod/Algebra/SpectrumExistence.lean#L246)
 
+## Tripod.Analysis.CantorZeros
+
+11 named proofs
+
+[`expand_zero`](../Tripod/Analysis/CantorZeros.lean#L29) · [`expand_one`](../Tripod/Analysis/CantorZeros.lean#L33) · [`expand_admissible`](../Tripod/Analysis/CantorZeros.lean#L37) · [`nextWord_admissible`](../Tripod/Analysis/CantorZeros.lean#L56) · [`nextWord_expand`](../Tripod/Analysis/CantorZeros.lean#L66) · [`parse_expand`](../Tripod/Analysis/CantorZeros.lean#L74) · [`shift_parse`](../Tripod/Analysis/CantorZeros.lean#L80) · [`expand_parse`](../Tripod/Analysis/CantorZeros.lean#L82) · [`expandBits_continuous`](../Tripod/Analysis/CantorZeros.lean#L102) · [`zero_cantor`](../Tripod/Analysis/CantorZeros.lean#L137) · [`zero_compact`](../Tripod/Analysis/CantorZeros.lean#L139)
+
 ## Tripod.Analysis.Chambers
 
 22 named proofs
@@ -110,6 +116,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 32 named proofs
 
 [`radius_dist`](../Tripod/Analysis/Metric.lean#L22) · [`radius_cont`](../Tripod/Analysis/Metric.lean#L23) · [`branch_zero`](../Tripod/Analysis/Metric.lean#L29) · [`branch_pos`](../Tripod/Analysis/Metric.lean#L30) · [`radius_branch`](../Tripod/Analysis/Metric.lean#L32) · [`rad_branch`](../Tripod/Analysis/Metric.lean#L37) · [`point_rep`](../Tripod/Analysis/Metric.lean#L40) · [`product_branch`](../Tripod/Analysis/Metric.lean#L45) · [`cancel_branch`](../Tripod/Analysis/Metric.lean#L53) · [`branch_dist`](../Tripod/Analysis/Metric.lean#L58) · [`branch_cont`](../Tripod/Analysis/Metric.lean#L64) · [`half_iso`](../Tripod/Analysis/Metric.lean#L74) · [`all_rays`](../Tripod/Analysis/Metric.lean#L80) · [`complete_tripod`](../Tripod/Analysis/Metric.lean#L87) · [`fold_cont`](../Tripod/Analysis/Metric.lean#L107) · [`scalar_cont`](../Tripod/Analysis/Metric.lean#L114) · [`exp_obstruction`](../Tripod/Analysis/Metric.lean#L124) · [`real_obstruction`](../Tripod/Analysis/Metric.lean#L128) · [`growth_cont`](../Tripod/Analysis/Metric.lean#L136) · [`growth_pos`](../Tripod/Analysis/Metric.lean#L137) · [`growth_pair`](../Tripod/Analysis/Metric.lean#L138) · [`growth_log`](../Tripod/Analysis/Metric.lean#L141) · [`growth_separates`](../Tripod/Analysis/Metric.lean#L142) · [`radial_log`](../Tripod/Analysis/Metric.lean#L147) · [`e_bounds`](../Tripod/Analysis/Metric.lean#L153) · [`e_limit`](../Tripod/Analysis/Metric.lean#L155) · [`growth_ray`](../Tripod/Analysis/Metric.lean#L159) · [`unit_growth`](../Tripod/Analysis/Metric.lean#L165) · [`ray_derivative`](../Tripod/Analysis/Metric.lean#L168) · [`growth_integral`](../Tripod/Analysis/Metric.lean#L173) · [`outward_deriv`](../Tripod/Analysis/Metric.lean#L182) · [`outgoing_sum`](../Tripod/Analysis/Metric.lean#L189)
+
+## Tripod.Analysis.PrefixWidth
+
+10 named proofs
+
+[`samePrefix.symm`](../Tripod/Analysis/PrefixWidth.lean#L17) · [`codeSign_prefix`](../Tripod/Analysis/PrefixWidth.lean#L20) · [`codeTail_prefix`](../Tripod/Analysis/PrefixWidth.lean#L26) · [`codeValue_prefix`](../Tripod/Analysis/PrefixWidth.lean#L31) · [`codeRoot_change`](../Tripod/Analysis/PrefixWidth.lean#L43) · [`codeRoot_distance`](../Tripod/Analysis/PrefixWidth.lean#L56) · [`prefixWidth_pos`](../Tripod/Analysis/PrefixWidth.lean#L62) · [`prefixWidth_limit`](../Tripod/Analysis/PrefixWidth.lean#L64) · [`eventually_samePrefix`](../Tripod/Analysis/PrefixWidth.lean#L70) · [`codeRoot_continuous`](../Tripod/Analysis/PrefixWidth.lean#L79)
 
 ## Tripod.Analysis.Series
 

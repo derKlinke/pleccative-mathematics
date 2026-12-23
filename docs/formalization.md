@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **632 named theorems**. The paper points to 603 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **653 named theorems**. The paper points to 628 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -16,6 +16,7 @@ The library has **632 named theorems**. The paper points to 603 distinct declara
 | [Algebra.SpectralReduction](../Tripod/Algebra/SpectralReduction.lean) | 16 |
 | [Algebra.SpectrumBound](../Tripod/Algebra/SpectrumBound.lean) | 17 |
 | [Algebra.SpectrumExistence](../Tripod/Algebra/SpectrumExistence.lean) | 15 |
+| [Analysis.CantorZeros](../Tripod/Analysis/CantorZeros.lean) | 11 |
 | [Analysis.Chambers](../Tripod/Analysis/Chambers.lean) | 22 |
 | [Analysis.Decode](../Tripod/Analysis/Decode.lean) | 11 |
 | [Analysis.Functions](../Tripod/Analysis/Functions.lean) | 12 |
@@ -24,6 +25,7 @@ The library has **632 named theorems**. The paper points to 603 distinct declara
 | [Analysis.Jacobians](../Tripod/Analysis/Jacobians.lean) | 18 |
 | [Analysis.Junction](../Tripod/Analysis/Junction.lean) | 15 |
 | [Analysis.Metric](../Tripod/Analysis/Metric.lean) | 32 |
+| [Analysis.PrefixWidth](../Tripod/Analysis/PrefixWidth.lean) | 10 |
 | [Analysis.Series](../Tripod/Analysis/Series.lean) | 16 |
 | [Analysis.TaylorTails](../Tripod/Analysis/TaylorTails.lean) | 15 |
 | [Analysis.UnitExponential](../Tripod/Analysis/UnitExponential.lean) | 19 |
@@ -150,6 +152,8 @@ The library has **632 named theorems**. The paper points to 603 distinct declara
 - [Line 51](../paper/sections/zeros.tex#L51) · [`codeRoot_initial`](../Tripod/Analysis/Itineraries.lean#L154), [`realized_prefix`](../Tripod/Analysis/ZeroSet.lean#L45), [`realized_radius`](../Tripod/Analysis/ZeroSet.lean#L80), [`codeRoot_zero`](../Tripod/Analysis/ZeroSet.lean#L85), [`recover_code`](../Tripod/Analysis/ZeroSet.lean#L101), [`codeRoot_injective`](../Tripod/Analysis/ZeroSet.lean#L109)
 - [Line 54](../paper/sections/zeros.tex#L54) · [`ordered_tail_bound`](../Tripod/Analysis/ZeroSet.lean#L36), [`zero_radius_bound`](../Tripod/Analysis/Decode.lean#L14), [`zero_next_small`](../Tripod/Analysis/Decode.lean#L21), [`zero_off_ray`](../Tripod/Analysis/Decode.lean#L28), [`zero_no_tie`](../Tripod/Analysis/Decode.lean#L42), [`zero_recursion`](../Tripod/Analysis/Decode.lean#L57), [`decoded_admissible`](../Tripod/Analysis/Decode.lean#L75), [`radius_difference`](../Tripod/Analysis/Decode.lean#L94), [`decode_zero`](../Tripod/Analysis/Decode.lean#L103), [`unitZeros_image`](../Tripod/Analysis/Decode.lean#L118), [`zero_bijection`](../Tripod/Analysis/Decode.lean#L125)
 - [Line 58](../paper/sections/zeros.tex#L58) · [`unitZeros`](../Tripod/Analysis/ZeroSet.lean#L114), [`unitZeros_symmetry`](../Tripod/Analysis/ZeroSet.lean#L116), [`unitZeros_positive`](../Tripod/Analysis/ZeroSet.lean#L129), [`spacedCode`](../Tripod/Analysis/ZeroSet.lean#L136), [`spaced_admissible`](../Tripod/Analysis/ZeroSet.lean#L139), [`spaced_injective`](../Tripod/Analysis/ZeroSet.lean#L147), [`zeroEmbedding_injective`](../Tripod/Analysis/ZeroSet.lean#L156), [`unitZeros_uncountable`](../Tripod/Analysis/ZeroSet.lean#L161), [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
+- [Line 72](../paper/sections/zeros.tex#L72) · [`samePrefix`](../Tripod/Analysis/PrefixWidth.lean#L11), [`prefixWidth`](../Tripod/Analysis/PrefixWidth.lean#L13), [`codeSign_prefix`](../Tripod/Analysis/PrefixWidth.lean#L20), [`codeTail_prefix`](../Tripod/Analysis/PrefixWidth.lean#L26), [`codeValue_prefix`](../Tripod/Analysis/PrefixWidth.lean#L31), [`codeRoot_change`](../Tripod/Analysis/PrefixWidth.lean#L43), [`codeRoot_distance`](../Tripod/Analysis/PrefixWidth.lean#L56), [`prefixWidth_limit`](../Tripod/Analysis/PrefixWidth.lean#L64), [`eventually_samePrefix`](../Tripod/Analysis/PrefixWidth.lean#L70), [`codeRoot_continuous`](../Tripod/Analysis/PrefixWidth.lean#L79)
+- [Line 76](../paper/sections/zeros.tex#L76) · [`shiftBits`](../Tripod/Analysis/CantorZeros.lean#L12), [`expandBits`](../Tripod/Analysis/CantorZeros.lean#L15), [`nextWord`](../Tripod/Analysis/CantorZeros.lean#L20), [`parseBits`](../Tripod/Analysis/CantorZeros.lean#L23), [`expand_admissible`](../Tripod/Analysis/CantorZeros.lean#L37), [`nextWord_admissible`](../Tripod/Analysis/CantorZeros.lean#L56), [`nextWord_expand`](../Tripod/Analysis/CantorZeros.lean#L66), [`parse_expand`](../Tripod/Analysis/CantorZeros.lean#L74), [`expand_parse`](../Tripod/Analysis/CantorZeros.lean#L82), [`expandBits_continuous`](../Tripod/Analysis/CantorZeros.lean#L102), [`binaryZeros`](../Tripod/Analysis/CantorZeros.lean#L118), [`binaryZeroHomeo`](../Tripod/Analysis/CantorZeros.lean#L129), [`cantorZeroHomeo`](../Tripod/Analysis/CantorZeros.lean#L134), [`zero_cantor`](../Tripod/Analysis/CantorZeros.lean#L137), [`zero_compact`](../Tripod/Analysis/CantorZeros.lean#L139)
 
 ## 9. The unit circle and trigonometric coordinates
 

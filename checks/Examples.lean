@@ -166,3 +166,9 @@ example : Cardinal.mk (unitZeros 2) = Cardinal.mk ℝ :=
   unitZeros_symmetry ▸ zero_cardinality
 
 example : ¬(unitZeros 1).Countable := unitZeros_uncountable
+
+example : Nonempty (cantorSet ≃ₜ unitZeros 2) := by
+  rw [unitZeros_symmetry]
+  exact zero_cantor
+
+example : IsClosed (unitZeros 1) := zero_compact.isClosed
