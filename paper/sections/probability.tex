@@ -71,3 +71,31 @@ $|\mathbb E F_i(X)-\mathbb E F_i(Y)|\le\mathbb E d(X,Y)$ for each $i$ by the sam
 Suppose that $\mathbb P(X=U_i)=p_i$ with $\sum_i p_i=1$. Then $m_i=2p_i-1$. The mean is $o$ precisely when every $p_i\le1/2$. For $p_k>1/2$ the mean is $[k,2p_k-1]$ and $V(X)=4p_k(1-p_k)$. Thus the uniform law has mean $o$ and variance $1$, while $p_2=3/4$ gives mean $\p{1/2}$ and variance $3/4$ irrespective of the split between the other two rays.
 \end{example}
 \lean{probWeights, unitLaw, unitLaw_probability, integrable_unitLaw, integral_unitLaw, unitLaw_second, unitLaw_moments, unitLaw_origin, unitLaw_active, unitLaw_variance, uniform_unit_mean, uniform_unit_variance}%
+
+\subsection{Sample means and the strong law}
+For observations $x_0,\ldots,x_{n-1}$, $n\ge1$, set
+\[
+ \widehat m_{i,n}=\frac1n\sum_{j=0}^{n-1}F_i(x_j),\qquad
+ \widehat b_n=b(\widehat m_n).
+\]
+Applying Theorem~\ref{thm:mean} to the empirical law identifies $\widehat b_n$ as the unique minimizer of $n^{-1}\sum_j d(x_j,y)^2$. In particular, it is invariant under permutations of the sample. By Proposition~\ref{prop:mean-stability},
+\[
+ d(\widehat b_n(x),\widehat b_n(y))\le\frac1n\sum_{j=0}^{n-1}d(x_j,y_j).
+\]
+Thus the sample mean is continuous in its entries and defines a random variable for random inputs.
+\lean{sampleFolds, sampleMean, sampleRisk, sample_feasible, sample_risk_formula, sample_variance_gap, sample_minimizer, sample_contraction, sample_continuous, empirical_measurable}%
+
+\begin{thm}[Strong law on the tripod]\label{thm:strong}
+Let $X_0,X_1,\ldots$ be pairwise independent and identically distributed with $\mathbb E\rho(X_0)<\infty$. Write $m_i=\mathbb E F_i(X_0)$. Then $\widehat b_n\to b_{X_0}$ almost surely. The following conclusions hold almost surely for all sufficiently large $n$.
+\begin{enumerate}
+\item If every $m_i<0$, then $\widehat b_n=o$.
+\item If $m_k>0$, then $\widehat m_{k,n}>0$ and $\widehat b_n=[k,\widehat m_{k,n}]$.
+\item If $m_k=0$ and $m_i<0$ for $i\ne k$, then $\widehat b_n=B_k(\widehat m_{k,n})$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The real strong law applies to each sequence $F_i(X_j)$ since $|F_i(X_j)|=\rho(X_j)$. On the intersection of the three events of probability one, $\widehat m_n$ converges to $m$ in the supremum norm. Proposition~\ref{prop:mean-stability} gives convergence of the means. Each strictly positive or strictly negative coordinate eventually retains its sign. The three assertions follow from the definition of $b$.
+\end{proof}
+\lean{empiricalMean, empiricalFold, bary_tendsto, bary_clipped, fold_strong_law, tripod_strong_law, sticky_strong_law, active_strong_law, clipped_strong_law}%
+
+The first case is called \emph{sticky} in the terminology of Hotz et al.\ \cite[Theorem~4.3]{hotz}. For the uniform law in Example~\ref{ex:units}, all three moments equal $-1/3$. Almost surely the sample mean eventually equals the vertex for every subsequent sample size. The third case is \emph{partly sticky}. The positive part in $B_k$ matters because convergence of a real sequence to zero does not determine its eventual sign. The convergence assertion also covers laws supported on just two rays, for which two folded moments can vanish simultaneously.

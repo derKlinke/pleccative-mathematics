@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **438 named theorems**. The paper points to 390 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **452 named theorems**. The paper points to 409 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -27,6 +27,8 @@ The library has **438 named theorems**. The paper points to 390 distinct declara
 | [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
 | [Probability.Expectation](../Tripod/Probability/Expectation.lean) | 25 |
 | [Probability.Folds](../Tripod/Probability/Folds.lean) | 15 |
+| [Probability.Samples](../Tripod/Probability/Samples.lean) | 8 |
+| [Probability.StrongLaw](../Tripod/Probability/StrongLaw.lean) | 6 |
 | [Probability.UnitLaw](../Tripod/Probability/UnitLaw.lean) | 11 |
 
 ## 2. Scalar operations on the real tripod
@@ -168,3 +170,5 @@ The library has **438 named theorems**. The paper points to 390 distinct declara
 - [Line 52](../paper/sections/probability.tex#L52) · [`variance_zero_iff`](../Tripod/Probability/Expectation.lean#L166), [`metric_chebyshev`](../Tripod/Probability/Expectation.lean#L174)
 - [Line 68](../paper/sections/probability.tex#L68) · [`bary_fold`](../Tripod/Probability/Folds.lean#L49), [`bary_majorizes`](../Tripod/Probability/Folds.lean#L61), [`bary_radius_upper`](../Tripod/Probability/Folds.lean#L64), [`bary_radius_le`](../Tripod/Probability/Folds.lean#L67), [`bary_radius_difference`](../Tripod/Probability/Folds.lean#L75), [`bary_lipschitz`](../Tripod/Probability/Folds.lean#L80), [`mean_radius_bound`](../Tripod/Probability/Expectation.lean#L52), [`distance_integrable`](../Tripod/Probability/Expectation.lean#L58), [`moments_coupling`](../Tripod/Probability/Expectation.lean#L66), [`mean_contraction`](../Tripod/Probability/Expectation.lean#L73)
 - [Line 73](../paper/sections/probability.tex#L73) · [`probWeights`](../Tripod/Probability/UnitLaw.lean#L14), [`unitLaw`](../Tripod/Probability/UnitLaw.lean#L11), [`unitLaw_probability`](../Tripod/Probability/UnitLaw.lean#L18), [`integrable_unitLaw`](../Tripod/Probability/UnitLaw.lean#L24), [`integral_unitLaw`](../Tripod/Probability/UnitLaw.lean#L28), [`unitLaw_second`](../Tripod/Probability/UnitLaw.lean#L36), [`unitLaw_moments`](../Tripod/Probability/UnitLaw.lean#L39), [`unitLaw_origin`](../Tripod/Probability/UnitLaw.lean#L49), [`unitLaw_active`](../Tripod/Probability/UnitLaw.lean#L57), [`unitLaw_variance`](../Tripod/Probability/UnitLaw.lean#L63), [`uniform_unit_mean`](../Tripod/Probability/UnitLaw.lean#L74), [`uniform_unit_variance`](../Tripod/Probability/UnitLaw.lean#L77)
+- [Line 86](../paper/sections/probability.tex#L86) · [`sampleFolds`](../Tripod/Probability/Samples.lean#L10), [`sampleMean`](../Tripod/Probability/Samples.lean#L13), [`sampleRisk`](../Tripod/Probability/Samples.lean#L15), [`sample_feasible`](../Tripod/Probability/Samples.lean#L18), [`sample_risk_formula`](../Tripod/Probability/Samples.lean#L24), [`sample_variance_gap`](../Tripod/Probability/Samples.lean#L33), [`sample_minimizer`](../Tripod/Probability/Samples.lean#L38), [`sample_contraction`](../Tripod/Probability/Samples.lean#L43), [`sample_continuous`](../Tripod/Probability/Samples.lean#L66), [`empirical_measurable`](../Tripod/Probability/StrongLaw.lean#L21)
+- [Line 99](../paper/sections/probability.tex#L99) · [`empiricalMean`](../Tripod/Probability/StrongLaw.lean#L15), [`empiricalFold`](../Tripod/Probability/StrongLaw.lean#L18), [`bary_tendsto`](../Tripod/Probability/Samples.lean#L53), [`bary_clipped`](../Tripod/Probability/Samples.lean#L75), [`fold_strong_law`](../Tripod/Probability/StrongLaw.lean#L31), [`tripod_strong_law`](../Tripod/Probability/StrongLaw.lean#L40), [`sticky_strong_law`](../Tripod/Probability/StrongLaw.lean#L45), [`active_strong_law`](../Tripod/Probability/StrongLaw.lean#L53), [`clipped_strong_law`](../Tripod/Probability/StrongLaw.lean#L62)

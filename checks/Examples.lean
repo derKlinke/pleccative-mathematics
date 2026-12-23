@@ -85,3 +85,17 @@ example {p : Sign → ℝ} (h : probWeights p) (hp : p 2 = 3/4) :
   refine ⟨hm,?_⟩
   rw [unitLaw_variance h,hm]
   norm_num [radius]
+
+open MeasureTheory ProbabilityTheory Filter in
+example {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : ℕ → Ω → Point} (hd : ∀ j, IdentDistrib (X j) (X 0) μ μ)
+    (hi : Pairwise fun j k => IndepFun (X j) (X k) μ)
+    (h : IdentDistrib (X 0) id μ (unitLaw fun _ => 1/3)) :
+    ∀ᵐ ω ∂μ, ∀ᶠ n in atTop, empiricalMean X n ω = O := by
+  have hf : finiteFirst μ (X 0) := ⟨h.aemeasurable_fst,
+    (h.comp radius_cont.measurable).integrable_iff.mpr (integrable_unitLaw _ _)⟩
+  refine sticky_strong_law hf hi hd fun i => ?_
+  have e : moments μ (X 0) i = moments (unitLaw fun _ => 1/3) id i :=
+    (h.comp (fold_cont i).measurable).integral_eq
+  rw [e,unitLaw_moments uniform_weights]
+  norm_num

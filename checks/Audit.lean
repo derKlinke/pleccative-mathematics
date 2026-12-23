@@ -471,6 +471,24 @@ import Tripod
 #print axioms Tripod.score_gap
 #print axioms Tripod.score_minimizer
 
+-- Tripod/Probability/Samples.lean
+#print axioms Tripod.sample_feasible
+#print axioms Tripod.sample_risk_formula
+#print axioms Tripod.sample_variance_gap
+#print axioms Tripod.sample_minimizer
+#print axioms Tripod.sample_contraction
+#print axioms Tripod.bary_tendsto
+#print axioms Tripod.sample_continuous
+#print axioms Tripod.bary_clipped
+
+-- Tripod/Probability/StrongLaw.lean
+#print axioms Tripod.empirical_measurable
+#print axioms Tripod.fold_strong_law
+#print axioms Tripod.tripod_strong_law
+#print axioms Tripod.sticky_strong_law
+#print axioms Tripod.active_strong_law
+#print axioms Tripod.clipped_strong_law
+
 -- Tripod/Probability/UnitLaw.lean
 #print axioms Tripod.unitLaw_probability
 #print axioms Tripod.integrable_unitLaw

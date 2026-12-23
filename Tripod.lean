@@ -21,4 +21,6 @@ public import Tripod.Measure.Integral
 public import Tripod.Measure.Length
 public import Tripod.Probability.Expectation
 public import Tripod.Probability.Folds
+public import Tripod.Probability.Samples
+public import Tripod.Probability.StrongLaw
 public import Tripod.Probability.UnitLaw

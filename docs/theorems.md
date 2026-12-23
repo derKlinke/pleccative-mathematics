@@ -1,6 +1,6 @@
 # Theorem index
 
-These 438 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 452 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -128,6 +128,18 @@ Run `make refresh` after editing Lean files to update line references and the de
 15 named proofs
 
 [`fold_pair`](../Tripod/Probability/Folds.lean#L13) · [`fold_square`](../Tripod/Probability/Folds.lean#L16) · [`square_distance`](../Tripod/Probability/Folds.lean#L19) · [`feasible.unique`](../Tripod/Probability/Folds.lean#L23) · [`bary_origin`](../Tripod/Probability/Folds.lean#L34) · [`bary_active`](../Tripod/Probability/Folds.lean#L41) · [`bary_fold`](../Tripod/Probability/Folds.lean#L49) · [`bary_majorizes`](../Tripod/Probability/Folds.lean#L61) · [`bary_radius_upper`](../Tripod/Probability/Folds.lean#L64) · [`bary_radius_le`](../Tripod/Probability/Folds.lean#L67) · [`bary_radius_difference`](../Tripod/Probability/Folds.lean#L75) · [`bary_lipschitz`](../Tripod/Probability/Folds.lean#L80) · [`score_bary`](../Tripod/Probability/Folds.lean#L93) · [`score_gap`](../Tripod/Probability/Folds.lean#L101) · [`score_minimizer`](../Tripod/Probability/Folds.lean#L108)
+
+## Tripod.Probability.Samples
+
+8 named proofs
+
+[`sample_feasible`](../Tripod/Probability/Samples.lean#L18) · [`sample_risk_formula`](../Tripod/Probability/Samples.lean#L24) · [`sample_variance_gap`](../Tripod/Probability/Samples.lean#L33) · [`sample_minimizer`](../Tripod/Probability/Samples.lean#L38) · [`sample_contraction`](../Tripod/Probability/Samples.lean#L43) · [`bary_tendsto`](../Tripod/Probability/Samples.lean#L53) · [`sample_continuous`](../Tripod/Probability/Samples.lean#L66) · [`bary_clipped`](../Tripod/Probability/Samples.lean#L75)
+
+## Tripod.Probability.StrongLaw
+
+6 named proofs
+
+[`empirical_measurable`](../Tripod/Probability/StrongLaw.lean#L21) · [`fold_strong_law`](../Tripod/Probability/StrongLaw.lean#L31) · [`tripod_strong_law`](../Tripod/Probability/StrongLaw.lean#L40) · [`sticky_strong_law`](../Tripod/Probability/StrongLaw.lean#L45) · [`active_strong_law`](../Tripod/Probability/StrongLaw.lean#L53) · [`clipped_strong_law`](../Tripod/Probability/StrongLaw.lean#L62)
 
 ## Tripod.Probability.UnitLaw
 
