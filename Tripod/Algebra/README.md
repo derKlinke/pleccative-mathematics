@@ -25,3 +25,7 @@ has three eigenvalues even though there are only two coordinates.
 folded diagonal gaps. [Spectrum bound](SpectrumBound.lean) proves that every
 two-by-two spectrum has at most three points. The twelve test candidates in
 `SpectralReduction` include roots that fail the sign tests.
+
+[Spectrum existence](SpectrumExistence.lean) proves sufficiency of the sign
+conditions, the triangular formula, and existence by real intermediate values.
+The theorem `spectrum_all_sizes` gives the complete list of possible cardinalities.

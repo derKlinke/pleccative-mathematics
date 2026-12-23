@@ -133,3 +133,10 @@ example : (specP (mult₂ threeMatrix)).ncard = 3 := spectrum_bound_sharp
 example (A : M₂) : (specP (mult₂ A)).ncard ≤ (specP (mult₂ threeMatrix)).ncard := by
   rw [spectrum_bound_sharp]
   exact spectrum_bound_three A
+
+example : ¬ ∃ A : M₂, specP (mult₂ A) = ∅ := by
+  rintro ⟨A,hA⟩
+  exact (spectrum_nonempty A).ne_empty hA
+
+example : ∃ A : M₂, (specP (mult₂ A)).ncard = 2 :=
+  (spectrum_all_sizes 2).mpr (by decide)

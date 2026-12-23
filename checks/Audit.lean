@@ -205,6 +205,23 @@ import Tripod
 #print axioms Tripod.spectrum_bound_three
 #print axioms Tripod.spectrum_bound_sharp
 
+-- Tripod/Algebra/SpectrumExistence.lean
+#print axioms Tripod.row_solve
+#print axioms Tripod.triangular_spectrum
+#print axioms Tripod.gap_labels
+#print axioms Tripod.match_gap
+#print axioms Tripod.gap_sufficient
+#print axioms Tripod.gap_criterion
+#print axioms Tripod.upper_quadratic
+#print axioms Tripod.lower_quadratic
+#print axioms Tripod.mixed_quadratic
+#print axioms Tripod.upper_exists
+#print axioms Tripod.lower_exists
+#print axioms Tripod.mixed_exists
+#print axioms Tripod.spectrum_nonempty
+#print axioms Tripod.spectrum_size
+#print axioms Tripod.spectrum_all_sizes
+
 -- Tripod/Analysis/Chambers.lean
 #print axioms Tripod.radii_nonneg
 #print axioms Tripod.radii_chart

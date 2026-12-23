@@ -1,6 +1,6 @@
 # Theorem index
 
-These 510 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 525 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -44,6 +44,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 17 named proofs
 
 [`gap_equation_unique`](../Tripod/Algebra/SpectrumBound.lean#L14) · [`upper_product`](../Tripod/Algebra/SpectrumBound.lean#L26) · [`upper_bound`](../Tripod/Algebra/SpectrumBound.lean#L30) · [`lower_nonzero`](../Tripod/Algebra/SpectrumBound.lean#L38) · [`lower_bound`](../Tripod/Algebra/SpectrumBound.lean#L56) · [`lower_det`](../Tripod/Algebra/SpectrumBound.lean#L71) · [`mixed_product`](../Tripod/Algebra/SpectrumBound.lean#L76) · [`mixed_label`](../Tripod/Algebra/SpectrumBound.lean#L80) · [`upper_label`](../Tripod/Algebra/SpectrumBound.lean#L89) · [`mixed_trace_pos`](../Tripod/Algebra/SpectrumBound.lean#L97) · [`mixed_single_label`](../Tripod/Algebra/SpectrumBound.lean#L107) · [`mixed_unique`](../Tripod/Algebra/SpectrumBound.lean#L113) · [`mixed_ray_bound`](../Tripod/Algebra/SpectrumBound.lean#L130) · [`mixed_bound`](../Tripod/Algebra/SpectrumBound.lean#L144) · [`mixed_outer_bound`](../Tripod/Algebra/SpectrumBound.lean#L159) · [`spectrum_bound_three`](../Tripod/Algebra/SpectrumBound.lean#L179) · [`spectrum_bound_sharp`](../Tripod/Algebra/SpectrumBound.lean#L198)
+
+## Tripod.Algebra.SpectrumExistence
+
+15 named proofs
+
+[`row_solve`](../Tripod/Algebra/SpectrumExistence.lean#L12) · [`triangular_spectrum`](../Tripod/Algebra/SpectrumExistence.lean#L21) · [`gap_labels`](../Tripod/Algebra/SpectrumExistence.lean#L44) · [`match_gap`](../Tripod/Algebra/SpectrumExistence.lean#L60) · [`gap_sufficient`](../Tripod/Algebra/SpectrumExistence.lean#L67) · [`gap_criterion`](../Tripod/Algebra/SpectrumExistence.lean#L102) · [`upper_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L117) · [`lower_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L142) · [`mixed_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L156) · [`upper_exists`](../Tripod/Algebra/SpectrumExistence.lean#L167) · [`lower_exists`](../Tripod/Algebra/SpectrumExistence.lean#L183) · [`mixed_exists`](../Tripod/Algebra/SpectrumExistence.lean#L206) · [`spectrum_nonempty`](../Tripod/Algebra/SpectrumExistence.lean#L230) · [`spectrum_size`](../Tripod/Algebra/SpectrumExistence.lean#L242) · [`spectrum_all_sizes`](../Tripod/Algebra/SpectrumExistence.lean#L246)
 
 ## Tripod.Analysis.Chambers
 
