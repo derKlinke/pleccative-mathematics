@@ -1,0 +1,116 @@
+\section{Limits, continuity and ordered series}\label{sec:series}
+For $i\in C$ put $F_i(o)=0$ and $F_i([j,r])=r$ for $i=j$, $-r$ otherwise. The folds of \cite{hotz} give $d(x,y)=\max_i |F_i(x)-F_i(y)|$ by Section~\ref{sec:folds}. Each fold is continuous, as is $\rho(x)=d(x,o)$. The branch parametrization $B_i(t)=[i,\max(t,0)]$ is defined for every real $t$, and only its nonnegative part describes travel outwards.
+
+\begin{prop}[Completeness and continuity]
+The tripod is complete. Addition and multiplication are jointly continuous, with bounds
+\begin{align*}
+ d(x\m y,u\m v)&\le d(y,v)+d(x,u),\\
+ d(x\g y,u\g v)&\le \rho(x)d(y,v)+\rho(v)d(x,u).
+\end{align*}
+\end{prop}
+\begin{proof}
+Each $B_i$ restricts to an isometry on the complete real half-line. The three complete images cover $\T$, and a finite union of complete subsets is complete.
+
+To see that translation by $a=[i,r]$ cannot increase distances, follow any one ray. On ray $i$ the translated radius is $r+t$. From another ray $j$ the translated point runs from $a$ down to $o$ and out on $j$, always at unit speed. Thus distances on one ray are preserved. For different rays, insert the translated origin and use the triangle inequality. This gives $d(a\m x,a\m y)\le d(x,y)$. Insert $x\m v$ to get the first bound. For the second insert $x\g v$ and use the similarity law. The right sides tend to zero as $(x,y)$ approaches $(u,v)$.
+\end{proof}
+\lean{half_iso, all_rays, complete_tripod, fold_cont, radius_cont, translation_short}
+\lean{sum_bound, product_bound, continuous_sum, continuous_product, powers_cont, polynomial_cont}
+
+\subsection{Summing in a specified order}
+For terms $a_0,a_1,\ldots\in\T$, fix the recurrence
+\[
+ P_0=o,\qquad P_{n+1}=P_n\m a_n.
+\]
+This convention appends a new term to an already computed prefix. The finite coordinate reductions in Section~\ref{sec:coordinates} instead nest to the right. The two conventions are named separately because regrouping can change a result.
+
+\begin{thm}[Absolute convergence for ordered sums]
+If $\sum_{n\ge0}\rho(a_n)<\infty$, then $P_n$ converges to a unique point. For $m\le n$,
+\[
+ d(P_m,P_n)+\sum_{k<m}\rho(a_k)\le\sum_{k<n}\rho(a_k).
+\]
+\end{thm}
+\begin{proof}
+The increment satisfies $d(P_n,P_{n+1})=\rho(a_n)$. Repeated application of the triangle inequality proves the estimate. Summability of the increments implies the Cauchy criterion. Completeness gives a limit and metric separation gives uniqueness.
+\end{proof}
+\lean{partials, step_distance, prefix_bound, series_limit}
+
+This is a statement about fixed prefixes. For example the finite sequence $U_0,U_1,U_2$ evaluated from the left ends at $U_2$. Starting by pairing the final two terms ends at $U_0$.
+
+\newpage
+\section{Exponentiation and the number \texorpdfstring{$e$}{e}}
+Three familiar properties of the ordinary exponential are its addition law, its differential equation and its power series. On $\T$ they lead in different directions. Section~\ref{sec:collapse} rules out the global addition law. We keep the other two constructions separate.
+
+\subsection{Three real-valued charts}
+Use the entire family $G_i(x)=\exp F_i(x)$, so no ray is preferred. Each $G_i$ is continuous and positive. It satisfies $G_i(x\m y)=G_i(x)G_i(y)$ whenever both inputs lie on the pair of rays $i,j$ for a fixed $j$. Indeed $F_i$ converts addition on that pair to real addition. The functions together determine $x$, since $\log G_i(x)=F_i(x)$ and the folds recover the metric. For nonzero $x,y$, the distinct scalar function $\log\rho$ satisfies $\log\rho(x\g y)=\log\rho(x)+\log\rho(y)$.
+\lean{growth_cont, growth_pos, growth_pair, growth_log, growth_separates, radial_log}
+
+Set $\sigma_{ij}=1$ for $i=j$, $-1$ otherwise. For $t\ge0$ the entire calculus in a chart follows from $G_i(B_j(t))=\exp(\sigma_{ij}t)$. In particular
+\[
+ G_i(U_j)=\begin{cases}e&i=j,\\1/e&i\ne j,\end{cases}\qquad
+ \frac{d}{dt}G_i(B_j(t))=\sigma_{ij}G_i(B_j(t)),\qquad
+ \int_0^b G_i(B_i(t))\,dt=e^b-1\quad(b\ge0).
+\]
+The derivative at zero is taken from the right. The three outgoing derivatives sum to $1-1-1=-1$, so this profile does not obey the zero-flux condition of Section~\ref{waves}.
+\lean{growth_ray, unit_growth, outward_deriv, growth_integral, outgoing_sum}
+
+\subsection{A tripod-valued Taylor series}
+Let $x^{[0]}=\mathbf1$, $x^{[n+1]}=x^{[n]}\g x$. Use the ordered prefixes of Section~\ref{sec:series} to define
+\[
+ a_n(x)=[0,1/n!]\g x^{[n]},\qquad \EP(x)=\lim_{m\to\infty}P_m(x).
+\]
+\begin{thm}[Existence and error control]
+The function $\EP:\T\to\T$ exists everywhere and is continuous. For every $m$,
+\[
+ d(P_m(x),\EP(x))\le R_m(x):=\exp(\rho(x))-\sum_{k<m}\rho(x)^k/k!.
+\]
+\end{thm}
+\begin{proof}
+The product rule for radii gives $\rho(a_n(x))=\rho(x)^n/n!$. These numbers sum to the ordinary exponential by the real power series theorem. Take $n\to\infty$ in the prefix estimate. Each finite prefix is continuous by the joint continuity of arithmetic. Given $x$ and $\varepsilon>0$, choose $m$ with $R_m(x)<\varepsilon/3$. Continuity gives $R_m(y)<\varepsilon/3$ and $d(P_m(y),P_m(x))<\varepsilon/3$ near $x$. The error estimate at both points completes the proof.
+\end{proof}
+\lean{term_size, exp_exists, size_limit, exp_error, prefix_cont, expP_cont}
+
+\newpage
+\section{What is the exponential of the negative unit?}
+On the positive ray all Taylor terms have sign zero. The ordinary exponential therefore reappears, including its usual constant
+\[
+ \EP(o)=\mathbf1,\qquad \EP([0,a])=[0,e^a]\ (a>0),\qquad
+ e=\lim_{n\to\infty}(1+1/n)^n,\quad
+ 2.7182818283<e<2.7182818286 .
+\]
+Indeed the radius of each positive prefix equals the corresponding real sum, by induction. Continuity of $B_0$ identifies its limit. At $o$ the constant term is the only nonzero term. The limit and decimal bounds are real Mathlib results.
+\lean{origin_exp, pos_exp, e_value, e_limit, e_bounds}
+
+\begin{thm}[The first three terms determine the output branch]
+There exists $r$ with $0.28<r<0.72$ such that $\EP(U_1)=\p r$.
+\end{thm}
+\begin{proof}
+Because $U_1^{[2]}=U_2$, the first three terms in order give
+\[
+ P_1=U_0,\qquad P_2=U_0\m U_1=o,\qquad
+ P_3=o\m[2,1/2]=\p{1/2}.
+\]
+The remaining possible displacement is bounded by
+\[
+ d(\p{1/2},\EP(U_1))\le e-(1+1+1/2)<0.22 .
+\]
+Reaching the junction would require a displacement of $1/2$. Thus the limit is still on ray $2$, and $|r-1/2|<0.22$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->,thick,ink] (0,0)--(-1.15,1);
+\draw[->,thick,sea] (0,0)--(-1.15,-1);
+\draw[->,thick,red] (0,0)--(9,0) node[right] {$\mathsf P$};
+\draw[red,line width=4pt,opacity=.28] (2.24,0)--(5.76,0);
+\foreach \x/\lab in {0/o,2.24/0.28,4/0.50,5.76/0.72,8/1}{
+\draw (\x,-.09)--(\x,.09) node[below=6pt] {$\lab$};}
+\fill[red] (4,0) circle(2.5pt);
+\node[above=4pt] at (4,0) {$P_3$};
+\draw[<->,red] (2.24,.86)--(5.76,.86) node[midway,above,font=\small] {Certified interval};
+\end{tikzpicture}
+\end{center}
+\lean{negative_prefix, negative_exp, series_not_exp_law}
+
+\textbf{Why this matters.} On the two-ray line with $\mathsf A$ positive, $G_0(U_1)=1/e$ is a positive real number. The Taylor construction instead returns a point on $\mathsf P$. The discrepancy already begins with the square term. Replacing $U_1^2$ by $\mathbf1$ would silently restore ordinary real multiplication.
+
+\textbf{Dependence on the convention.} A formal sum without a rule for its parentheses leaves the value ambiguous. The estimate above certifies a specific recursion. We do not assume invariance under a change of order, or that the Taylor construction is the only useful exponential.

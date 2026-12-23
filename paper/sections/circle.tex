@@ -1,0 +1,98 @@
+\section{The Einheitskreis}\label{sec:circle}
+In a single tripod the unit sphere is $\{U_0,U_1,U_2\}$. Distinct unit points are distance two apart. For two coordinates, define
+\[
+ \mathcal S=\{(x,y)\in\T^2:\rho(x)^2+\rho(y)^2=1\},\qquad
+ X_i=(U_i,o),\qquad Y_j=(o,U_j).
+\]
+For $Q=\pi/2$ and $0\le t\le Q$ let
+\[
+ \gamma_{ij}(t)=\big(B_i(\cos t),B_j(\sin t)\big).
+\]
+\begin{thm}[Nine quarter-circles]
+The nine continuous arcs $\gamma_{ij}$ cover $\mathcal S$. Each joins $X_i$ to $Y_j$. An interior point determines both labels and its parameter uniquely. Thus the incidence graph of the sphere is $K_{3,3}$.
+\end{thm}
+\begin{proof}
+The branch maps preserve nonnegative radii, so $\cos^2t+\sin^2t=1$ puts each arc in $\mathcal S$. Evaluate at $0,Q$ for the endpoints. Conversely let $a=\rho(x)$, $b=\rho(y)$. Since $0\le a\le1$, take $t=\arccos a\in[0,Q]$, so $\sin t=\sqrt{1-a^2}=b$. Select the branches of $x,y$, allowing any label for a zero coordinate. The cosine recovers $t$ uniquely. In the interior both radii are positive, forcing both labels. Endpoint equalities identify exactly the three arcs incident with each of the six vertices.
+\end{proof}
+\lean{unit_points, unit_separation, arc_cont, arc_unit, covers, angle_unique, interior_unique}
+\lean{arc_start, arc_end, endpoints, arc_count}
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\begin{scope}[xshift=-3.1cm]
+\draw[->,ink] (0,0)--(3,0) node[right] {$\rho(x)$};
+\draw[->,ink] (0,0)--(0,3) node[above] {$\rho(y)$};
+\draw[sea,very thick] (2.4,0) arc (0:90:2.4);
+\draw[dashed] (0,1.44)--(1.92,1.44)--(1.92,0);
+\draw (0,0)--(1.92,1.44);
+\fill[red] (1.92,1.44) circle(2pt);
+\node[right] at (1.98,1.48) {$\gamma_{ij}(t)$};
+\node[below] at (2.4,0) {$X_i$}; \node[left] at (0,2.4) {$Y_j$};
+\node at (1.35,-.8) {\small One branch pair};
+\end{scope}
+\begin{scope}[xshift=3.6cm,yshift=1.35cm]
+\foreach \i in {0,1,2}{
+\coordinate (x\i) at ({90+120*\i}:1.57);
+\coordinate (y\i) at ({150+120*\i}:1.57);}
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[ink!50] (x\i)--(y\j);}}
+\foreach \i in {0,1,2}{
+\fill[sea] (x\i) circle(2.5pt);\fill[red] (y\i) circle(2.5pt);
+\node[sea] at ({90+120*\i}:1.95) {$X_{\i}$};
+\node[red] at ({150+120*\i}:1.95) {$Y_{\i}$};}
+\node at (0,-2.47) {\small All nine branch pairs};
+\end{scope}
+\end{tikzpicture}
+
+{\small Radius coordinates (left) and incidence (right). Only dots represent vertices.}
+\end{center}
+
+\textbf{The metric inside a chart.} For two points of one arc the squared product distance is
+$(\cos t-\cos u)^2+(\sin t-\sin u)^2=2-2\cos(t-u)$ by the cosine difference identity. This is a chord calculation. Travel along the arc is measured by integrating its speed.
+\lean{chart_distance}
+
+\newpage
+\section{Sine, cosine and the meaning of a period}
+Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean speed is $\sqrt{(-\sin t)^2+\cos^2t}=1$. The integral of this speed over $[0,Q]$ gives $Q$. Both $\int_0^Q\sin t\,dt$ and $\int_0^Q\cos t\,dt$ equal one. In particular the sum of the nine edge lengths, counting each edge once, is $9\pi/2$. The constant is the usual real $\pi$, with $3.141592<\pi<3.141593$.
+\lean{chart_derivatives, speed_one, arc_length, arc_areas, graph_length, pi_bounds}
+
+\subsection{Choosing a route without discarding the other branches}
+A route records its two endpoints, duration $L>0$, a continuous parametrization and a proof of unit radius throughout $[0,L]$. Reverse a route by $t\mapsto L-t$. If the first ends where the next starts, use the first through time $L$ and the next at time $t-L$ thereafter. The matching endpoints ensure continuity. For a closed route $r$, repeat the resulting map by reducing time modulo $L$:
+\[
+ (\operatorname{Cos}_r(t),\operatorname{Sin}_r(t))=r(t\bmod L).
+\]
+This is an explicit construction of two tripod-valued functions of real time. On the first forward arc, their values are $B_i(\cos t)$ and $B_j(\sin t)$.
+\begin{thm}[Periodic coordinates]
+The coordinates of a closed route are continuous and $L$-periodic. For all $t$,
+\[
+ \rho(\operatorname{Cos}_r(t))^2+\rho(\operatorname{Sin}_r(t))^2=1.
+\]
+Four-arc routes have $2\pi$ as a period. Six-arc routes have $3\pi$ as a period. For the six-arc route pictured below, $2\pi$ is not a period of the pair.
+\end{thm}
+\begin{proof}
+Matching values at times $0,L$ give a continuous map on $\R/L\Z$. Composing with the quotient map yields continuity and periodicity. The representative in $[0,L)$ gives the unit identity. Each arc contributes time $Q$. At time $4Q$ the six-arc route shown ends its fourth arc at $X_2$, different from its starting point $X_0$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[thick,>=stealth]
+\foreach \shift in {0,7}{
+\begin{scope}[xshift=\shift cm]
+\foreach \i in {0,1,2}{
+\coordinate (x\i) at ({90+120*\i}:1.28);
+\coordinate (y\i) at ({150+120*\i}:1.28);}
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[ink!16] (x\i)--(y\j);}}
+\ifnum\shift=0
+\foreach \a/\b in {x0/y0,y0/x1,x1/y1,y1/x0}{\draw[->,sea,very thick,shorten >=3pt] (\a)--(\b);}
+\node at (0,-2.04) {\small $X_0,Y_0,X_1,Y_1,X_0$};
+\else
+\foreach \a/\b in {x0/y0,y0/x1,x1/y1,y1/x2,x2/y2,y2/x0}{\draw[->,red,very thick,shorten >=3pt] (\a)--(\b);}
+\node at (0,-2.04) {\small $X_0,Y_0,X_1,Y_1,X_2,Y_2,X_0$};
+\fi
+\foreach \i in {0,1,2}{
+\fill[ink] (x\i) circle(2pt);\fill[ink] (y\i) circle(2pt);
+\node at ({90+120*\i}:1.62) {$X_{\i}$};
+\node at ({150+120*\i}:1.62) {$Y_{\i}$};}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\lean{Route.join, Route.reverse, Route.wave_cont, Route.wave_period, Route.trig}
+\lean{four_period, six_period, six_at_two_pi, six_not_two_pi}
+The periods are verified return times. No minimal-period claim is needed. A path specifies which exit to take at a vertex. A point of $\mathcal S$ alone leaves that choice open.

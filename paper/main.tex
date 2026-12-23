@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage{lmodern}
+\usepackage{arxiv}
+\linespread{1.1}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\definecolor{sea}{HTML}{006963}
+\definecolor{ink}{HTML}{183653}
+\definecolor{red}{HTML}{A23B56}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Pleccative mathematics on the real tripod}]{hyperref}
+\title{Pleccative mathematics\\[3pt]\large Arithmetic and analysis on the real tripod}
+\renewcommand{\shorttitle}{Pleccative mathematics on the real tripod}
+\renewcommand{\undertitle}{A preprint}
+\author{Formal development in Lean 4 and Mathlib}
+\date{}
+\renewcommand{\headeright}{\textcolor{sea}{Real tripod}}
+\setcounter{tocdepth}{1}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\subt}{\mathbin{\ominus}}
+\newcommand{\dv}{\mathbin{\oslash}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\m}{\mathbin{\oplus}}
+\newcommand{\g}{\mathbin{\otimes}}
+\newcommand{\p}[1]{\mathsf P_{#1}}
+\newcommand{\uA}[1]{\mathsf A_{#1}}
+\newcommand{\uB}[1]{\mathsf B_{#1}}
+\newcommand{\EP}{\mathcal E}
+\newcommand{\lean}[1]{\par\smallskip{\color{sea}\footnotesize\sffamily Lean\quad\ttfamily\detokenize{#1}\par}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+A point on the real tripod has one of three signs and a nonnegative magnitude. We study cancellation between signs together with cyclic multiplication. Subtraction is a translation equation. Its two-valued cases coincide exactly with strict steps back towards the junction. A two-by-two matrix has a nonzero null vector exactly when the ordinary determinant of its entrywise radii vanishes. Even a matrix with a two-sided matrix inverse can have such a vector. We develop ordered series, an exponential whose value at the negative unit lies on the third ray, and continuous trigonometric coordinates on the nine arcs of a branched unit circle. The accompanying Lean 4 library formalizes the constructions and their limitations over the real numbers.
+\end{abstract}
+
+\input{sections/introduction}
+\clearpage
+\tableofcontents
+\medskip
+\textbf{How to read the formulas.}
+The operators $\oplus,\otimes$ take values in the tripod. Ordinary $+,\cdot$ act on real radii, residues modulo three or real-valued functions. Lowercase $o$ denotes the common origin. A bold $\mathbf1$ is the multiplicative unit, and $e$ is the real number $\exp(1)$. Lines in \textcolor{sea}{teal} identify named Lean declarations. The last section describes the checks and their scope.
+
+\clearpage
+\input{sections/scalars}
+\clearpage
+\input{sections/coordinates}
+\clearpage
+\input{sections/determinants}
+\clearpage
+\input{sections/series}
+\clearpage
+\input{sections/circle}
+\clearpage
+\input{sections/junction}
+\clearpage
+\input{sections/verification}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{references}
+\end{document}

@@ -1,0 +1,112 @@
+\section{An obstruction to linearization}\label{sec:collapse}
+The computation $(U_0\m U_1)\m U_2=U_2$ and $U_0\m(U_1\m U_2)=U_0$ has a consequence for every way of translating tripod addition into an associative operation.
+\lean{witness}
+
+\begin{thm}[Every associative image collapses]
+Let $\star$ be any associative binary operation on a set $B$. If $f:\T\to B$ satisfies $f(x\m y)=f(x)\star f(y)$ for all $x,y$, then $f(x)=f(o)$ for every $x$.
+\end{thm}
+\begin{proof}
+For $x=[i,a]\ne o$ take $p,q,r$ on rays $i,i+1,i+2$, each at distance $a/2$. The two associations of $p,q,r$ give $r$ and $p$. Applying $f$ gives $f(p)=f(r)$. Consequently
+\[
+ f(x)=f(p\m p)=f(p)\star f(p)=f(p)\star f(r)=f(p\m r)=f(o).
+\]
+No continuity, inverse or identity in $B$ enters the proof.
+\end{proof}
+
+\textbf{Consequences.} Every real-valued additive functional vanishes, since $f(o)=2f(o)$. Every map $E:\T\to\T$ with $E(o)=\mathbf1$ and $E(x\m y)=E(x)\g E(y)$ is identically $\mathbf1$. Even allowing a different associative target for the exponential cannot distinguish points.
+\lean{collapse, real_obstruction, exp_obstruction}
+
+\textbf{Maps in the other direction.} Tripod-valued homogeneous maps retain information. If $f(a\g x)=a\g f(x)$, taking $x=\mathbf1$ gives $f(a)=a\g f(\mathbf1)$. Conversely this formula implies homogeneity by associativity. Distributivity gives additivity, and $d(f(x),f(y))=\rho(f(\mathbf1))d(x,y)$ gives continuity. The codomain here has the same nonassociative addition.
+\lean{homogeneous_maps, homogeneous_additive, homogeneous_cont, similarity}
+
+\newpage
+\section{Coordinates and the Euclidean product metric}\label{sec:coordinates}
+For an index set $I$ let $V_I$ be the functions $I\to\T$. Define $(x\m y)_i=x_i\m y_i$ and $(a\g x)_i=a\g x_i$. These operations also apply to functions with an infinite domain. The zero function is neutral. The scalar action has a unit, respects scalar products and distributes in both slots. If $I$ has even one element, constant functions with values $U_0,U_1,U_2$ witness nonassociativity. Thus $V_I$ with these operations cannot be a vector space in the usual sense.
+\lean{sumV, act, vector_unit, vector_assoc, vector_distrib, scalar_distrib, vector_failure}
+
+For finite $I$ use the product distance of \cite{dot},
+\[
+ D(x,y)=\sqrt{\sum_i d(x_i,y_i)^2},\qquad
+ \|x\|=D(x,0)=\sqrt{\sum_i\rho(x_i)^2}.
+\]
+\begin{prop}
+$D$ is a metric. It satisfies $D(a\g x,a\g y)=\rho(a)D(x,y)$ and $\|x\m y\|\le\|x\|+\|y\|$.
+\end{prop}
+\begin{proof}
+Symmetry and nonnegativity are immediate. Zero distance forces every squared term to vanish. Write $u_i=d(x_i,y_i)$ and $v_i=d(y_i,z_i)$. The coordinate triangle inequalities and real Cauchy--Schwarz give
+\[
+ D(x,z)^2\le\sum_i(u_i+v_i)^2\le(D(x,y)+D(y,z))^2.
+\]
+Taking square roots proves the triangle inequality. Scalar multiplication scales every coordinate distance by the same factor. Finally $d(x_i,x_i\m y_i)=\rho(y_i)$ by Section~\ref{sec:subtract}. Apply the triangle inequality through $x$.
+\end{proof}
+\lean{D_zero, D_symm, D_nonneg, D_triangle, D_scale, D_length, length_scale, norm_triangle}
+
+\subsection{A dot product with specified parentheses}
+Let $\overline{[i,a]}=[-i,a]$ and $\bar o=o$. For a list $L$ of indices define
+\[
+ S_{[]}(f)=o,\qquad S_{i::L}(f)=f(i)\m S_L(f),\qquad
+ H_L(x,y)=S_L(i\mapsto\overline{x_i}\g y_i).
+\]
+For instance three terms are added as $a\m(b\m c)$. Conjugation reverses the sign index and preserves equality of signs and magnitudes. It therefore preserves sums and products. Induction on $L$ gives
+\[
+ \overline{H_L(x,y)}=H_L(y,x),\qquad H_L(x,a\g y)=a\g H_L(x,y).
+\]
+\begin{thm}[Energy and Cauchy--Schwarz]
+For an enumeration of all coordinates once, $H_L(x,x)$ is on the positive ray or zero, with radius $\|x\|^2$, and
+$\rho(H_L(x,y))\le\|x\|\|y\|$.
+\end{thm}
+\begin{proof}
+Each diagonal term is $[0,\rho(x_i)^2]$. For mixed terms apply $\rho(u\m v)\le\rho(u)+\rho(v)$ recursively, then real Cauchy--Schwarz to $\sum_i\rho(x_i)\rho(y_i)$.
+\end{proof}
+\lean{star_sum, star_product, hermitian, dot_scale, energy, self_dot, dot_bound, schwarz}
+
+\newpage
+\section{Why matrices cease to represent linear maps}
+For a matrix $A:I\times J\to\T$, choose a list $L$ enumerating the inner index $J$ once. For a vector $x$ and a second matrix $B$ define
+\[
+ (Ax)_i=S_L(j\mapsto A_{ij}\g x_j),\qquad
+ (AB)_{ik}=S_L(j\mapsto A_{ij}\g B_{jk}).
+\]
+Scalar multiplication distributes through the chosen sum by induction. Hence $A(a\g x)=a\g(Ax)$. For two coordinates, the usual diagonal identity matrix acts on either side by the zero and unit laws.
+\lean{applyM, product, reduce_scale, homogeneous, id_left, id_right}
+
+\begin{thm}[A two-dimensional failure]
+Matrix multiplication need not be associative even when every inner sum has only two terms. A matrix acting on vectors need not preserve addition.
+\end{thm}
+\begin{proof}
+Write $p=U_0=\mathbf1$, $q=U_1$, $r=U_2$. Use
+\[
+ A=\begin{pmatrix}p&p\\o&o\end{pmatrix},\qquad
+ B=\begin{pmatrix}p&q\\o&r\end{pmatrix},\qquad
+ C=\begin{pmatrix}p&o\\p&o\end{pmatrix}.
+\]
+The first row of $AB$ is $(p,q\m r)$, while the first column of $BC$ is $(p\m q,r)^{\mathsf T}$. Thus the top left entries are
+\[
+ \begin{aligned}
+ ((AB)C)_{11}&=p\m(q\m r)=p,\\
+ (A(BC))_{11}&=(p\m q)\m r=r.
+ \end{aligned}
+\]
+For the second assertion set $x=(p,q)^{\mathsf T}$ and $y=(o,r)^{\mathsf T}$. Then $(A(x\m y))_1=p$ but $((Ax)\m(Ay))_1=r$.
+\end{proof}
+\lean{matrix_failure, linear_failure}
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\foreach \x/\labelA/\labelB in {0/{p}/{r},7/{r}/{p}}{
+\begin{scope}[xshift=\x cm]
+\node[sea] at (0,0) {$\labelA$};
+\draw[ink] (-.2,-.18)--(-.9,-.7) (.2,-.18)--(.9,-.7);
+\end{scope}}
+\node at (-1,-.85) {$p$}; \node at (1,-.85) {$o$};
+\draw[ink] (.85,-1)--(.35,-1.5) (1.15,-1)--(1.65,-1.5);
+\node at (.35,-1.7) {$q$}; \node at (1.65,-1.7) {$r$};
+\node at (6,-.85) {$o$}; \node at (8,-.85) {$r$};
+\draw[ink] (5.85,-1)--(5.35,-1.5) (6.15,-1)--(6.65,-1.5);
+\node at (5.35,-1.7) {$p$}; \node at (6.65,-1.7) {$q$};
+\end{tikzpicture}
+
+{\small The same three inputs are reduced in different pairs. Read from the leaves upward.}
+\end{center}
+
+\textbf{Practical implication.} A calculation must specify which products are evaluated first. Replacing two successive matrix actions by a precomputed product can change the answer. Section~\ref{waves} instead uses ordinary real matrices to act on amplitudes carried by the three rays. Those amplitudes do form a vector space.

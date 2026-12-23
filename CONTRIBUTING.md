@@ -7,6 +7,8 @@ description of the mathematical scope precise.
 
 - Run `make refresh` after a source edit to regenerate the root module, proof
   index and axiom report. These files are committed for readers.
+- Edit the matching chapter under `paper/sections/` and run `make paper` to
+  refresh the PDF, theorem counts and the local TeX bundle.
 - Run `make verify` before committing. Review `git diff` and `git status` for
   unrelated files. The package cache and build directories stay local.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) with a

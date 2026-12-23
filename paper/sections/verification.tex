@@ -1,0 +1,12 @@
+\section{Formal scope and reproducibility}\label{sec:verify}
+The library fixes the real tripod and its three cyclic labels. Its definitions introduce no new axioms. The operations and the choices of order are data. The theorems are consequences of those definitions and the results of Mathlib.
+
+\begin{center}
+\input{counts}
+\end{center}
+
+\textbf{Reading the checks.} In the Lean sources, \texttt{Point.ray} takes a proof of strict positivity. The function \texttt{branch} extends each ray by the origin for nonpositive arguments. A vector is a function to \texttt{Point}. The identity matrix and the two-term matrix action in Section~\ref{sec:det} use the two indices \texttt{false}, \texttt{true} in that order. A real matrix in the paper uses ordinary real arithmetic.
+
+\textbf{Scope.} The unit graph is described through chart coverage, uniqueness in the interiors and endpoint identifications. Edge lengths are integrals of chart speed. The periodic routes are explicit choices at the junctions. The formal statements concern these constructions. Interpretations, illustrations, historical context and the exposition itself are outside the Lean checks.
+
+\textbf{Rebuilding.} The project pins Lean and Mathlib to release 4.37.0. Run \texttt{make cache} and then \texttt{make verify}. The latter checks the library, examples and per-theorem dependency report. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are allowed by the audit. The generated index in \texttt{docs/theorems.md} links theorem names to their definitions. Run \texttt{make paper} to rebuild this article.

@@ -4,7 +4,7 @@ What happens when a number can point in **three** directions? This project
 studies a real metric tripod, with cancellation across different rays and
 cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
 
-[Theorem index](docs/theorems.md) · [Interactive unit graph](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
+[Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Theorem index](docs/theorems.md) · [Interactive unit graph](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
 ## Explore
 
@@ -17,8 +17,11 @@ cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
 | What takes the place of the unit circle? | [Unit graph and routes](Tripod/Geometry/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
 
-The unified article and new chapters are under development on this branch.
-The Lean library and the paper share one notation guide in [Tripod/](Tripod/README.md).
+The [single preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.
+Use the [notation guide](Tripod/README.md) to translate formulas into Lean.
+For instance, `kernel_criterion` recognizes a nonzero null vector by taking an
+ordinary determinant of radii. The example `inverse_paradox` shows why this
+calculation alone cannot tell you whether a two-sided matrix inverse exists.
 
 ## Run locally
 
@@ -32,7 +35,8 @@ make verify
 
 The first command requests the Mathlib modules imported here and their dependencies.
 The second builds the Lean sources, checks worked examples, and verifies the
-axiom report. [Checks](checks/README.md) explains what is covered.
+axiom report. It also checks declaration names and proof counts in the paper. [Checks](checks/README.md) explains what is covered.
+With TeX Live installed, run `make paper` to rebuild the PDF and its source archive.
 
 ## Layout
 

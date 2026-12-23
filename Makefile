@@ -1,6 +1,6 @@
-.PHONY: verify cache build refresh examples audit
+.PHONY: verify cache build refresh examples audit paper review all
 
-verify: build examples audit
+verify: build examples audit review
 
 cache:
 	lake exe cache get $$(python3 scripts/index.py --imports)
@@ -19,3 +19,11 @@ refresh:
 	python3 scripts/index.py
 	lake build
 	python3 scripts/audit.py --write
+
+review:
+	python3 scripts/paper.py --check
+
+paper:
+	python3 scripts/paper.py
+
+all: verify paper
