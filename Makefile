@@ -1,4 +1,4 @@
-.PHONY: verify cache build refresh examples audit paper review all
+.PHONY: verify cache build refresh examples audit paper review reproduce all
 
 verify: build examples audit review
 
@@ -22,6 +22,10 @@ refresh:
 
 review:
 	python3 scripts/paper.py --check
+	python3 scripts/links.py
+
+reproduce:
+	python3 scripts/paper.py --reproduce
 
 paper:
 	python3 scripts/paper.py

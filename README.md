@@ -56,7 +56,9 @@ make verify
 The first command requests the Mathlib modules imported here and their dependencies.
 The second builds the Lean sources, checks worked examples, and verifies the
 axiom report and paper-to-proof concordance. [Checks](checks/README.md) explains what is covered.
-With TeX Live installed, run `make paper` to rebuild the PDF and its source archive.
+With TeX Live installed, `make paper` updates the PDF and its source archive.
+Use `make reproduce` to compare an isolated build with the existing PDF.
+See the [manuscript guide](paper/README.md) for the reference TeX environment.
 
 ## Layout
 

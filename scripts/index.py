@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = re.compile(r"^(?:@\[[^\]]*\]\s*)?theorem\s+([\w.'₀-₉]+)", re.M)
+PROOF = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s+([\w.'₀-₉]+)", re.M)
 
 
 def sources():

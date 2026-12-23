@@ -16,12 +16,18 @@ make paper
 ```
 
 This checks the names in `\lean{...}` source annotations against Lean declarations,
-updates the concordance, runs pdfLaTeX three times, and creates
+packages the LaTeX sources and runs pdfLaTeX three times on the extracted
+archive in a temporary directory. A successful build updates the concordance and creates
 `pleccative.pdf` and `pleccative-source.zip`. The zip contains the files
 needed to compile independently with `pdflatex main.tex` from the extracted
 directory. Repeat the command to settle the equation numbers and references.
 
-Use `make review` for the quick name and count checks. The check confirms
+Run `make reproduce` to compare the PDF in the working tree with a fresh
+standalone build. This leaves both the PDF and the source archive untouched.
+Byte identity depends on the TeX tools and fonts. The reference build uses
+pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and `SOURCE_DATE_EPOCH=1767225600`.
+
+Use `make review` for the name, count and local Markdown link checks. The check confirms
 that cited names exist. Matching the mathematical meaning of a paragraph to
 its cited statements still requires human review. The [Lean verification
 guide](../checks/README.md) explains the kernel checks.

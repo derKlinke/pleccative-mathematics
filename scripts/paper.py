@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import sys
 import zipfile
 
@@ -80,17 +81,17 @@ def review():
     return "\n".join(lines + links) + "\n"
 
 
-def build():
+def build(directory):
     env = os.environ.copy()
     env.setdefault("SOURCE_DATE_EPOCH", "1767225600")
     for _ in range(3):
         result = subprocess.run(
             ["pdflatex", "-halt-on-error", "-interaction=nonstopmode",
-             "-jobname=pleccative", "main.tex"],
-            cwd=PAPER, env=env, stdout=subprocess.PIPE, text=True, errors="replace")
+             "main.tex"],
+            cwd=directory, env=env, stdout=subprocess.PIPE, text=True, errors="replace")
         if result.returncode:
             sys.exit("\n".join(result.stdout.splitlines()[-30:]))
-    log = (PAPER / "pleccative.log").read_text(encoding="utf-8", errors="replace")
+    log = (directory / "main.log").read_text(encoding="utf-8", errors="replace")
     problems = [s for s in log.splitlines()
                 if re.search(r"Warning:|Overfull|Missing character:|^!", s)]
     if problems:
@@ -98,11 +99,10 @@ def build():
     print(next(s for s in log.splitlines() if s.startswith("Output written")))
 
 
-def bundle():
+def bundle(archive):
     files = [PAPER / name for name in ("main.tex", "arxiv.sty", "arxiv-license.txt",
                                        "references.tex")]
     files += sorted((PAPER / "sections").glob("*.tex"))
-    archive = PAPER / "pleccative-source.zip"
     with zipfile.ZipFile(archive, "w") as bundle_file:
         for path in files:
             info = zipfile.ZipInfo(path.relative_to(PAPER).as_posix())
@@ -112,19 +112,45 @@ def bundle():
     print(f"Packed {len(files)} files in {archive.name}")
 
 
+def standalone(check_only):
+    """Run pdfLaTeX using only the files a reader receives."""
+    with tempfile.TemporaryDirectory(prefix="pleccative-") as tmp:
+        archive = Path(tmp) / "pleccative-source.zip"
+        directory = Path(tmp) / "source"
+        bundle(archive)
+        with zipfile.ZipFile(archive) as source:
+            source.extractall(directory)
+        build(directory)
+        result = (directory / "main.pdf").read_bytes()
+        pdf = PAPER / "pleccative.pdf"
+        if check_only:
+            if not pdf.is_file() or pdf.read_bytes() != result:
+                sys.exit("The standalone build differs from paper/pleccative.pdf. "
+                         "Check the TeX distribution, fonts and source revision.")
+            print("The standalone source archive reproduced the PDF byte for byte.")
+        else:
+            pdf.write_bytes(result)
+            (PAPER / archive.name).write_bytes(archive.read_bytes())
+            print(f"Wrote paper/{pdf.name} and paper/{archive.name}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="check the concordance without typesetting")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="check the concordance without typesetting")
+    mode.add_argument("--reproduce", action="store_true",
+                      help="rebuild in a temporary directory and compare the PDF without updating files")
     args = parser.parse_args()
     concordance = review()
     target = ROOT / "docs/formalization.md"
-    if args.check:
-        if target.read_text(encoding="utf-8") != concordance:
+    if args.check or args.reproduce:
+        if not target.is_file() or target.read_text(encoding="utf-8") != concordance:
             sys.exit("Run make paper to refresh the concordance.")
+        if args.reproduce:
+            standalone(check_only=True)
     else:
+        standalone(check_only=False)
         target.write_text(concordance, encoding="utf-8")
-        build()
-        bundle()
 
 
 if __name__ == "__main__":
