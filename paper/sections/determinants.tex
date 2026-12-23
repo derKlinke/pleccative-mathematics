@@ -1,6 +1,6 @@
-\section{Two determinants and one null-vector test}\label{sec:det}
+\section{Determinants and null vectors}\label{sec:det}
 Consider a two-by-two matrix $A=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$.
-Put $P=a\g f$ and $Q=b\g c$. The formula for an ordinary determinant suggests two questions. Which points solve $Q\m z=P$? When does $Ax=(o,o)^{\mathsf T}$ have a nonzero solution? Define
+Put $P=a\g f$ and $Q=b\g c$. We consider the two quantities
 \[
  \Delta(A)=P\subt Q,\qquad
  \delta(A)=
@@ -8,13 +8,13 @@ Put $P=a\g f$ and $Q=b\g c$. The formula for an ordinary determinant suggests tw
  =\rho(P)-\rho(Q).
 \]
 The first is a set of one or two points. Each $z\in\Delta(A)$ has radius $d(P,Q)\ge|\delta(A)|$.
-It contains $o$ exactly when $P=Q$. For the identity, $\Delta(I)=\{\mathbf1\}$ and $\delta(I)=1$.
+The set $\Delta(A)$ contains $o$ exactly when $P=Q$. For the identity, $\Delta(I)=\{\mathbf1\}$ and $\delta(I)=1$.
 Multiplying the first row by a nonzero $k$ sends $\Delta$ to $k\g\Delta$ by distributivity and unique division, and multiplies $\delta$ by $\rho(k)$. Swapping rows negates $\delta$.
-\lean{detRel_zero, detRel_size, detRel_radius, detRel_bound, detR_products}
-\lean{detRel_identity, detR_identity, diff_scale, detRel_scale, detR_scale, detR_swap}
+\lean{detRel_zero, detRel_size, detRel_radius, detRel_bound, detR_products}%
+\lean{detRel_identity, detR_identity, diff_scale, detRel_scale, detR_scale, detR_swap}%
 
 \begin{thm}[Null-vector criterion]\label{thm:kernel}
-For the two-term matrix action, $Ax=0$ has a solution $x\ne0$ if and only if $\delta(A)=0$. In particular $o\in\Delta(A)$ suffices.
+For the two-term matrix action, $Ax=0$ has a solution $x\ne0$ if and only if $\delta(A)=0$. In particular $o\in\Delta(A)$ implies the existence of such a vector.
 \end{thm}
 \begin{proof}
 Write $\alpha,\beta,\gamma,\eta$ for the radii of $a,b,c,f$ in that order. Each cancelling pair must have equal radii. Thus $r=\rho(x_1)$, $s=\rho(x_2)$ obey
@@ -25,13 +25,12 @@ Eliminating first $r$ and then $s$ gives $\delta(A)s=\delta(A)r=0$. At least one
 
 Conversely, suppose $\alpha\eta=\beta\gamma$. Take $(r,s)=(\beta,\alpha)$ if this pair is nonzero. Otherwise use $(\eta,\gamma)$, or $(1,0)$ if the entire matrix is zero. In every case the two balances hold. Put $x_1=[0,r]$ and $x_2=[j,s]$. In a row with positive balanced radius the two labels must differ. The first row forbids at most the label $j=\operatorname{label}(a)-\operatorname{label}(b)$. The second forbids at most one more. A row of zero balanced radius imposes no condition. Three labels leave an admissible $j$. This gives a nonzero null vector.
 \end{proof}
-\lean{radial_balance_iff, avoid_two, balanced_row, scale_witness, kernel_criterion}
-\lean{detRel_implies_null}
+\lean{radial_balance_iff, avoid_two, balanced_row, scale_witness, kernel_criterion}%
+\lean{detRel_implies_null}%
 
-The proof uses both the number of rows and the number of labels. The final step works because two forbidden labels cannot exhaust three choices. The result concerns the preimage of the zero vector. For a general target the equations can behave differently.
+The sufficiency proof relies on the strict inequality between the number of rows and the number of labels. It concerns the fibre over zero. Fibres over nonzero vectors can behave differently.
 
-\newpage
-\subsection{A two-sided matrix inverse and a nonzero null vector}
+\subsection{Failure of the inverse criterion}
 With $p=U_0$, $q=U_1$ and $r=U_2$, put
 \[
  A=\begin{pmatrix}p&p\\q&p\end{pmatrix},\quad
@@ -43,19 +42,19 @@ The diagonal products of $A$ are $p$ and $q$. Thus $o\notin\Delta(A)$ even thoug
  Av=\begin{pmatrix}p\m r\\q\m r\end{pmatrix}=0,
  \qquad AB=BA=I.
 \]
-To check the matrix identities, use $q\g r=p$. Before scaling, each diagonal entry is $p\m p$ and every off-diagonal entry cancels. It follows that $B(Av)=0$ while $(BA)v=v$. Inserting parentheses changes the map.
-\lean{paradox_null, paradox_det, null_vector_explicit, opposite_units, inverse_paradox}
+To check the matrix identities, use $q\g r=p$. Before scaling, each diagonal entry is $p\m p$ and every off-diagonal entry cancels. It follows that $B(Av)=0$ while $(BA)v=v$. Thus multiplication by $B$ fails to invert the map $v\mapsto Av$.
+\lean{paradox_null, paradox_det, null_vector_explicit, opposite_units, inverse_paradox}%
 
-\begin{thm}[Obstruction to a multiplicative determinant]
+\begin{thm}[Obstruction to a multiplicative determinant]\label{thm:obstruction}
 There is no real-valued $D$ on these matrices with $D(I)=1$, $D(AB)=D(A)D(B)$ for every pair, and $D(A)=0$ whenever $A$ has a nonzero null vector. The same assertion holds for tripod values with $\mathbf1$, $\otimes$ and $o$.
 \end{thm}
 \begin{proof}
 The displayed pair would force $1=D(AB)=D(A)D(B)=0$. The argument also works with the tripod's absorbing element.
 \end{proof}
-The relational formula fails multiplicativity too. For $J=\left(\begin{smallmatrix}o&p\\p&o\end{smallmatrix}\right)$,
+The set-valued determinant also fails multiplicativity under pointwise multiplication of sets. For $J=\left(\begin{smallmatrix}o&p\\p&o\end{smallmatrix}\right)$,
 $q\in\Delta(J)$, so the set of pairwise products contains $q\g q=r$. Yet $\Delta(J^2)=\Delta(I)=\{p\}$.
-\lean{no_kernel_determinant, no_native_determinant, no_relational_multiplicativity}
+\lean{no_kernel_determinant, no_native_determinant, no_relational_multiplicativity}%
 
 \subsection{A surjective shear with two preimages}
-The shear $S=\left(\begin{smallmatrix}p&p\\o&p\end{smallmatrix}\right)$ has $\delta(S)=1$. Given $(u,v)$, solve $S(x,y)=(u,v)$ by taking $y=v$ and any $x\in u\subt v$. Every target is attained. However, $(q,p)$ and $(r,p)$ both go to $(o,p)$. Thus a trivial null fibre can coexist with a two-valued fibre elsewhere. This is precisely where the usual argument based on subtracting vectors would require cancellation.
-\lean{shear_regular, shear_surjective, shear_not_injective}
+The shear $S=\left(\begin{smallmatrix}p&p\\o&p\end{smallmatrix}\right)$ has $\delta(S)=1$. Given $(u,v)$, solve $S(x,y)=(u,v)$ by taking $y=v$ and any $x\in u\subt v$. Every target is attained. However, $(q,p)$ and $(r,p)$ both go to $(o,p)$. Thus a trivial null fibre can coexist with a two-valued fibre elsewhere. The usual deduction of injectivity from the null-vector criterion would require cancellation.
+\lean{shear_regular, shear_surjective, shear_not_injective}%

@@ -1,20 +1,14 @@
-\section{A third sign}
-The \href{https://knowyourmeme.com/memes/pleccative-numbers}{pleccative number meme} draws a third sign, a vertical stroke, alongside $+$ and $-$. The related \href{https://knowyourmeme.com/memes/pord}{pord drawing} suggests a temperature outside the hot--cold axis. We use these names for intuition. The arithmetic below has independent mathematical precedents.
+\section{Introduction}\label{sec:intro}
+The real tripod $\T$ is the metric tree obtained by identifying the origins of three copies of $[0,\infty)$. On any pair of its rays there is a natural addition induced by an isometry with the real line that sends the common vertex to zero. These binary laws agree wherever their domains intersect. They determine a commutative operation on $\T$, since every two points lie on at most two rays. Associativity fails as soon as all three rays are involved.
 
-\begin{center}
-\begin{tikzpicture}[>=stealth,thick]
-\foreach \a/\lab/\col in {30/{\uA r\;(+r)}/sea,150/{\uB r\;(-r)}/ink,270/{\p r\;(\vert r)}/red}{
-\draw[->,\col] (0,0)--(\a:1.72) node[pos=1.28] {$\lab$};
-\foreach \i in {1,2,3}\fill[\col] (\a:0.44*\i) circle(1.6pt);}
-\fill (0,0) circle(2pt) node[left=4pt] {$o$};
-\node[anchor=west,text width=6.6cm,align=left,font=\small] at (3.3,-.36)
-{Each ray is a copy of the positive real line. Dots illustrate sample distances. The only way to change branches is through $o$. The drawing angles play no role in the metric.};
-\end{tikzpicture}
-\end{center}
+Our starting question is which algebraic information can still be recovered from equations in this space. We label the rays by $C=\Z/3\Z$ and multiply nonzero points by adding labels and multiplying distances from the vertex. Multiplication by a nonzero scalar is a similarity. Addition has noninjective translations, and a matrix product need not represent composition of the corresponding maps. Thus the usual links among subtraction, determinants, kernels and spectra require separate arguments.
 
-\textbf{Prior work.}
-Basrak studied recursive means on metric trees \cite{basrak}. His spider addition (p.~1139, Eq.~4, also reproduced in \cite{multi}) is the operation used here. Hotz et al.\ \cite[Def.~2.4]{hotz} fold the pages of an open book onto a common space. We use their construction with three half-lines and a point spine.
+\paragraph{Main results.}
+We first characterize the fibres of scalar translations by the rooted order (Theorem~\ref{thm:translation}). We then distinguish the set of solutions of the diagonal-product subtraction equation from the real determinant of the matrix of radii. The latter gives an exact null-vector criterion in dimension two (Theorem~\ref{thm:kernel}). A two-sided matrix inverse can coexist with a nonzero null vector, ruling out a normalized multiplicative determinant that vanishes on all such matrices (Theorem~\ref{thm:obstruction}).
 
-Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta \cite{multi} treat arbitrary finite sign counts. We specialize their results, including Props.~3.39, 3.55, 3.58 and Thm.~3.56. Our emphasis is the connection between translation fibres and rooted paths, and the formal proofs. Kim's related system \cite{kim} makes addition itself set-valued. Here each sum is a point. Sets arise when solving equations.
+The spectral problem admits two complementary reductions. A weighted cyclic shift has the roots of its closing weight as its spectrum (Theorem~\ref{thm:shift}). For a general two-by-two matrix, a finite collection of real problems with positivity constraints gives an exact test (Theorem~\ref{thm:block}). The real matrices in this test occur as derivatives of radius profiles on orthants (Theorem~\ref{thm:jac}). The same folding construction yields the metric projection onto a closed orthant. We also study ordered exponential series, the nine arcs of the unit circle in $\T^2$ and the real Kirchhoff problem on $\T$.
 
-For tuples we follow the product geometry studied in \cite[Defs.~3.2--3.4]{dot}. The analysis uses all three real folds. This permits us to compare arithmetic on points with ordinary real calculus on each ray. The wave model uses Kirchhoff matching \cite{quantum}.
+\paragraph{Related work.}
+The tripod is the three-ray case of the metric spiders of Sturm \cite[Example~3.2]{sturm}. The addition used here occurs in Basrak's study of inductive means on trees \cite[p.~1139, Eq.~(4)]{basrak}. The folding maps are the one-dimensional specialization of the open-book construction of Hotz et al.\ \cite[Definition~2.4]{hotz}. Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta \cite{multi} develop multisign arithmetic with general magnitude monoids and arbitrary finite sign counts. Their translation, division and root formulas specialize to the scalar identities in Section~\ref{sec:scalars}. We use additive residues $0,1,2$ for their nonzero sign labels $1,2,3$.
+
+Our product distance and oriented coordinate products follow Aliaga-Rojas and Inostroza-Ponta \cite[Definitions~3.2--3.4]{dot}. We specify a parenthesization for every reduction. Regmi \cite{regmi} considers cyclic sign systems under the name \emph{pleccative numbers} and discusses the obstruction to associative cancellation. Kim \cite{kim} studies a related system with a multivalued addition. Here addition is single-valued, and subtraction is the full inverse image of a point under a translation.

@@ -14,41 +14,70 @@ DEFINITION = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:noncomputable )?(?:def|abbrev|s
 
 
 def review():
-    """Count theorem declarations and check all printed declaration names."""
-    known = set()
+    """Link the manuscript's source annotations to definitions and named proofs."""
+    known = {}
     ids = []
     counts = []
     for path in sources():
         text = path.read_text(encoding="utf-8")
         names = PROOF.findall(text)
-        known.update(names)
-        known.update(DEFINITION.findall(text))
         ids.extend("Tripod." + name for name in names)
-        module = ".".join(path.relative_to(ROOT / "Tripod").with_suffix("").parts)
-        counts.append((module, len(names)))
+        relative = path.relative_to(ROOT).as_posix()
+        counts.append((relative, len(names)))
+        for pattern in (PROOF, DEFINITION):
+            for match in pattern.finditer(text):
+                line = text.count("\n", 0, match.start()) + 1
+                ident = match[1]
+                if ident in known:
+                    sys.exit(f"Ambiguous declaration {ident} in {relative}.")
+                known[ident] = f"../{relative}#L{line}"
+
     report = (ROOT / "checks/axioms.txt").read_text(encoding="utf-8")
     if re.findall(r"^'([^']+)' ", report, re.M) != ids:
         sys.exit("The report and library have different theorem lists. Run make refresh.")
-    cited = set()
+
     main = (PAPER / "main.tex").read_text(encoding="utf-8")
-    for section in sorted((PAPER / "sections").glob("*.tex")):
-        if main.count(r"\input{sections/" + section.stem + "}") != 1:
-            sys.exit(f"Expected one input for {section.name} in main.tex")
-        for group in re.findall(r"\\lean\{([^}]+)\}", section.read_text(encoding="utf-8")):
-            for name in group.split(","):
-                name = name.strip()
-                if not name.isascii():
-                    sys.exit(f"Use an ASCII identifier in {section.name}. The TeX macro detokenizes bytes.")
-                if name not in known:
-                    sys.exit(f"{section.name} cites unknown Lean declaration {name!r}")
-                cited.add(name)
+    sections = re.findall(r"\\input\{sections/([^}]+)\}", main)
+    if sorted(sections) != sorted(p.stem for p in (PAPER / "sections").glob("*.tex")):
+        sys.exit("Include each manuscript section exactly once in main.tex.")
+    cited = set()
+    links = []
+    number = 0
+    for name in sections:
+        path = PAPER / "sections" / (name + ".tex")
+        text = path.read_text(encoding="utf-8")
+        title = re.search(r"^\\section\{([^}]+)\}", text, re.M)
+        if title:
+            number += 1
+        tags = list(re.finditer(r"\\lean\{([^}]+)\}", text))
+        if not tags:
+            continue
+        if not title or len(re.findall(r"^\\section\{", text, re.M)) != 1:
+            sys.exit(f"Use one numbered section in {path.name}.")
+        links += ["", f"## {number}. {title[1]}", "",
+                  f"[LaTeX source](../paper/sections/{path.name})", ""]
+        for tag in tags:
+            line = text.count("\n", 0, tag.start()) + 1
+            decls = []
+            for ident in tag[1].split(","):
+                ident = ident.strip()
+                if ident not in known:
+                    sys.exit(f"{path.name} cites unknown Lean declaration {ident!r}")
+                cited.add(ident)
+                decls.append(f"[\x60{ident}\x60]({known[ident]})")
+            links.append(f"- [Line {line}](../paper/sections/{path.name}#L{line}) · " + ", ".join(decls))
     print(f"Matched {len(cited)} distinct declaration names in the paper.")
-    lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule",
-             r"Module in \texttt{Tripod} & Named theorems\\", r"\midrule"]
-    lines += [rf"\texttt{{{m}}} & {n}\\" for m, n in counts]
-    lines.extend([r"\midrule", rf"\textbf{{Total}} & \textbf{{{len(ids)}}}\\",
-                  r"\bottomrule", r"\end{tabular}"])
-    return "\n".join(lines) + "\n"
+    lines = ["# Paper and formalization", "",
+             "Each line link opens a source annotation in the [article](../paper/pleccative.pdf). "
+             "The following links open the corresponding Lean definitions and proofs. "
+             "These associations are an editorial guide. The build checks names and line references. "
+             "Only the Lean statements are machine checked.", "",
+             f"The library has **{len(ids)} named theorems**. "
+             f"The paper points to {len(cited)} distinct declarations, including definitions. "
+             "See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).", "",
+             "| Lean module | Theorems |", "| --- | ---: |"]
+    lines += [f"| [{path[7:-5].replace('/', '.')}](../{path}) | {n} |" for path, n in counts]
+    return "\n".join(lines + links) + "\n"
 
 
 def build():
@@ -71,7 +100,7 @@ def build():
 
 def bundle():
     files = [PAPER / name for name in ("main.tex", "arxiv.sty", "arxiv-license.txt",
-                                       "counts.tex", "references.tex")]
+                                       "references.tex")]
     files += sorted((PAPER / "sections").glob("*.tex"))
     archive = PAPER / "pleccative-source.zip"
     with zipfile.ZipFile(archive, "w") as bundle_file:
@@ -85,15 +114,15 @@ def bundle():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="check links and counts without typesetting")
+    parser.add_argument("--check", action="store_true", help="check the concordance without typesetting")
     args = parser.parse_args()
-    counts = review()
-    target = PAPER / "counts.tex"
+    concordance = review()
+    target = ROOT / "docs/formalization.md"
     if args.check:
-        if target.read_text(encoding="utf-8") != counts:
-            sys.exit("Run make paper to refresh the proof counts.")
+        if target.read_text(encoding="utf-8") != concordance:
+            sys.exit("Run make paper to refresh the concordance.")
     else:
-        target.write_text(counts, encoding="utf-8")
+        target.write_text(concordance, encoding="utf-8")
         build()
         bundle()
 

@@ -1,11 +1,11 @@
-\section{Linear algebra and waves at the junction}\label{waves}
-A second use of trigonometry lives on the original tripod. Let $b:C\to\R$ assign an outward amplitude to each ray. This is an ordinary real vector space. Define the flux functional and its kernel by
+\section{Kirchhoff conditions on the tripod}\label{waves}
+Consider real-valued functions on a single tripod. Let $b:C\to\R$ assign an outward amplitude to each ray. The amplitudes form the real vector space $\R^C$. Define the flux functional and its kernel by
 \[
  J(b)=b_0+b_1+b_2,\qquad W=\ker J.
 \]
-A Kirchhoff junction requires a common value at the vertex and zero sum of outward derivatives. These are modeling conditions from metric graph theory \cite{quantum}. They are additional to the arithmetic of $\T$.
+A Kirchhoff junction requires a common value at the vertex and zero sum of outward derivatives. We impose these conditions in the sense of metric graph theory \cite{quantum}.
 
-\begin{thm}[A continuous family of standing waves]
+\begin{thm}[Solutions of the Helmholtz equation]
 For $a\in\R$ and $b\in W$, define
 \[
  u(x)=a\cos\rho(x)+\frac12\sum_{i=0}^{2} b_i\sin F_i(x).
@@ -15,7 +15,7 @@ This function is continuous on $\T$. On branch $j$ it has profile $u_j(t)=a\cos 
 \begin{proof}
 Continuity follows from the radius and fold maps. At $[j,t]$ the weighted sine sum equals $(b_j-\sum_{i\ne j}b_i)\sin t=2b_j\sin t$. At zero every profile gives $a$. Differentiation sends the coefficient pair $(a,b_j)$ to $(b_j,-a)$, so a second differentiation negates the profile. The right derivative at zero is $b_j$.
 \end{proof}
-\lean{flux, balanced_iff, mode_cont, mode_ray, profile_deriv, harmonic, mode_derivative}
+\lean{flux, balanced_iff, mode_cont, mode_ray, profile_deriv, harmonic, mode_derivative}%
 
 \subsection{The scattering matrix}
 Let $v$ be the incoming real amplitudes and $Sv$ the outgoing amplitudes. Specializing the standard Neumann--Kirchhoff vertex matrix \cite[Eq.~13]{quantum} to degree three gives
@@ -29,6 +29,6 @@ $S$ is linear, $S^2=I$, and $\sum_i(Sv)_i^2=\sum_i v_i^2$. The values $v_i+(Sv)_
 \begin{proof}
 The formula is linear and $J(Sv)=2J(v)-J(v)=J(v)$. Substitution gives $S^2v=v$, the common value $2J(v)/3$ and the zero-flux identity. Squaring and summing gives the asserted conservation since the cross terms sum to $-4J(v)^2/3$ and the constant terms sum to $4J(v)^2/3$.
 \end{proof}
-Every $v$ decomposes as the constant triple $J(v)/3$ plus a vector in $W$. On the constant triples $S$ acts by $+1$ and on $W$ by $-1$. This supplies a spectral decomposition using ordinary vector addition on amplitudes.
-\lean{scatter_formula, scatter_total, scatter_twice, scatter_const, scatter_balanced}
-\lean{conserved, decompose, continuity_rule, flux_rule}
+Every $v$ decomposes as the constant triple $J(v)/3$ plus a vector in $W$. On the constant triples $S$ acts by $+1$ and on $W$ by $-1$. Thus the constant and zero-sum subspaces give the spectral decomposition of the real scattering matrix.
+\lean{scatter_formula, scatter_total, scatter_twice, scatter_const, scatter_balanced}%
+\lean{conserved, decompose, continuity_rule, flux_rule}%

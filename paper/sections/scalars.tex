@@ -1,18 +1,19 @@
-\section{Geometry and folding}\label{sec:folds}
+\section{Scalar operations on the real tripod}\label{sec:scalars}
+\subsection{Metric and folds}\label{sec:folds}
 Let $C=\Z/3\Z$. Define the pointed set
 \[
  \T=\{o\}\sqcup(C\times\R_{>0}),\qquad
  [0,r]=\uA r,\quad [1,r]=\uB r,\quad [2,r]=\p r .
 \]
-The first component is a label. In particular $U_i=[i,1]$ and $\mathbf1=U_0$ is the positive unit. Write $\rho(o)=0$, $\rho([i,r])=r$. We allow $[i,0]$ as shorthand for $o$ in formulas. The path distance is
+We adopt the convention $[i,0]=o$ for every label. We write $\rho(o)=0$, $\rho([i,r])=r$, $U_i=[i,1]$ and $\mathbf1=U_0$. The labels in order are also denoted by $\mathsf A,\mathsf B,\mathsf P$. The choice of $\mathsf A$ as the unit label belongs to the multiplication law. The path distance is
 \[
  d(o,x)=d(x,o)=\rho(x),\qquad
  d([i,a],[j,b])=
  \begin{cases}|a-b|&i=j,\\ a+b&i\ne j.\end{cases}
 \]
-This construction glues three rays at their endpoints. There is no point with independently adjustable positive and pleccative components.
+For real parameters we use $B_i(t)=[i,\max(t,0)]$. Each restriction $B_i|_{[0,\infty)}$ is an isometry onto a closed ray.
 
-\begin{thm}[Recovery by folding]
+\begin{thm}[Recovery by folding]\label{thm:folding}
 For each $k\in C$, let $F_k(o)=0$ and set $F_k([i,a])=a$ if $i=k$, and $-a$ otherwise. Then
 \[
  d(x,y)=\max_{k\in C}|F_k(x)-F_k(y)|.
@@ -22,7 +23,7 @@ In particular $d$ is a metric.
 \begin{proof}
 On a common branch every fold gives the correct distance. Across branches a fold either gives $a+b$ or $|a-b|\le a+b$. Folding at the branch of the first point attains equality. For a pair involving the origin every fold works. This proves the maximum formula. To bound $d(x,z)$ choose a fold attaining it, apply the real triangle inequality through $F_k(y)$, and bound the two terms by $d(x,y)$ and $d(y,z)$. Symmetry, nonnegativity and separation follow from the distance formula.
 \end{proof}
-\lean{fold_short, fold_exact, d_nonneg, d_zero, d_symm, d_triangle}
+\lean{fold_short, fold_exact, d_nonneg, d_zero, d_symm, d_triangle}%
 
 \begin{prop}[Rooted order]
 Define $x\preceq y$ if $x=o$ or if both lie on the same ray with $\rho(x)\le\rho(y)$. This partial order satisfies
@@ -34,11 +35,10 @@ Define $x\preceq y$ if $x=o$ or if both lie on the same ray with $\rho(x)\le\rho
 On one ray the order laws reduce to the real order. The origin is least. For distinct nonzero branches the left side of the displayed distance equality exceeds the right by $2\rho(x)$. On the same branch the equality reduces to $a+|a-b|=b$, equivalent to $a\le b$.
 \end{proof}
 Thus $\uB2\preceq\uB5$, whereas $\uB2$ and $\p5$ are incomparable. This order measures progress away from the root.
-\lean{before_refl, before_antisymm, before_trans, before_path}
+\lean{before_refl, before_antisymm, before_trans, before_path}%
 
-\newpage
-\section{Addition and the role of the third ray}
-Give $o$ the role of additive identity. For $a,b>0$ define
+\subsection{Addition by cancellation}
+Let $o$ be the additive identity. For $a,b>0$ set
 \[
  [i,a]\m[j,b]=
  \begin{cases}
@@ -48,10 +48,10 @@ Give $o$ the role of additive identity. For $a,b>0$ define
  o & i\ne j,\ a=b.
  \end{cases}
 \]
-Equal signs accumulate. Different signs compete, and only the excess survives. In particular $\p7\m\uA3=\p4$, while $\uB3\m\p3=o$. Swapping the inputs preserves both the winning branch and the excess. Thus addition is commutative.
-\lean{plus, plus_O, O_plus, plus_comm, cancel}
+This is the three-ray instance of spider addition \cite{basrak}. The operation is commutative. For example $\p7\m\uA3=\p4$ and $\uB3\m\p3=o$.
+\lean{plus, plus_O, O_plus, plus_comm, cancel}%
 
-\begin{thm}[Two branches suffice for ordinary addition]
+\begin{thm}[Restriction to two rays]
 Any two branches together with $o$ are closed under $\oplus$, and addition there is associative. On the full tripod, both associativity and cancellation fail.
 \end{thm}
 \begin{proof}
@@ -61,38 +61,38 @@ For three distinct labels $i,j,k$ and $r>0$, put $x=[i,r]$, $y=[j,r]$ and $z=[k,
 \[
  (x\m y)\m z=z\ne x=x\m(y\m z).
 \]
-Moreover $x\m y=o=x\m z$ although $y\ne z$. This second failure is precisely why recovering a missing summand requires care.
+Moreover $x\m y=o=x\m z$ although $y\ne z$. Consequently, a translation by a nonzero point need not be injective.
 \end{proof}
-\lean{pair_closed, fold_linear, fold_faithful, pair_assoc}
-\lean{fails_assoc, fails_cancel}
+\lean{pair_closed, fold_linear, fold_faithful, pair_assoc}%
+\lean{fails_assoc, fails_cancel}%
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[>=stealth,thick]
-\draw[->,ink] (-2.6,0)--(2.6,0);
-\draw[->,ink] (0,0)--(-2.6,0);
+\draw[<->,ink] (-2.6,0)--(2.6,0);
 \fill (0,0) circle(2pt) node[above] {$o$};
 \fill[sea] (1.55,0) circle(2.5pt) node[above] {$\uA r$};
 \fill[ink] (-1.55,0) circle(2.5pt) node[above] {$\uB r$};
-\node[below] at (0,-.17) {\small Two signs give a line};
-\begin{scope}[xshift=7cm]
+\begin{scope}[xshift=6.7cm,yshift=0.26cm]
 \foreach \a/\lab/\col in {25/{\uA r}/sea,155/{\uB r}/ink,270/{\p r}/red}{
-\draw[->,\col] (0,0)--(\a:1.28);
-\fill[\col] (\a:.93) circle(2pt);
-\node[\col] at (\a:1.65) {$\lab$};}
+\draw[->,\col] (0,0)--(\a:1.42);
+\fill[\col] (\a:1) circle(2pt);
+\node[\col] at (\a:1.83) {$\lab$};}
+\fill (0,0) circle(2pt) node[left=4pt] {$o$};
 \end{scope}
 \end{tikzpicture}
-\end{center}
-The sign $-$ is a label. Even though the positive and negative rays reproduce signed addition, the cyclic product in Section~\ref{sec:product} sends two negative inputs to the third ray.
-\newpage
-\section{Subtraction as an equation}\label{sec:subtract}
-To travel from $x$ to $y$ by addition, find every $z$ for which $x\m z=y$. Define
+\caption{A two-ray subspace and the full tripod. On the right any two marked points are distance $2r$ apart. The angles in the drawing have no metric significance.}
+\label{fig:tripod}
+\end{figure}
+\subsection{Translation fibres}\label{sec:subtract}
+For $x,y\in\T$, subtraction is defined by the inverse image of $y$ under translation by $x$,
 \[
  \boxed{\quad y\subt x=\{z\in\T:x\m z=y\}.\quad}
 \]
 In the notation of \cite[Prop.~3.39]{multi} this is $E(x,y)$. For $r>0$ let $D_i(r)=\{[i+1,r],[i+2,r]\}$, with indices read modulo three.
 
 \begin{thm}[Complete translation fibres]
-The following table is exhaustive. Here $a,b>0$.
+For $a,b>0$ the translation fibres are as follows.
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -111,25 +111,26 @@ $[i,a]$ & $[j,b]$ & $j\ne i$ & $\{[j,a+b]\}$\\
 \begin{proof}
 Starting at the origin leaves the unknown unchanged. From $[i,a]$, an input on ray $i$ increases the radius by exactly its own length. A different ray with smaller length shortens the original radius, an equal length reaches zero, and a larger length crosses to that input's ray. To cross and finish at radius $b$, the input must supply $a+b$. Only $o$ leaves the starting point fixed. Substitution verifies each listed solution.
 \end{proof}
-\lean{diff_O, diff_to_O, diff_out, diff_equal, diff_in, diff_across}
+\lean{diff_O, diff_to_O, diff_out, diff_equal, diff_in, diff_across}%
 
-\begin{thm}[A geometric test for ambiguity]
+\begin{thm}[Translation criterion]\label{thm:translation}
 Every $z\in y\subt x$ satisfies $\rho(z)=d(x,y)$. There are two solutions exactly when $y\preceq x$ and $y\ne x$. Otherwise there is exactly one.
 \end{thm}
 \begin{proof}
-Read the lengths in the table against the path metric. The two rows with $D_i$ describe precisely a strict move toward the junction, including arrival there. The labels $i+1,i+2$ are distinct and exhaust the other two labels.
+The lengths in the table agree with the distance formula. The two rows with $D_i$ describe precisely a strict move toward the junction, including arrival there. The labels $i+1,i+2$ are distinct and exhaust the other two labels.
 \end{proof}
-\lean{diff_radius, others_two, one_or_two, two_iff}
+\lean{diff_radius, others_two, one_or_two, two_iff}%
 
-\textbf{Example.} $\uA3\subt\uA7=\{\uB4,\p4\}$, but $\p3\subt\uA7=\{\p{10}\}$. In the first equation the missing summand only shortens the starting radius. In the second it must also select the destination branch.
+\begin{example}
+For $x=\uA7$ the fibres over $\uA3$ and $\p3$ are $\{\uB4,\p4\}$ and $\{\p{10}\}$, respectively. In the first case either other ray gives a summand that reduces the radius by four. In the second case only the ray of the target yields a solution.
+\end{example}
 
-\newpage
-\section{Cyclic multiplication and unique division}\label{sec:product}
-The tripod metric treats the three rays symmetrically. To multiply, choose the unit $\mathbf1=\uA1$ and identify the labels with $C$ as above. Put
+\subsection{Cyclic multiplication and unique division}\label{sec:product}
+The cyclic ordering of the labels defines the product
 \[
  [i,a]\g[j,b]=[i+j,ab],\qquad o\g x=x\g o=o .
 \]
-The first coordinate uses addition modulo three. Multiplication by $\uB1$ cycles $\mathsf A\to\mathsf B\to\mathsf P\to\mathsf A$. Here are the branch rules for nonzero inputs, with the left operand in the row.
+The first coordinate uses addition modulo three. Multiplication by $\uB1$ cycles $\mathsf A\to\mathsf B\to\mathsf P\to\mathsf A$. For nonzero operands the tables of labels for multiplication and division are given below, with the first operand indexing the rows.
 \begin{center}
 \begin{tabular}{c|ccc}
 $\otimes$&$\mathsf A$&$\mathsf B$&$\mathsf P$\\\hline
@@ -155,29 +156,28 @@ The nonzero points form an abelian group under $\otimes$. For all points,
 \begin{proof}
 The group laws hold coordinate by coordinate in $C\times\R_{>0}$, with inverse $[-i,1/a]$ for $[i,a]$. Left multiplication by a nonzero point permutes the labels bijectively and scales all lengths by $a>0$. It preserves comparisons of radii and scales each sum, difference and absolute difference by $a$. These are all cases in addition and distance. Multiplication by $o$ gives zero throughout. Commutativity supplies right distributivity.
 \end{proof}
-\lean{times_comm, times_assoc, recip_right, recip_left, nonzero_product}
-\lean{distribute, distribute_right, similarity}
+\lean{times_comm, times_assoc, recip_right, recip_left, nonzero_product}%
+\lean{distribute, distribute_right, similarity}%
 
-\textbf{Division.} For $x\ne o$ let $y\dv x=y\g x^{-1}$. Associativity gives $z\g x=y$ if and only if $z=y\dv x$. Thus
+\paragraph{Division.} For $x\ne o$ let $y\dv x=y\g x^{-1}$. Associativity gives $z\g x=y$ if and only if $z=y\dv x$. Thus
 \[
  [j,b]\dv[i,a]=[j-i,b/a],\qquad \uA{12}\dv\uB3=\p4 .
 \]
-At denominator $o$ the output of multiplication is constant, so there is no unique quotient. Lean requires a proof that the denominator is nonzero.
+At denominator $o$ the output of multiplication is constant, so there is no unique quotient. We define division only for a nonzero denominator.
 
-\textbf{Mixed equations.} Combining unique division with Section~\ref{sec:subtract} gives \cite[Prop.~3.58]{multi}
+\paragraph{Mixed equations.} Combining unique division with Section~\ref{sec:subtract} gives \cite[Prop.~3.58]{multi}
 \[
  \{z:(z\g x)\m v=w\}=\{q\dv x:q\in w\subt v\},\qquad x\ne o .
 \]
 Indeed $q=z\g x$ converts the original equation into the defining condition for the difference, by commutativity. Division recovers $z$.
-\lean{division_formula, division_iff, unique_division, mixed}
-\newpage
-\section{Powers and roots}
+\lean{division_formula, division_iff, unique_division, mixed}%
+\subsection{Powers and roots}
 Write $x^{[0]}=\mathbf1$ and $x^{[n+1]}=x^{[n]}\g x$. This convention includes $o^{[0]}=\mathbf1$. Induction and associativity give the exponent law $x^{[m+n]}=x^{[m]}\g x^{[n]}$ and the coordinate formula
 \[
  [i,a]^{[n]}=[ni,a^n],\qquad o^{[n]}=o\quad(n>0).
 \]
-In particular $\uB2^{[2]}=\p4$ and $\uB2^{[3]}=\uA8$. Every nonzero cube lies on the positive branch.
-\lean{power, power_add, power_ray, power_O, cube}
+In particular $\uB2^{[2]}=\p4$ and $\uB2^{[3]}=\uA8$. Every nonzero cube lies on ray zero.
+\lean{power, power_add, power_ray, power_O, cube}%
 
 \begin{thm}[All positive-degree roots]
 For $n\ge1$ let $R_n(y)=\{x:x^{[n]}=y\}$. Then $R_n(o)=\{o\}$. For $a>0$ put $r=a^{1/n}$, the positive real root. Then
@@ -191,18 +191,22 @@ For $n\ge1$ let $R_n(y)=\{x:x^{[n]}=y\}$. Then $R_n(o)=\{o\}$. For $a>0$ put $r=
 \]
 \end{thm}
 \begin{proof}
-A nonzero input has a positive powered radius and cannot reach the origin. For a nonzero target the input $[j,b]$ must satisfy $b^n=a$ and $nj=i$ in $C$. The real equation has precisely the positive solution $b=r$. If $n$ is nonzero modulo three then $n^2=1$ there, so the unique label is $j=ni$. Otherwise all three labels map to zero. They give distinct points since $r>0$.
+A nonzero input has a positive powered radius and cannot reach the origin. For a nonzero target the input $[j,b]$ must satisfy $b^n=a$ and $nj=i$ in $C$. The real equation has precisely the positive solution $b=r$. If $n$ is nonzero modulo three then $n^2=1$ there, so the unique label is $j=ni$. Otherwise all three labels map to the residue zero. They give distinct points since $r>0$.
 \end{proof}
-\lean{root_iff, roots_O, sign_solve, roots_single, roots_three, roots_none}
-\lean{rootAt_inj, sign_count, square_roots}
+\lean{root_iff, roots_O, sign_solve, roots_single, roots_three, roots_none}%
+\lean{rootAt_inj, sign_count, square_roots}%
 
-\textbf{Examples.} For degree two the label is $-i$ in $C$, so
+\begin{example}
+For degree two the label is $-i$ in $C$, so
 \[
  R_2(\uA9)=\{\uA3\},\quad R_2(\uB9)=\{\p3\},\quad
  R_2(\p9)=\{\uB3\}.
 \]
-For degree three $R_3(\uA8)=\{\uA2,\uB2,\p2\}$ and $R_3(\uB8)=R_3(\p8)=\varnothing$.
+For degree three, $R_3(\uA8)=\{\uA2,\uB2,\p2\}$ and $R_3(\uB8)=R_3(\p8)=\varnothing$.
 
-\textbf{Why $x^{[2]}\m\mathbf1=o$ has two solutions.}
-A square root of any given point is unique, but $o\subt\mathbf1=\{\uB1,\p1\}$. The square may therefore be either point. Taking the unique root of each yields precisely $\{\uB1,\p1\}$. Treating the additive opposite of $\mathbf1$ as unique would lose a solution.
-\lean{quadratic}
+\end{example}
+
+\begin{example}[A quadratic equation]
+The equation $x^{[2]}\m\mathbf1=o$ is equivalent to $x^{[2]}\in o\subt\mathbf1=\{\uB1,\p1\}$. Taking the unique square root of each target gives the solution set $\{\uB1,\p1\}$.
+\end{example}
+\lean{quadratic}%

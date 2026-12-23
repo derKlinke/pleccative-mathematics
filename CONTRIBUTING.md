@@ -8,7 +8,10 @@ description of the mathematical scope precise.
 - Run `make refresh` after a source edit to regenerate the root module, proof
   index and axiom report. These files are committed for readers.
 - Edit the matching chapter under `paper/sections/` and run `make paper` to
-  refresh the PDF, theorem counts and the local TeX bundle.
+  refresh the PDF, [concordance](docs/formalization.md) and the local TeX bundle.
+  Include each numbered section once in `paper/main.tex`. Place a `\lean{...}`
+  annotation next to the corresponding source paragraph. Use comma-separated
+  declaration names under `Tripod`. These annotations stay outside the printed text.
 - Run `make verify` before committing. Review `git diff` and `git status` for
   unrelated files. The package cache and build directories stay local.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) with a

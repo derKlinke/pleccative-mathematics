@@ -1,78 +1,74 @@
 \documentclass[11pt]{article}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
-\usepackage{lmodern}
-\usepackage{arxiv}
-\linespread{1.1}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-
+\usepackage{lmodern}
+\usepackage{arxiv}
 \usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
 \definecolor{sea}{HTML}{006963}
 \definecolor{ink}{HTML}{183653}
 \definecolor{red}{HTML}{A23B56}
-\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Pleccative mathematics on the real tripod}]{hyperref}
-\title{Pleccative mathematics\\[3pt]\large Arithmetic and analysis on the real tripod}
-\renewcommand{\shorttitle}{Pleccative mathematics on the real tripod}
-\renewcommand{\undertitle}{A preprint}
-\author{Formal development in Lean 4 and Mathlib}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Arithmetic and analysis on the real tripod},
+ pdfsubject={Nonassociative arithmetic, matrix spectra and metric geometry},
+ pdfkeywords={multisign algebra, metric tripod, eigenvalues, branched spaces, Lean}]{hyperref}
+
+\title{Arithmetic and analysis on the real tripod}
+\renewcommand{\shorttitle}{Arithmetic and analysis on the real tripod}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\headeright}{}
+\author{}
 \date{}
-\renewcommand{\headeright}{\textcolor{sea}{Real tripod}}
 \setcounter{tocdepth}{1}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
 \theoremstyle{definition}
 \newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\numberwithin{equation}{section}
 \newcommand{\T}{\mathcal T}
 \newcommand{\N}{\mathbb N}
-\newcommand{\subt}{\mathbin{\ominus}}
-\newcommand{\dv}{\mathbin{\oslash}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\m}{\mathbin{\oplus}}
 \newcommand{\g}{\mathbin{\otimes}}
+\newcommand{\subt}{\mathbin{\ominus}}
+\newcommand{\dv}{\mathbin{\oslash}}
 \newcommand{\p}[1]{\mathsf P_{#1}}
 \newcommand{\uA}[1]{\mathsf A_{#1}}
 \newcommand{\uB}[1]{\mathsf B_{#1}}
 \newcommand{\EP}{\mathcal E}
-\newcommand{\lean}[1]{\par\smallskip{\color{sea}\footnotesize\sffamily Lean\quad\ttfamily\detokenize{#1}\par}}
+% Source annotations generate docs/formalization.md alongside the article.
+\newcommand{\lean}[1]{\ignorespaces}
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{.25em plus .1em minus .1em}
+\linespread{1.06}
+\widowpenalty=8000
+\clubpenalty=8000
 \begin{document}
 \raggedbottom
 \maketitle
+% The anonymous manuscript has no author or date block.
+\vspace{-3.4em}
 \begin{abstract}
-A point on the real tripod has one of three signs and a nonnegative magnitude. We study cancellation between signs together with cyclic multiplication. Subtraction is a translation equation. Its two-valued cases coincide exactly with strict steps back towards the junction. A two-by-two matrix has a nonzero null vector exactly when the ordinary determinant of its entrywise radii vanishes. Even a matrix with a two-sided matrix inverse can have such a vector. We reduce eigenvalue equations to signed real matrices and exhibit three eigenvalues in dimension two. We develop ordered series, an exponential whose value at the negative unit lies on the third ray, and continuous trigonometric coordinates on the nine arcs of a branched unit circle. The accompanying Lean 4 library formalizes the constructions and their limitations over the real numbers.
+We study three-sign arithmetic on the real metric tripod with addition by cancellation and multiplication of signs in the cyclic group of order three. A translation has a two-point fibre precisely over a strict predecessor of the translating point in the rooted order. A two-by-two matrix admits a nonzero null vector if and only if the real determinant of its entrywise radii vanishes. This can occur even for a matrix with a two-sided inverse under matrix multiplication. We reduce the nonzero eigenvalue problem to positive eigenvectors of signed real matrices and exhibit a two-by-two example with three eigenvalues. The same real matrices arise as Jacobians on open subsets of the product orthants. Further applications concern ordered power series, the unit circle in the product of two tripods, and Kirchhoff conditions at the common vertex. The main results are formalized in Lean~4.
 \end{abstract}
 
 \input{sections/introduction}
-\clearpage
-\tableofcontents
-\medskip
-\textbf{How to read the formulas.}
-The operators $\oplus,\otimes$ take values in the tripod. Ordinary $+,\cdot$ act on real radii, residues modulo three or real-valued functions. Lowercase $o$ denotes the common origin. A bold $\mathbf1$ is the multiplicative unit, and $e$ is the real number $\exp(1)$. Lines in \textcolor{sea}{teal} identify named Lean declarations. The last section describes the checks and their scope.
-
-\clearpage
 \input{sections/scalars}
-\clearpage
 \input{sections/coordinates}
-\clearpage
 \input{sections/determinants}
-\clearpage
 \input{sections/eigenvalues}
-\clearpage
-\input{sections/series}
-\clearpage
-\input{sections/circle}
-\clearpage
-\input{sections/junction}
-\clearpage
 \input{sections/calculus}
-\clearpage
+\input{sections/series}
+\input{sections/circle}
+\input{sections/junction}
 \input{sections/verification}
-\clearpage
-\phantomsection
-\addcontentsline{toc}{section}{References}
 \input{references}
 \end{document}

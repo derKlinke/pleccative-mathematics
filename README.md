@@ -1,10 +1,10 @@
-# Pleccative mathematics
+# Arithmetic and analysis on the real tripod
 
-What happens when a number can point in **three** directions? This project
-studies a real metric tripod, with cancellation across different rays and
-cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
+A formal study of three-sign arithmetic on a metric tree. The constructions
+use real magnitudes, cancellation between different rays and cyclic
+multiplication of the labels. The proof library is written in Lean 4 with Mathlib.
 
-[Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Theorem index](docs/theorems.md) · [Interactive unit graph](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
+[Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Paper-to-proof concordance](docs/formalization.md) · [Theorem index](docs/theorems.md) · [Interactive unit circle](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
 ## Explore
 
@@ -15,11 +15,11 @@ cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
 | When does a two-by-two matrix have a nonzero null vector? | [Determinants](Tripod/Algebra/Determinants.lean) |
 | Can a 2×2 matrix have three eigenvalues? | [Spectral reduction](Tripod/Algebra/SpectralReduction.lean) |
 | Which derivatives agree at a shared face? | [Orthants](Tripod/Analysis/Chambers.lean) and [Jacobians](Tripod/Analysis/Jacobians.lean) |
-| Where does the exponential of the negative unit land? | [Series](Tripod/Analysis/Series.lean) |
-| What takes the place of the unit circle? | [Unit graph and routes](Tripod/Geometry/README.md) |
+| Which ray contains the ordered exponential of the second unit? | [Series](Tripod/Analysis/Series.lean) |
+| Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
 
-The [single preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.
+The [preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.
 Use the [notation guide](Tripod/README.md) to translate formulas into Lean.
 For instance, `kernel_criterion` recognizes a nonzero null vector by taking an
 ordinary determinant of radii. The example `inverse_paradox` shows why this
@@ -37,7 +37,7 @@ make verify
 
 The first command requests the Mathlib modules imported here and their dependencies.
 The second builds the Lean sources, checks worked examples, and verifies the
-axiom report. It also checks declaration names and proof counts in the paper. [Checks](checks/README.md) explains what is covered.
+axiom report and paper-to-proof concordance. [Checks](checks/README.md) explains what is covered.
 With TeX Live installed, run `make paper` to rebuild the PDF and its source archive.
 
 ## Layout
@@ -45,6 +45,14 @@ With TeX Live installed, run `make paper` to rebuild the PDF and its source arch
 - [Tripod/](Tripod/README.md) contains the mathematical definitions and proofs.
 - [paper/](paper/README.md) contains the LaTeX preprint.
 - [demos/](demos/README.md) contains interactive local visualizations.
-- [docs/](docs/theorems.md) indexes theorem names and exact source lines.
+- [docs/](docs/formalization.md) connects sections of the paper to Lean source lines.
 - [checks/](checks/README.md) contains examples and dependency checks.
 - [scripts/](scripts/) contains the index and audit tools.
+
+## Terminology
+
+The popular names [pleccative numbers](https://knowyourmeme.com/memes/pleccative-numbers)
+and [pord](https://knowyourmeme.com/memes/pord) motivated this project.
+The paper uses *metric tripod* for the space and *three-sign arithmetic*
+for the chosen operations. The mathematical background and related work are
+given in the introduction.
