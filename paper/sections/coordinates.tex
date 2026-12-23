@@ -20,6 +20,33 @@ No continuity, inverse or identity in $B$ enters the proof.
 \paragraph{Homogeneous functions.} Let $f:\T\to\T$. If $f(a\g x)=a\g f(x)$, taking $x=\mathbf1$ gives $f(a)=a\g f(\mathbf1)$. Conversely this formula implies homogeneity by associativity. Distributivity gives additivity, and $d(f(x),f(y))=\rho(f(\mathbf1))d(x,y)$ gives continuity. The codomain here has the same nonassociative addition.
 \lean{homogeneous_maps, homogeneous_additive, homogeneous_cont, similarity}%
 
+\subsection{Rigidity of additive maps}\label{sec:additive}
+Define conjugation by $\bar o=o$ and $\overline{[i,r]}=[-i,r]$. It preserves addition and multiplication, since it permutes the labels and is induced by a group automorphism of $C$.
+
+\begin{thm}[Additive maps of the tripod]\label{thm:additive}
+A function $f:\T\to\T$ preserves addition if and only if, with $p=f(\mathbf1)$, it has one of the forms
+\[
+ f(x)=p\g x\qquad\text{or}\qquad f(x)=p\g\bar x .
+\]
+Every such map satisfies $d(f(x),f(y))=\rho(p)d(x,y)$. If $p\ne o$, the map is bijective. In particular the additive maps fixing $\mathbf1$ are precisely the identity and conjugation.
+\end{thm}
+\begin{proof}
+Distributivity proves sufficiency. Suppose that $f$ preserves addition. Then $f(o)=f(o)\m f(o)$, so $f(o)=o$ by taking radii.
+
+We first show that $x\preceq y$ implies $f(x)\preceq f(y)$. Assume $x\ne y$. By the translation formulas the two elements $u,v$ of $x\subt y$ satisfy $u\m v=o$. Their images belong to $f(x)\subt f(y)$. If the images are distinct, Theorem~\ref{thm:translation} gives the desired order relation. If they agree, then $f(u)\m f(u)=o$, hence $f(u)=o$ and $f(x)=f(y)$.
+\lean{AdditiveP, radius_double, double_eq_zero, additive_origin, inward_pair, additive_before}%
+
+It follows that $g_i(r)=\rho(f([i,r]))$ is nondecreasing on $[0,\infty)$. Any two points on one ray are comparable, so their images lie on a common closed ray. Thus $g_i(a+b)=g_i(a)+g_i(b)$. For $m=\lfloor nr\rfloor$ with $n\ge1$,
+\[
+ m g_i(1)\le n g_i(r)\le (m+1)g_i(1).
+\]
+Dividing by $n$ and passing to the limit gives $g_i(r)=g_i(1)r$. For distinct labels $i,j$, the images of $U_i$ and $U_j$ cancel and hence have equal radii. Therefore $g_i(1)=\rho(p)$ for every $i$. Given $x,y$, choose $z\in y\subt x$. Applying Theorem~\ref{thm:translation} to $z$ and $f(z)$ proves the distance formula.
+\lean{before_radius, before_radius_add, branch_before, branch_add, rayProfile, profile_mono, profile_add, profile_nat_mul, profile_linear, cancel_radius, profile_unit, additive_radius, additive_similarity, additive_continuous}%
+
+If $p=o$ the map is zero. Otherwise the three unit images have distinct labels, since they are nonzero and cancel in pairs. Each open ray thus goes to one open ray, and all positive radii occur there. Every permutation of $C$ has the form $i\mapsto j+i$ or $i\mapsto j-i$, with $j$ the image of $0$. This proves necessity and bijectivity in the nonzero case.
+\end{proof}
+\lean{additive_trivial, additive_nonzero, comparable_label, additive_direction, additive_sign_injective, sign_permutation, additive_on_ray, additive_classification, additive_surjective, additive_bijective, additive_unital}%
+
 \subsection{The product metric}\label{sec:coordinates}
 For an index set $I$ let $V_I$ be the functions $I\to\T$. Define $(x\m y)_i=x_i\m y_i$ and $(a\g x)_i=a\g x_i$. These operations also apply to functions with an infinite domain. The zero function is neutral. The scalar action has a unit, respects scalar products and distributes in both slots. If $I$ is nonempty, constant functions with values $U_0,U_1,U_2$ witness nonassociativity. Thus $V_I$ with these operations cannot be a vector space in the usual sense.
 \lean{sumV, act, vector_unit, vector_assoc, vector_distrib, scalar_distrib, vector_failure}%
@@ -42,12 +69,12 @@ Taking square roots proves the triangle inequality. Scalar multiplication scales
 \lean{D_zero, D_symm, D_nonneg, D_triangle, D_scale, D_length, length_scale, norm_triangle}%
 
 \subsection{Ordered products of coordinates}
-Following \cite[Definition~3.4]{dot}, let $\overline{[i,a]}=[-i,a]$ and $\bar o=o$. For a list $L$ of indices define
+For a list $L$ of indices define the ordered sum and conjugate product \cite[Definition~3.4]{dot} by
 \[
  S_{[]}(f)=o,\qquad S_{i::L}(f)=f(i)\m S_L(f),\qquad
  H_L(x,y)=S_L(i\mapsto\overline{x_i}\g y_i).
 \]
-For instance three terms are added as $a\m(b\m c)$. Conjugation reverses the sign index and preserves equality of signs and magnitudes. It therefore preserves sums and products. Induction on $L$ gives
+For instance three terms are added as $a\m(b\m c)$. Induction on $L$ gives
 \[
  \overline{H_L(x,y)}=H_L(y,x),\qquad H_L(x,a\g y)=a\g H_L(x,y).
 \]

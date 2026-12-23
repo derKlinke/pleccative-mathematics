@@ -249,6 +249,37 @@ import Tripod
 #print axioms Tripod.spectrum_size
 #print axioms Tripod.spectrum_all_sizes
 
+-- Tripod/Analysis/Additive.lean
+#print axioms Tripod.radius_double
+#print axioms Tripod.double_eq_zero
+#print axioms Tripod.additive_origin
+#print axioms Tripod.inward_pair
+#print axioms Tripod.additive_before
+#print axioms Tripod.before_radius
+#print axioms Tripod.before_radius_add
+#print axioms Tripod.branch_before
+#print axioms Tripod.branch_add
+#print axioms Tripod.profile_mono
+#print axioms Tripod.profile_add
+#print axioms Tripod.profile_nat_mul
+#print axioms Tripod.profile_linear
+#print axioms Tripod.cancel_radius
+#print axioms Tripod.profile_unit
+#print axioms Tripod.additive_radius
+#print axioms Tripod.additive_similarity
+#print axioms Tripod.additive_continuous
+#print axioms Tripod.additive_trivial
+#print axioms Tripod.additive_nonzero
+#print axioms Tripod.comparable_label
+#print axioms Tripod.additive_direction
+#print axioms Tripod.additive_sign_injective
+#print axioms Tripod.sign_permutation
+#print axioms Tripod.additive_on_ray
+#print axioms Tripod.additive_classification
+#print axioms Tripod.additive_surjective
+#print axioms Tripod.additive_bijective
+#print axioms Tripod.additive_unital
+
 -- Tripod/Analysis/CantorZeros.lean
 #print axioms Tripod.expand_zero
 #print axioms Tripod.expand_one

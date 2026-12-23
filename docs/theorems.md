@@ -1,6 +1,6 @@
 # Theorem index
 
-These 692 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 721 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -62,6 +62,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 15 named proofs
 
 [`row_solve`](../Tripod/Algebra/SpectrumExistence.lean#L12) · [`triangular_spectrum`](../Tripod/Algebra/SpectrumExistence.lean#L21) · [`gap_labels`](../Tripod/Algebra/SpectrumExistence.lean#L44) · [`match_gap`](../Tripod/Algebra/SpectrumExistence.lean#L60) · [`gap_sufficient`](../Tripod/Algebra/SpectrumExistence.lean#L67) · [`gap_criterion`](../Tripod/Algebra/SpectrumExistence.lean#L102) · [`upper_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L117) · [`lower_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L142) · [`mixed_quadratic`](../Tripod/Algebra/SpectrumExistence.lean#L156) · [`upper_exists`](../Tripod/Algebra/SpectrumExistence.lean#L167) · [`lower_exists`](../Tripod/Algebra/SpectrumExistence.lean#L183) · [`mixed_exists`](../Tripod/Algebra/SpectrumExistence.lean#L206) · [`spectrum_nonempty`](../Tripod/Algebra/SpectrumExistence.lean#L230) · [`spectrum_size`](../Tripod/Algebra/SpectrumExistence.lean#L242) · [`spectrum_all_sizes`](../Tripod/Algebra/SpectrumExistence.lean#L246)
+
+## Tripod.Analysis.Additive
+
+29 named proofs
+
+[`radius_double`](../Tripod/Analysis/Additive.lean#L16) · [`double_eq_zero`](../Tripod/Analysis/Additive.lean#L19) · [`additive_origin`](../Tripod/Analysis/Additive.lean#L24) · [`inward_pair`](../Tripod/Analysis/Additive.lean#L31) · [`additive_before`](../Tripod/Analysis/Additive.lean#L52) · [`before_radius`](../Tripod/Analysis/Additive.lean#L68) · [`before_radius_add`](../Tripod/Analysis/Additive.lean#L71) · [`branch_before`](../Tripod/Analysis/Additive.lean#L75) · [`branch_add`](../Tripod/Analysis/Additive.lean#L81) · [`profile_mono`](../Tripod/Analysis/Additive.lean#L92) · [`profile_add`](../Tripod/Analysis/Additive.lean#L95) · [`profile_nat_mul`](../Tripod/Analysis/Additive.lean#L104) · [`profile_linear`](../Tripod/Analysis/Additive.lean#L113) · [`cancel_radius`](../Tripod/Analysis/Additive.lean#L142) · [`profile_unit`](../Tripod/Analysis/Additive.lean#L146) · [`additive_radius`](../Tripod/Analysis/Additive.lean#L152) · [`additive_similarity`](../Tripod/Analysis/Additive.lean#L158) · [`additive_continuous`](../Tripod/Analysis/Additive.lean#L165) · [`additive_trivial`](../Tripod/Analysis/Additive.lean#L170) · [`additive_nonzero`](../Tripod/Analysis/Additive.lean#L173) · [`comparable_label`](../Tripod/Analysis/Additive.lean#L177) · [`additive_direction`](../Tripod/Analysis/Additive.lean#L182) · [`additive_sign_injective`](../Tripod/Analysis/Additive.lean#L191) · [`sign_permutation`](../Tripod/Analysis/Additive.lean#L205) · [`additive_on_ray`](../Tripod/Analysis/Additive.lean#L222) · [`additive_classification`](../Tripod/Analysis/Additive.lean#L230) · [`additive_surjective`](../Tripod/Analysis/Additive.lean#L251) · [`additive_bijective`](../Tripod/Analysis/Additive.lean#L258) · [`additive_unital`](../Tripod/Analysis/Additive.lean#L266)
 
 ## Tripod.Analysis.CantorZeros
 

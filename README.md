@@ -15,6 +15,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Question | Start here |
 | --- | --- |
 | When does subtraction have two answers? | [Scalar arithmetic](Tripod/Algebra/Scalar.lean) |
+| Which self-maps preserve addition? | [Rigidity of additive maps](Tripod/Analysis/Additive.lean) |
 | Can a matrix fail to be linear? | [Coordinate algebra](Tripod/Algebra/Coordinates.lean) |
 | When does a two-by-two matrix have a nonzero null vector? | [Determinants](Tripod/Algebra/Determinants.lean) |
 | How many eigenvalues can a 2×2 matrix have? | [One, two or three](Tripod/Algebra/SpectrumExistence.lean) |

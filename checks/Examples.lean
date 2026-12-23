@@ -190,3 +190,14 @@ example {t : ℝ} (ht : t ∈ Set.Ioo (0:ℝ) 1) (he : 2*t + Real.exp (-t) = 2) 
     t ∈ unitZeros 2 := by
   rw [unitZeros_symmetry]
   exact ⟨ht, switch_zero ht he⟩
+
+example : AdditiveP starP := star_sum
+
+example {f : Point → Point} (h : AdditiveP f) (hu : f unit = unit) :
+    f = id ∨ f = starP := additive_unital h hu
+
+example {f : Point → Point} (h : AdditiveP f) : Continuous f :=
+  additive_continuous h
+
+example {f : Point → Point} (h : AdditiveP f) (hu : f unit ≠ O) :
+    Function.Bijective f := additive_bijective h hu

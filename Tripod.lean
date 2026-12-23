@@ -10,6 +10,7 @@ public import Tripod.Algebra.SpectralGaps
 public import Tripod.Algebra.SpectralReduction
 public import Tripod.Algebra.SpectrumBound
 public import Tripod.Algebra.SpectrumExistence
+public import Tripod.Analysis.Additive
 public import Tripod.Analysis.CantorZeros
 public import Tripod.Analysis.Chambers
 public import Tripod.Analysis.Decode

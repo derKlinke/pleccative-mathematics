@@ -7,6 +7,9 @@
    [Unit exponential](UnitExponential.lean) computes the two nonidentity
    unit values exactly and proves the numerical bounds.
 3. [Functions](Functions.lean) proves continuity estimates and studies homogeneous maps.
+   [Additive maps](Additive.lean) proves that every additive self-map is a
+   scalar multiplication, possibly composed with conjugation. Additivity
+   alone implies continuity.
 4. [Junction](Junction.lean) treats **real** amplitudes carried by the branches,
    including a Kirchhoff condition and an energy-preserving scattering map.
 5. [Chambers](Chambers.lean) defines the derivative within a closed orthant.
