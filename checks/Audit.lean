@@ -397,6 +397,15 @@ import Tripod
 #print axioms Tripod.zero_bijection
 #print axioms Tripod.zero_cardinality
 
+-- Tripod/Analysis/ExtremalWords.lean
+#print axioms Tripod.extremal_prefix
+#print axioms Tripod.state_succ
+#print axioms Tripod.extremal_admissible
+#print axioms Tripod.state_sign
+#print axioms Tripod.extremal_sign
+#print axioms Tripod.prefix_minimum
+#print axioms Tripod.prefix_maximum
+
 -- Tripod/Analysis/Functions.lean
 #print axioms Tripod.homogeneous_maps
 #print axioms Tripod.homogeneous_cont
@@ -621,6 +630,18 @@ import Tripod
 #print axioms Tripod.right_equation
 #print axioms Tripod.switch_equation
 #print axioms Tripod.switch_zero
+
+-- Tripod/Analysis/ZeroGaps.lean
+#print axioms Tripod.fork_admissible
+#print axioms Tripod.fork_false
+#print axioms Tripod.fork_prefix
+#print axioms Tripod.switch_split
+#print axioms Tripod.fork_bounds
+#print axioms Tripod.zoom_one
+#print axioms Tripod.zoom_two
+#print axioms Tripod.zoom_three
+#print axioms Tripod.switch_prefix_one
+#print axioms Tripod.zero_gap
 
 -- Tripod/Analysis/ZeroOrder.lean
 #print axioms Tripod.firstCodeDifference

@@ -18,6 +18,7 @@ public import Tripod.Analysis.Additive
 public import Tripod.Analysis.CantorZeros
 public import Tripod.Analysis.Chambers
 public import Tripod.Analysis.Decode
+public import Tripod.Analysis.ExtremalWords
 public import Tripod.Analysis.Functions
 public import Tripod.Analysis.Gradients
 public import Tripod.Analysis.Itineraries
@@ -31,6 +32,7 @@ public import Tripod.Analysis.UnitExponential
 public import Tripod.Analysis.ZeroBounds
 public import Tripod.Analysis.ZeroDimension
 public import Tripod.Analysis.ZeroEquations
+public import Tripod.Analysis.ZeroGaps
 public import Tripod.Analysis.ZeroOrder
 public import Tripod.Analysis.ZeroSet
 public import Tripod.Geometry.Circle

@@ -32,3 +32,4 @@
 - [Order](ZeroOrder.lean) identifies the extreme zero radii by the first differing Taylor sign. Their codes are repetitions of `001` and `010`.
 - [Equations](ZeroEquations.lean) expresses the two endpoints using the same cubic root of unity as the unit evaluation. The itinerary consisting entirely of switches leads to `2t + exp(-t) = 2`.
 - [Bounds](ZeroBounds.lean) certifies the three numerical enclosures using rational arithmetic and a Taylor remainder.
+- [Extremal words](ExtremalWords.lean) constructs the left and right endpoints for any admissible prefix. [Zero gaps](ZeroGaps.lean) proves the bounds behind the three magnifications in the paper.

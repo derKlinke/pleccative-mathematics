@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **812 named theorems**. The paper points to 828 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **829 named theorems**. The paper points to 851 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -24,6 +24,7 @@ The library has **812 named theorems**. The paper points to 828 distinct declara
 | [Analysis.CantorZeros](../Tripod/Analysis/CantorZeros.lean) | 11 |
 | [Analysis.Chambers](../Tripod/Analysis/Chambers.lean) | 22 |
 | [Analysis.Decode](../Tripod/Analysis/Decode.lean) | 11 |
+| [Analysis.ExtremalWords](../Tripod/Analysis/ExtremalWords.lean) | 7 |
 | [Analysis.Functions](../Tripod/Analysis/Functions.lean) | 12 |
 | [Analysis.Gradients](../Tripod/Analysis/Gradients.lean) | 13 |
 | [Analysis.Itineraries](../Tripod/Analysis/Itineraries.lean) | 23 |
@@ -37,6 +38,7 @@ The library has **812 named theorems**. The paper points to 828 distinct declara
 | [Analysis.ZeroBounds](../Tripod/Analysis/ZeroBounds.lean) | 6 |
 | [Analysis.ZeroDimension](../Tripod/Analysis/ZeroDimension.lean) | 7 |
 | [Analysis.ZeroEquations](../Tripod/Analysis/ZeroEquations.lean) | 12 |
+| [Analysis.ZeroGaps](../Tripod/Analysis/ZeroGaps.lean) | 10 |
 | [Analysis.ZeroOrder](../Tripod/Analysis/ZeroOrder.lean) | 13 |
 | [Analysis.ZeroSet](../Tripod/Analysis/ZeroSet.lean) | 16 |
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
@@ -179,6 +181,8 @@ The library has **812 named theorems**. The paper points to 828 distinct declara
 - [Line 119](../paper/sections/zeros.tex#L119) · [`firstCodeDifference`](../Tripod/Analysis/ZeroOrder.lean#L13), [`firstSign_opposite`](../Tripod/Analysis/ZeroOrder.lean#L17), [`codeValue_order`](../Tripod/Analysis/ZeroOrder.lean#L22), [`codeRoot_order`](../Tripod/Analysis/ZeroOrder.lean#L38), [`leftCode`](../Tripod/Analysis/ZeroOrder.lean#L49), [`rightCode`](../Tripod/Analysis/ZeroOrder.lean#L52), [`left_admissible`](../Tripod/Analysis/ZeroOrder.lean#L54), [`right_admissible`](../Tripod/Analysis/ZeroOrder.lean#L60), [`left_sign`](../Tripod/Analysis/ZeroOrder.lean#L66), [`right_sign`](../Tripod/Analysis/ZeroOrder.lean#L73), [`difference_after_switch`](../Tripod/Analysis/ZeroOrder.lean#L81), [`leftCode_le`](../Tripod/Analysis/ZeroOrder.lean#L92), [`le_rightCode`](../Tripod/Analysis/ZeroOrder.lean#L102), [`first_zero`](../Tripod/Analysis/ZeroOrder.lean#L112), [`last_unit_zero`](../Tripod/Analysis/ZeroOrder.lean#L117)
 - [Line 127](../paper/sections/zeros.tex#L127) · [`cubicFilter`](../Tripod/Analysis/UnitExponential.lean#L114), [`filterTerm`](../Tripod/Analysis/UnitExponential.lean#L117), [`cubicFilter_sum`](../Tripod/Analysis/UnitExponential.lean#L120), [`switchCode`](../Tripod/Analysis/ZeroEquations.lean#L12), [`switch_admissible`](../Tripod/Analysis/ZeroEquations.lean#L14), [`switch_sign`](../Tripod/Analysis/ZeroEquations.lean#L16), [`switch_value`](../Tripod/Analysis/ZeroEquations.lean#L21), [`left_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L33), [`right_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L40), [`filter_prefix`](../Tripod/Analysis/ZeroEquations.lean#L45), [`left_value`](../Tripod/Analysis/ZeroEquations.lean#L52), [`right_value`](../Tripod/Analysis/ZeroEquations.lean#L58), [`left_equation`](../Tripod/Analysis/ZeroEquations.lean#L70), [`right_equation`](../Tripod/Analysis/ZeroEquations.lean#L80), [`switch_equation`](../Tripod/Analysis/ZeroEquations.lean#L90), [`switch_zero`](../Tripod/Analysis/ZeroEquations.lean#L100)
 - [Line 135](../paper/sections/zeros.tex#L135) · [`codePolynomial`](../Tripod/Analysis/ZeroBounds.lean#L11), [`polynomial_error`](../Tripod/Analysis/ZeroBounds.lean#L14), [`bracket_root`](../Tripod/Analysis/ZeroBounds.lean#L20), [`first_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L34), [`switch_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L39), [`last_zero_bounds`](../Tripod/Analysis/ZeroBounds.lean#L44), [`zero_interval`](../Tripod/Analysis/ZeroBounds.lean#L49)
+- [Line 148](../paper/sections/zeros.tex#L148) · [`chooseDigit`](../Tripod/Analysis/ExtremalWords.lean#L13), [`wordState`](../Tripod/Analysis/ExtremalWords.lean#L16), [`extremalWord`](../Tripod/Analysis/ExtremalWords.lean#L23), [`prefixZeros`](../Tripod/Analysis/ExtremalWords.lean#L27), [`extremal_prefix`](../Tripod/Analysis/ExtremalWords.lean#L32), [`state_succ`](../Tripod/Analysis/ExtremalWords.lean#L37), [`extremal_admissible`](../Tripod/Analysis/ExtremalWords.lean#L42), [`state_sign`](../Tripod/Analysis/ExtremalWords.lean#L55), [`extremal_sign`](../Tripod/Analysis/ExtremalWords.lean#L63), [`prefix_minimum`](../Tripod/Analysis/ExtremalWords.lean#L75), [`prefix_maximum`](../Tripod/Analysis/ExtremalWords.lean#L85)
+- [Line 149](../paper/sections/zeros.tex#L149) · [`forkCode`](../Tripod/Analysis/ZeroGaps.lean#L13), [`fork_admissible`](../Tripod/Analysis/ZeroGaps.lean#L15), [`fork_false`](../Tripod/Analysis/ZeroGaps.lean#L22), [`fork_prefix`](../Tripod/Analysis/ZeroGaps.lean#L25), [`switch_split`](../Tripod/Analysis/ZeroGaps.lean#L37), [`forkEnd`](../Tripod/Analysis/ZeroGaps.lean#L48), [`fork_bounds`](../Tripod/Analysis/ZeroGaps.lean#L51), [`zoom_one`](../Tripod/Analysis/ZeroGaps.lean#L56), [`zoom_two`](../Tripod/Analysis/ZeroGaps.lean#L64), [`zoom_three`](../Tripod/Analysis/ZeroGaps.lean#L72), [`switch_prefix_one`](../Tripod/Analysis/ZeroGaps.lean#L81), [`zero_gap`](../Tripod/Analysis/ZeroGaps.lean#L95)
 
 ## 9. The unit circle and trigonometric coordinates
 

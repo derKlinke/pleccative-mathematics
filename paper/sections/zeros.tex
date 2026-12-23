@@ -133,3 +133,49 @@ For the enclosures let $H$ be the Taylor polynomial of $G_c$ through degree $13$
 The error estimate \eqref{eq:small-tail} and monotonicity give the stated intervals.
 \end{proof}
 \lean{codePolynomial, polynomial_error, bracket_root, first_zero_bounds, switch_zero_bounds, last_zero_bounds, zero_interval}%
+
+\subsection{Locating the gaps}
+For an admissible finite prefix $w$ let $Z_w$ be the set of zeros whose itineraries start with $w$. Let $I_w$ be the smallest closed interval containing $Z_w$.
+\begin{cor}[Extremes of a prefix]\label{cor:prefix}
+The endpoints of $I_w$ can be computed by completing $w$ one bit at a time. At a forced position take zero. At every free position $k$ choose the bit giving $\sigma_{k+1}=1$ for the left endpoint, or $\sigma_{k+1}=-1$ for the right endpoint. In particular,
+\[
+ Z\cap[0.768374256,\ 0.785393117]=\varnothing .
+\]
+\end{cor}
+\begin{proof}
+The two rules give admissible infinite words. At the first difference from any other completion the chosen bit has the required extremal sign, so the comparison in Proposition~\ref{prop:outer} proves the endpoint assertion. Figure~\ref{fig:zero-gaps} shows the first three splits along the all-switch itinerary. For $w=0$ every completion begins with $00$ or $01$. The same rational polynomial bounds as in Proposition~\ref{prop:outer} give $\max Z_{00}<0.768374256$ and $\min Z_{01}>0.785393117$.
+\end{proof}
+\lean{chooseDigit, wordState, extremalWord, prefixZeros, extremal_prefix, state_succ, extremal_admissible, state_sign, extremal_sign, prefix_minimum, prefix_maximum}%
+\lean{forkCode, fork_admissible, fork_false, fork_prefix, switch_split, forkEnd, fork_bounds, zoom_one, zoom_two, zoom_three, switch_prefix_one, zero_gap}%
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=11.7cm,y=1.44cm,font=\small]
+\fill[sea!7] (0,2)--(.140779,2)--(1,1)--(0,1)--cycle;
+\fill[sea!7] (.870006,1)--(1,1)--(1,0)--(0,0)--cycle;
+\foreach \a/\b/\y in {0/.140779/2,.870006/1/1}{
+  \draw[sea!52,dashed] (\a,\y)--(0,\y-1);
+  \draw[sea!52,dashed] (\b,\y)--(1,\y-1);
+}
+\foreach \y/\s/\l/\r/\u/\v/\a/\b/\c in {
+  2/0/00/01/0.768374256/0.785393117/0.140779/0.977241/0.124304,
+  1/00/001/000/0.765549158/0.768001909/0.013697/0.870006/0.882971,
+  0/000/0000/0001/0.768042649/0.768370321/0.109413/0.989432/0.099739}{
+  \node[anchor=east,ink,xshift=-8pt] at (0,\y) {$I_{\s}$};
+  \draw[ink!45,thin] (0,\y)--(1,\y);
+  \node[anchor=south west,inner sep=2pt,yshift=2pt] at (0,\y) {$I_{\l}$};
+  \node[anchor=south east,inner sep=2pt,yshift=2pt] at (1,\y) {$I_{\r}$};
+  \ifnum\y=1
+    \fill[ink] (0,\y-.044) rectangle (\a,\y+.044);
+    \fill[sea] (\b,\y-.044) rectangle (1,\y+.044);
+  \else
+    \fill[sea] (0,\y-.044) rectangle (\a,\y+.044);
+    \fill[ink] (\b,\y-.044) rectangle (1,\y+.044);
+  \fi
+  \node[fill=white,inner xsep=5pt,inner ysep=2pt] at (.5,\y) {$[\u,\,\v]$};
+  \draw[white,line width=3pt] (\c,\y-.113)--(\c,\y+.113);
+  \draw[red,line width=1.4pt] (\c,\y-.113)--(\c,\y+.113);
+}
+\end{tikzpicture}
+\caption{Successive magnifications around $\tau(\overline{0})$ (vertical mark). Each row rescales the interval at its left to the full width. The bars show the spans of the two possible continuations. The shaded region identifies the interval expanded in the next row. Each displayed closed interval lies inside the corresponding gap.}\label{fig:zero-gaps}
+\end{figure}

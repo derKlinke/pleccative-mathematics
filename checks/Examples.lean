@@ -236,3 +236,9 @@ example : Nat.card CircleIso = 2 * (3 * 2) ^ 2 := circle_symmetry_count
 
 example (e : ℝ → CircleIso) (h : ∀ x, Continuous fun t => (e t).val x) :
     e Real.pi = e 0 := circle_isometric_family e h _ _
+
+-- A uniform gap on both nonidentity rays.
+example (t : ℝ) (ht : t ∈ Set.Icc (0.768374256:ℝ) 0.785393117) : t ∉ unitZeros 2 := by
+  rw [unitZeros_symmetry]
+  intro h
+  exact (zero_gap h).elim (not_lt_of_ge ht.1) (not_lt_of_ge ht.2)

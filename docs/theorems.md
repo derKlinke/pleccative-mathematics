@@ -1,6 +1,6 @@
 # Theorem index
 
-These 812 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 829 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -111,6 +111,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`zero_radius_bound`](../Tripod/Analysis/Decode.lean#L14) · [`zero_next_small`](../Tripod/Analysis/Decode.lean#L21) · [`zero_off_ray`](../Tripod/Analysis/Decode.lean#L28) · [`zero_no_tie`](../Tripod/Analysis/Decode.lean#L42) · [`zero_recursion`](../Tripod/Analysis/Decode.lean#L57) · [`decoded_admissible`](../Tripod/Analysis/Decode.lean#L75) · [`radius_difference`](../Tripod/Analysis/Decode.lean#L94) · [`decode_zero`](../Tripod/Analysis/Decode.lean#L103) · [`unitZeros_image`](../Tripod/Analysis/Decode.lean#L118) · [`zero_bijection`](../Tripod/Analysis/Decode.lean#L125) · [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
 
+## Tripod.Analysis.ExtremalWords
+
+7 named proofs
+
+[`extremal_prefix`](../Tripod/Analysis/ExtremalWords.lean#L32) · [`state_succ`](../Tripod/Analysis/ExtremalWords.lean#L37) · [`extremal_admissible`](../Tripod/Analysis/ExtremalWords.lean#L42) · [`state_sign`](../Tripod/Analysis/ExtremalWords.lean#L55) · [`extremal_sign`](../Tripod/Analysis/ExtremalWords.lean#L63) · [`prefix_minimum`](../Tripod/Analysis/ExtremalWords.lean#L75) · [`prefix_maximum`](../Tripod/Analysis/ExtremalWords.lean#L85)
+
 ## Tripod.Analysis.Functions
 
 12 named proofs
@@ -188,6 +194,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 12 named proofs
 
 [`switch_admissible`](../Tripod/Analysis/ZeroEquations.lean#L14) · [`switch_sign`](../Tripod/Analysis/ZeroEquations.lean#L16) · [`switch_value`](../Tripod/Analysis/ZeroEquations.lean#L21) · [`left_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L33) · [`right_filter_term`](../Tripod/Analysis/ZeroEquations.lean#L40) · [`filter_prefix`](../Tripod/Analysis/ZeroEquations.lean#L45) · [`left_value`](../Tripod/Analysis/ZeroEquations.lean#L52) · [`right_value`](../Tripod/Analysis/ZeroEquations.lean#L58) · [`left_equation`](../Tripod/Analysis/ZeroEquations.lean#L70) · [`right_equation`](../Tripod/Analysis/ZeroEquations.lean#L80) · [`switch_equation`](../Tripod/Analysis/ZeroEquations.lean#L90) · [`switch_zero`](../Tripod/Analysis/ZeroEquations.lean#L100)
+
+## Tripod.Analysis.ZeroGaps
+
+10 named proofs
+
+[`fork_admissible`](../Tripod/Analysis/ZeroGaps.lean#L15) · [`fork_false`](../Tripod/Analysis/ZeroGaps.lean#L22) · [`fork_prefix`](../Tripod/Analysis/ZeroGaps.lean#L25) · [`switch_split`](../Tripod/Analysis/ZeroGaps.lean#L37) · [`fork_bounds`](../Tripod/Analysis/ZeroGaps.lean#L51) · [`zoom_one`](../Tripod/Analysis/ZeroGaps.lean#L56) · [`zoom_two`](../Tripod/Analysis/ZeroGaps.lean#L64) · [`zoom_three`](../Tripod/Analysis/ZeroGaps.lean#L72) · [`switch_prefix_one`](../Tripod/Analysis/ZeroGaps.lean#L81) · [`zero_gap`](../Tripod/Analysis/ZeroGaps.lean#L95)
 
 ## Tripod.Analysis.ZeroOrder
 
