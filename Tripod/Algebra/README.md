@@ -4,6 +4,11 @@
 metric, the complete subtraction relation, and the multiplicative group of
 nonzero points. The formula for all roots uses multiplication modulo three.
 
+[Distributive products](DistributiveProducts.lean) gives three axioms for
+the arithmetic and proves uniqueness in `scalar_characterization`. Even
+without the unit axiom, `biadditive_classification` describes all products
+that distribute over addition on both sides.
+
 [Coordinates](Coordinates.lean) lifts operations to tuples, fixes an evaluation
 order for reductions, and gives small counterexamples. Read `collapse` for
 a short obstruction to representing addition by an associative operation.

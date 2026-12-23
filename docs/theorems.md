@@ -1,6 +1,6 @@
 # Theorem index
 
-These 838 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 853 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -26,6 +26,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 34 named proofs
 
 [`mult₂_apply`](../Tripod/Algebra/Determinants.lean#L20) · [`sum_zero_radii`](../Tripod/Algebra/Determinants.lean#L27) · [`detR_formula`](../Tripod/Algebra/Determinants.lean#L39) · [`detR_products`](../Tripod/Algebra/Determinants.lean#L44) · [`detRel_zero`](../Tripod/Algebra/Determinants.lean#L47) · [`detRel_size`](../Tripod/Algebra/Determinants.lean#L50) · [`detRel_radius`](../Tripod/Algebra/Determinants.lean#L53) · [`detRel_bound`](../Tripod/Algebra/Determinants.lean#L56) · [`detRel_identity`](../Tripod/Algebra/Determinants.lean#L61) · [`detR_identity`](../Tripod/Algebra/Determinants.lean#L64) · [`diff_scale`](../Tripod/Algebra/Determinants.lean#L67) · [`detRel_scale`](../Tripod/Algebra/Determinants.lean#L86) · [`detR_scale`](../Tripod/Algebra/Determinants.lean#L91) · [`detR_swap`](../Tripod/Algebra/Determinants.lean#L95) · [`avoid_two`](../Tripod/Algebra/Determinants.lean#L99) · [`balanced_row`](../Tripod/Algebra/Determinants.lean#L102) · [`scale_witness`](../Tripod/Algebra/Determinants.lean#L110) · [`radial_balance_iff`](../Tripod/Algebra/Determinants.lean#L124) · [`kernel_criterion`](../Tripod/Algebra/Determinants.lean#L147) · [`detRel_implies_null`](../Tripod/Algebra/Determinants.lean#L166) · [`paradox_null`](../Tripod/Algebra/Determinants.lean#L176) · [`paradox_det`](../Tripod/Algebra/Determinants.lean#L179) · [`mm_right_scale`](../Tripod/Algebra/Determinants.lean#L182) · [`mm_left_scale`](../Tripod/Algebra/Determinants.lean#L187) · [`opposite_units`](../Tripod/Algebra/Determinants.lean#L191) · [`diagonal_two`](../Tripod/Algebra/Determinants.lean#L197) · [`inverse_paradox`](../Tripod/Algebra/Determinants.lean#L200) · [`no_kernel_determinant`](../Tripod/Algebra/Determinants.lean#L213) · [`no_relational_multiplicativity`](../Tripod/Algebra/Determinants.lean#L220) · [`null_vector_explicit`](../Tripod/Algebra/Determinants.lean#L236) · [`no_native_determinant`](../Tripod/Algebra/Determinants.lean#L244) · [`shear_regular`](../Tripod/Algebra/Determinants.lean#L253) · [`shear_surjective`](../Tripod/Algebra/Determinants.lean#L256) · [`shear_not_injective`](../Tripod/Algebra/Determinants.lean#L267)
+
+## Tripod.Algebra.DistributiveProducts
+
+15 named proofs
+
+[`times_biadditive`](../Tripod/Algebra/DistributiveProducts.lean#L19) · [`times_unital`](../Tripod/Algebra/DistributiveProducts.lean#L22) · [`square_reflection`](../Tripod/Algebra/DistributiveProducts.lean#L24) · [`product_unique`](../Tripod/Algebra/DistributiveProducts.lean#L37) · [`product_axioms`](../Tripod/Algebra/DistributiveProducts.lean#L52) · [`twist_unit`](../Tripod/Algebra/DistributiveProducts.lean#L58) · [`twist_twice`](../Tripod/Algebra/DistributiveProducts.lean#L61) · [`twist_additive`](../Tripod/Algebra/DistributiveProducts.lean#L64) · [`additive_twist`](../Tripod/Algebra/DistributiveProducts.lean#L69) · [`biadditive_zero`](../Tripod/Algebra/DistributiveProducts.lean#L75) · [`biadditive_normalization`](../Tripod/Algebra/DistributiveProducts.lean#L79) · [`biadditive_classification`](../Tripod/Algebra/DistributiveProducts.lean#L90) · [`covered_by_pair`](../Tripod/Algebra/DistributiveProducts.lean#L126) · [`addition_axiom`](../Tripod/Algebra/DistributiveProducts.lean#L135) · [`scalar_characterization`](../Tripod/Algebra/DistributiveProducts.lean#L151)
 
 ## Tripod.Algebra.Eigenvalues
 

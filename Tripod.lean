@@ -4,6 +4,7 @@ public import Tripod.Algebra.AdditiveDeterminant
 public import Tripod.Algebra.AdditiveRows
 public import Tripod.Algebra.Coordinates
 public import Tripod.Algebra.Determinants
+public import Tripod.Algebra.DistributiveProducts
 public import Tripod.Algebra.Eigenvalues
 public import Tripod.Algebra.LinearMaps
 public import Tripod.Algebra.MapRadii

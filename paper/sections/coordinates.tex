@@ -1,4 +1,4 @@
-\section{Products and matrix actions}\label{sec:products}
+\section{Additive maps and matrix actions}\label{sec:products}
 \subsection{Associative images}\label{sec:collapse}
 The two evaluations of $U_0,U_1,U_2$ yield $(U_0\m U_1)\m U_2=U_2$ and $U_0\m(U_1\m U_2)=U_0$. The resulting obstruction applies to every associative target.
 \lean{witness}%
@@ -46,6 +46,37 @@ Dividing by $n$ and passing to the limit gives $g_i(r)=g_i(1)r$. For distinct la
 If $p=o$ the map is zero. Otherwise the three unit images have distinct labels, since they are nonzero and cancel in pairs. Each open ray thus goes to one open ray, and all positive radii occur there. Every permutation of $C$ has the form $i\mapsto j+i$ or $i\mapsto j-i$, with $j$ the image of $0$. This proves necessity and bijectivity in the nonzero case.
 \end{proof}
 \lean{additive_trivial, additive_nonzero, comparable_label, additive_direction, additive_sign_injective, sign_permutation, additive_on_ray, additive_classification, additive_surjective, additive_bijective, additive_unital}%
+
+\subsection{Determination of multiplication}\label{sec:forced}
+\begin{proof}[Proof of Theorem~\ref{thm:axioms}]
+The operations of Section~\ref{sec:scalars} satisfy all three conditions. Every pair of points lies on a union of two distinct closed rays, and signed distance is injective there. Thus the first condition determines every sum.
+\lean{covered_by_pair, addition_axiom, BiadditiveP, times_biadditive, times_unital}%
+
+Let $\star$ be any multiplication satisfying the last two conditions with this addition. Fix $x$. The map $y\mapsto x\star y$ preserves addition and takes $\mathbf1$ to $x$. By Theorem~\ref{thm:additive}, either $x\star y=x\g y$ for all $y$, or $x\star y=x\g\bar y$ for all $y$. Applying the same theorem with $y$ fixed gives
+\[
+ x\star y\in\{y\g x,\,y\g\bar x\}.
+\]
+If $\bar x=x$, this already gives $x\star y=x\g y$. Otherwise write $x=[i,a]$ with $a>0$ and $i\ne0$. In the second alternative above, setting $y=\bar x$ would give
+\[
+ x\g x=x\star\bar x\in\{\bar x\g x,\,\bar x\g\bar x\}.
+\]
+All three products have radius $a^2$, but their respective labels $2i,0,-2i$ are distinct in $C$. This excludes the second alternative and proves uniqueness.
+\end{proof}
+\lean{square_reflection, product_unique, product_axioms}%
+
+\begin{cor}[Separately additive operations]\label{cor:biadditive}
+A map $B:\T\times\T\to\T$ preserves addition in each variable if and only if
+\[
+ B(x,y)=p\g\bigl(\alpha(x)\g\beta(y)\bigr),
+ \qquad p=B(\mathbf1,\mathbf1),
+\]
+where $\alpha$ and $\beta$ can each be either the identity or conjugation.
+\end{cor}
+\begin{proof}
+The displayed maps are separately additive by distributivity. Conversely, Theorem~\ref{thm:additive} gives
+$B(x,\mathbf1)=p\g\alpha(x)$ and $B(\mathbf1,y)=p\g\beta(y)$. If $p=o$, every map $B(x,\cdot)$ vanishes at $\mathbf1$, so all are zero. Otherwise $\alpha$ and $\beta$ are additive involutions fixing $\mathbf1$. The operation $p^{-1}\g B(\alpha(x),\beta(y))$ has unit $\mathbf1$ and distributes on both sides. Theorem~\ref{thm:axioms} identifies it with $x\g y$. Replacing $x,y$ by $\alpha(x),\beta(y)$ gives the formula.
+\end{proof}
+\lean{twist, twist_unit, twist_twice, twist_additive, additive_twist, biadditive_zero, biadditive_normalization, biadditive_classification}%
 
 \subsection{The product metric}\label{sec:coordinates}
 For an index set $I$ let $V_I$ be the functions $I\to\T$. Define $(x\m y)_i=x_i\m y_i$ and $(a\g x)_i=a\g x_i$. These operations also apply to functions with an infinite domain. The zero function is neutral. The scalar action has a unit, respects scalar products and distributes in both slots. If $I$ is nonempty, constant functions with values $U_0,U_1,U_2$ witness nonassociativity. Thus $V_I$ with these operations cannot be a vector space in the usual sense.

@@ -4,9 +4,10 @@
 
 The [pleccative numbers meme](https://knowyourmeme.com/memes/pleccative-numbers)
 suggests a third sign alongside positive and negative. What happens if
-ordinary addition has to work on every pair of rays? The constructions
-use real magnitudes, cancellation between different rays and cyclic
-multiplication of the labels. The proof library is written in Lean 4 with Mathlib.
+ordinary addition has to work on every pair of rays? With real magnitudes,
+a specified unit and distributivity on both sides, the answer is unique.
+Even the cyclic multiplication of signs follows from those requirements.
+The proof library is written in Lean 4 with Mathlib.
 
 [Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Paper-to-proof concordance](docs/formalization.md) · [Theorem index](docs/theorems.md) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
@@ -14,6 +15,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 
 | Question | Start here |
 | --- | --- |
+| What forces the arithmetic on the three rays? | [The three axioms and uniqueness theorem](Tripod/Algebra/DistributiveProducts.lean) |
 | When does subtraction have two answers? | [Scalar arithmetic](Tripod/Algebra/Scalar.lean) |
 | Which self-maps preserve addition? | [Rigidity of additive maps](Tripod/Analysis/Additive.lean) |
 | When is a matrix action linear? | [Counterexamples](Tripod/Algebra/Coordinates.lean) and [exact criterion](Tripod/Algebra/LinearMaps.lean) |

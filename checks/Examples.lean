@@ -251,3 +251,14 @@ example (n : ℕ) : retains (Real.pi / 4) (2*n + 1) = true := by
   rw [pi_over_four_code]
   simp only [alternatingCode, decide_eq_true_eq]
   omega
+
+-- Associativity and commutativity of the product follow from the axioms.
+example {A B : Point → Point → Point} (h : ScalarAxioms A B) (x y : Point) :
+    B x y = B y x := by
+  rw [((scalar_characterization A B).mp h).2]
+  exact times_comm _ _
+
+example {A B : Point → Point → Point} (h : ScalarAxioms A B) (x y z : Point) :
+    B (B x y) z = B x (B y z) := by
+  rw [((scalar_characterization A B).mp h).2]
+  exact times_assoc _ _ _

@@ -96,6 +96,23 @@ import Tripod
 #print axioms Tripod.shear_surjective
 #print axioms Tripod.shear_not_injective
 
+-- Tripod/Algebra/DistributiveProducts.lean
+#print axioms Tripod.times_biadditive
+#print axioms Tripod.times_unital
+#print axioms Tripod.square_reflection
+#print axioms Tripod.product_unique
+#print axioms Tripod.product_axioms
+#print axioms Tripod.twist_unit
+#print axioms Tripod.twist_twice
+#print axioms Tripod.twist_additive
+#print axioms Tripod.additive_twist
+#print axioms Tripod.biadditive_zero
+#print axioms Tripod.biadditive_normalization
+#print axioms Tripod.biadditive_classification
+#print axioms Tripod.covered_by_pair
+#print axioms Tripod.addition_axiom
+#print axioms Tripod.scalar_characterization
+
 -- Tripod/Algebra/Eigenvalues.lean
 #print axioms Tripod.right_cancel_point
 #print axioms Tripod.zero_eigen_iff
