@@ -27,6 +27,48 @@ import Tripod
 #print axioms Tripod.linear_failure
 #print axioms Tripod.collapse
 
+-- Tripod/Algebra/Determinants.lean
+#print axioms Tripod.mult₂_apply
+#print axioms Tripod.rad_zero
+#print axioms Tripod.rad_pos
+#print axioms Tripod.rad_branch
+#print axioms Tripod.point_rep
+#print axioms Tripod.product_branch
+#print axioms Tripod.sum_zero_radii
+#print axioms Tripod.cancel_branch
+#print axioms Tripod.detR_formula
+#print axioms Tripod.detR_products
+#print axioms Tripod.detRel_zero
+#print axioms Tripod.detRel_size
+#print axioms Tripod.detRel_radius
+#print axioms Tripod.detRel_bound
+#print axioms Tripod.detRel_identity
+#print axioms Tripod.detR_identity
+#print axioms Tripod.diff_scale
+#print axioms Tripod.detRel_scale
+#print axioms Tripod.detR_scale
+#print axioms Tripod.detR_swap
+#print axioms Tripod.avoid_two
+#print axioms Tripod.balanced_row
+#print axioms Tripod.scale_witness
+#print axioms Tripod.radial_balance_iff
+#print axioms Tripod.kernel_criterion
+#print axioms Tripod.detRel_implies_null
+#print axioms Tripod.paradox_null
+#print axioms Tripod.paradox_det
+#print axioms Tripod.mm_right_scale
+#print axioms Tripod.mm_left_scale
+#print axioms Tripod.opposite_units
+#print axioms Tripod.diagonal_two
+#print axioms Tripod.inverse_paradox
+#print axioms Tripod.no_kernel_determinant
+#print axioms Tripod.no_relational_multiplicativity
+#print axioms Tripod.null_vector_explicit
+#print axioms Tripod.no_native_determinant
+#print axioms Tripod.shear_regular
+#print axioms Tripod.shear_surjective
+#print axioms Tripod.shear_not_injective
+
 -- Tripod/Algebra/Scalar.lean
 #print axioms Tripod.d_symm
 #print axioms Tripod.d_zero

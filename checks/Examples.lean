@@ -31,3 +31,12 @@ example : roots 3 (ray 2 8 (by norm_num)) = ∅ :=
 
 example : power (ray 1 2 (by norm_num)) 3 = ray 0 8 (by norm_num) := by
   rw [cube]; norm_num
+
+-- A matrix with a two-sided inverse can still kill a nonzero column.
+example : mm paradoxA invA = eye ∧ mm invA paradoxA = eye ∧
+    hasNull paradoxA ∧ O ∉ detRel paradoxA :=
+  ⟨inverse_paradox.1, inverse_paradox.2, paradox_null, paradox_det⟩
+
+example : ¬ hasNull shear ∧ Function.Surjective (mult₂ shear) ∧
+    ¬ Function.Injective (mult₂ shear) :=
+  ⟨by rw [kernel_criterion, shear_regular]; norm_num, shear_surjective, shear_not_injective⟩

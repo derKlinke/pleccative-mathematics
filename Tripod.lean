@@ -1,6 +1,7 @@
 module
 
 public import Tripod.Algebra.Coordinates
+public import Tripod.Algebra.Determinants
 public import Tripod.Algebra.Scalar
 public import Tripod.Analysis.Functions
 public import Tripod.Analysis.Junction
