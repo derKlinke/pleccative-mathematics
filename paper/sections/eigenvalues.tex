@@ -1,0 +1,116 @@
+\section{Eigenvalues on a tripod}\label{sec:spectrum}
+We define the spectrum of a map $F:\T^n\to\T^n$ by the equation
+\[
+ \operatorname{Spec}_{\T}(F)=\{z\in\T:\exists v\ne 0,\ F(v)=z\g v\}.
+\]
+For matrix actions, scalar multiples by nonzero points preserve the eigenvalue by homogeneity. In dimension two the origin is an eigenvalue exactly when $\delta(A)=0$. Cancelling a nonzero coordinate proves that the diagonal matrix with entries $a,f$ has spectrum $\{a,f\}$.
+\lean{specP, eigen_scale, zero_eigen_iff, eigen_two_iff, diag_spectrum}
+
+\begin{prop}[Exchanging coordinates]
+For $A=\left(\begin{smallmatrix}o&b\\c&o\end{smallmatrix}\right)$ the spectrum is $R_2(b\g c)$. In particular the coordinate swap has precisely the eigenvalue $\mathbf1$.
+\end{prop}
+\begin{proof}
+Write the equations $b\g y=z\g x$ and $c\g x=z\g y$. Substitution and cancellation using either nonzero coordinate give $z^{[2]}=b\g c$. Conversely, when $b\ne o$, the vector $(b,z)$ works. If $b=o$, the root is $o$ and $(o,\mathbf1)$ works. The square-root rule completes the calculation.
+\end{proof}
+\lean{anti_spectrum, swap_unique}
+
+\begin{thm}[Weighted cyclic shift]\label{thm:shift}
+For $n\ge1$ let $C_w(x_0,\ldots,x_{n-1})=(x_1,\ldots,x_{n-1},w\g x_0)$. Then
+\[
+ \operatorname{Spec}_{\T}(C_w)=R_n(w).
+\]
+\end{thm}
+\begin{proof}
+The equation at every step except the last forces $x_j=z^{[j]}\g x_0$. A nonzero vector therefore has $x_0\ne o$. At the last step, $w\g x_0=z^{[n]}\g x_0$ gives the necessary equation by division. Conversely set $x_0=\mathbf1$ and use the indicated powers. Every row selects one coordinate. Since all the remaining entries are zero, this action is realized by a matrix independently of the column enumeration.
+\end{proof}
+\lean{reduce_one, select_action, shift_rec, shift_spectrum, shift_action, shift_matrix_spectrum}
+
+For instance, in dimension three take $w=\uA8$. Three possible eigenvalues are $\uA2,\uB2,\p2$, and these exhaust the spectrum. For $w=\uB1$ the spectrum is empty. For $w=o$ it consists of the origin. This dependence on degree and sign persists for arbitrarily long cycles.
+\lean{roots_single, roots_three, roots_none, spectrum_empty}
+
+\newpage
+\subsection{A complete test for a two-by-two matrix}
+Fix $A=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$ and a nonzero candidate $z=[k,u]$. For $t\in C$ form the ordinary real matrix
+\[
+ M_{k,t}=
+ \begin{pmatrix}F_k(a)&F_{k-t}(b)\\ F_{k+t}(c)&F_k(f)\end{pmatrix}.
+\]
+\begin{thm}[Reduction to real equations]\label{thm:block}
+The point $z$ is an eigenvalue exactly when at least one of these conditions holds.
+\begin{enumerate}
+\item $c=o$ and $a=z$, or $b=o$ and $f=z$.
+\item Some $M_{k,t}$ has a real eigenvector $(r,s)^{\mathsf T}$ with both entries strictly positive and eigenvalue $u$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+A vector supported on one coordinate gives the first condition by division. Otherwise write its entries as $[i,r],[j,s]$. For any points $x,y$ and $h>0$,
+\[
+ x\m y=[l,h]\quad\Longleftrightarrow\quad F_l(x)+F_l(y)=h .
+\]
+Indeed, if neither summand lies on ray $l$, the folded sum is nonpositive. With a summand on that ray the identity follows by comparing magnitudes. Further,
+$F_l(x\g[i,r])=rF_{l-i}(x)$. The two target signs are $k+i,k+j$. Folding the rows at those signs gives $M_{k,j-i}(r,s)^{\mathsf T}=u(r,s)^{\mathsf T}$. The converse uses $i=0$, $j=t$ and the reverse implications.
+\end{proof}
+\lean{sum_ray_iff, fold_product, row_ray_iff, full_support_iff, spectral_reduction}
+
+\textbf{Testing positivity.} For $M=\left(\begin{smallmatrix}p&q\\r&s\end{smallmatrix}\right)$ normalize the vector to $(1,h)$ with $h>0$. The equations become
+\[
+ qh=u-p,\qquad r=(u-s)h .
+\]
+They require $(u-p)(u-s)=qr$. If $q\ne0$, the remaining test is $(u-p)q>0$. If $q=0$, require $u=p$ and either $r(u-s)>0$ or $r=0$ and $u=s$. These conditions are sufficient by substitution. This treats zero entries without any division by zero.
+\lean{positivePair_iff, block_polynomial, positive_test}
+
+\textbf{A finite search.} Taking absolute values of the polynomial equation also covers the two axial cases. All candidates satisfy
+\[
+ \big|(u-F_k(a))(u-F_k(f))\big|=\rho(b)\rho(c).
+\]
+This holds at $u=0$ for a zero eigenvalue by Theorem~\ref{thm:kernel}. There are two monic quadratics for each of three labels. Their real roots yield at most twelve candidate points. Only strictly positive roots enter Theorem~\ref{thm:block}, and zero is checked separately. This bounds the search without claiming sharpness.
+\lean{eigen_root, six_quadratics, candidate_rule, candidates_bound, spectrum_subset, spectrum_bound}
+
+\newpage
+\subsection{Three eigenvalues in two coordinates}
+Consider the matrix
+\[
+ A=\begin{pmatrix}\uA7&\uA1\\ \uB6&\uA2\end{pmatrix}.
+\]
+Both off-diagonal entries are nonzero, so every eigenvector must have two nonzero coordinates. We have $\delta(A)=14-6=8$, excluding zero. For $k=1,2$ the necessary equation is $(u+7)(u+2)=6$, impossible for $u>0$. For $k=0$ it reduces to
+\[
+ |(u-7)(u-2)|=6
+ \quad\Longleftrightarrow\quad
+ (u-1)(u-8)=0\quad\text{or}\quad (u-4)(u-5)=0.
+\]
+The three relative input labels give the following tests.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$t$ & $M_{0,t}$ & First equation & Admissible $(u,h)$\\
+\midrule
+$0$ & $\left(\begin{smallmatrix}7&1\\-6&2\end{smallmatrix}\right)$ & $u=7+h$ & none\\
+$1$ & $\left(\begin{smallmatrix}7&-1\\6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(4,3),(5,2)$\\
+$2$ & $\left(\begin{smallmatrix}7&-1\\-6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(1,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The root $8$ would force the top row of the table, where the second equation would give $-6=6h$. It therefore fails the positivity test.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=stealth]
+\draw[->,ink] (-.2,0)--(10,0) node[right] {$u$};
+\foreach \v in {0,...,9} {
+  \draw[ink] (\v,.08)--(\v,-.08) node[below] {\small $\v$};
+}
+\foreach \v in {1,4,5} {
+  \fill[sea] (\v,0) circle(2.7pt);
+}
+\draw[sea] (1,.11)--(1,.64) node[above] {$(\uA1,\p6)$};
+\draw[sea] (4,.11)--(3.4,.64) node[above] {$(\uA1,\uB3)$};
+\draw[sea] (5,.11)--(5.7,.64) node[above] {$(\uA1,\uB2)$};
+\draw[red,thick] (7.9,.1)--(8.1,-.1) (7.9,-.1)--(8.1,.1);
+\node[red] at (8,.84) {\small rejected};
+\end{tikzpicture}
+\end{center}
+Each marked pair is an actual tripod eigenvector with first coordinate $\mathbf1$. For example the second coordinate of $A(\uA1,\uB3)^{\mathsf T}$ is $\uB6\m\uB6=\uB{12}$, as required for the eigenvalue $\uA4$. The first coordinate is $\uA7\m\uB3=\uA4$. Hence the exact spectrum is
+\[
+ \boxed{\operatorname{Spec}_{\T}(A)=\{\uA1,\uA4,\uA5\}.}
+\]
+\lean{threeMatrix_vectors, threeMatrix_excludes_eight, threeMatrix_spectrum}

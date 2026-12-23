@@ -37,6 +37,8 @@ def review():
         for group in re.findall(r"\\lean\{([^}]+)\}", section.read_text(encoding="utf-8")):
             for name in group.split(","):
                 name = name.strip()
+                if not name.isascii():
+                    sys.exit(f"Use an ASCII identifier in {section.name}. The TeX macro detokenizes bytes.")
                 if name not in known:
                     sys.exit(f"{section.name} cites unknown Lean declaration {name!r}")
                 cited.add(name)

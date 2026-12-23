@@ -40,3 +40,11 @@ example : mm paradoxA invA = eye ∧ mm invA paradoxA = eye ∧
 example : ¬ hasNull shear ∧ Function.Surjective (mult₂ shear) ∧
     ¬ Function.Injective (mult₂ shear) :=
   ⟨by rw [kernel_criterion, shear_regular]; norm_num, shear_surjective, shear_not_injective⟩
+
+example : specP (mult₂ (mat2 O unit unit O)) = {unit} := swap_unique
+
+example : specP (applyM (List.finRange 3) (shiftMatrix 2 (U 1))) = ∅ := by
+  rw [shift_action, spectrum_empty]
+
+example : specP (mult₂ threeMatrix) =
+    {unit, ray 0 4 (by norm_num), ray 0 5 (by norm_num)} := threeMatrix_spectrum

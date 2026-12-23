@@ -13,3 +13,10 @@ The set `detRel` solves the diagonal-product subtraction equation. The real
 number `detR` is the determinant after taking entrywise radii. Its vanishing
 is equivalent to a nonzero null vector (`kernel_criterion`). For the limits
 of this test see `inverse_paradox` and `shear_not_injective`.
+
+[Eigenvalues](Eigenvalues.lean) defines the spectrum by a nonzero vector
+equation. For a weighted shift in dimension n, see `shift_matrix_spectrum`.
+[Spectral reduction](SpectralReduction.lean) gives an exact two-by-two test.
+Look at `spectral_reduction` for the three possible relative signs and
+`positive_test` for the real inequalities. The worked `threeMatrix_spectrum`
+has three eigenvalues even though there are only two coordinates.

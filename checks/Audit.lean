@@ -69,6 +69,25 @@ import Tripod
 #print axioms Tripod.shear_surjective
 #print axioms Tripod.shear_not_injective
 
+-- Tripod/Algebra/Eigenvalues.lean
+#print axioms Tripod.right_cancel_point
+#print axioms Tripod.zero_eigen_iff
+#print axioms Tripod.eigen_scale
+#print axioms Tripod.col_ne_zero
+#print axioms Tripod.eigen_two_iff
+#print axioms Tripod.diag_spectrum
+#print axioms Tripod.anti_spectrum
+#print axioms Tripod.reduce_one
+#print axioms Tripod.select_action
+#print axioms Tripod.shift_step
+#print axioms Tripod.shift_last
+#print axioms Tripod.shift_rec
+#print axioms Tripod.shift_spectrum
+#print axioms Tripod.shift_action
+#print axioms Tripod.shift_matrix_spectrum
+#print axioms Tripod.spectrum_empty
+#print axioms Tripod.swap_unique
+
 -- Tripod/Algebra/Scalar.lean
 #print axioms Tripod.d_symm
 #print axioms Tripod.d_zero
@@ -133,6 +152,28 @@ import Tripod
 #print axioms Tripod.unique_division
 #print axioms Tripod.sign_count
 #print axioms Tripod.quadratic
+
+-- Tripod/Algebra/SpectralReduction.lean
+#print axioms Tripod.sum_ray_iff
+#print axioms Tripod.fold_product
+#print axioms Tripod.row_ray_iff
+#print axioms Tripod.positivePair_iff
+#print axioms Tripod.full_support_iff
+#print axioms Tripod.spectral_reduction
+#print axioms Tripod.block_polynomial
+#print axioms Tripod.positive_test
+#print axioms Tripod.eigen_root
+#print axioms Tripod.fold_abs
+#print axioms Tripod.six_quadratics
+#print axioms Tripod.testValues_bound
+#print axioms Tripod.candidates_bound
+#print axioms Tripod.candidate_rule
+#print axioms Tripod.spectrum_subset
+#print axioms Tripod.spectrum_finite
+#print axioms Tripod.spectrum_bound
+#print axioms Tripod.threeMatrix_vectors
+#print axioms Tripod.threeMatrix_excludes_eight
+#print axioms Tripod.threeMatrix_spectrum
 
 -- Tripod/Analysis/Functions.lean
 #print axioms Tripod.homogeneous_maps

@@ -41,7 +41,7 @@
 \raggedbottom
 \maketitle
 \begin{abstract}
-A point on the real tripod has one of three signs and a nonnegative magnitude. We study cancellation between signs together with cyclic multiplication. Subtraction is a translation equation. Its two-valued cases coincide exactly with strict steps back towards the junction. A two-by-two matrix has a nonzero null vector exactly when the ordinary determinant of its entrywise radii vanishes. Even a matrix with a two-sided matrix inverse can have such a vector. We develop ordered series, an exponential whose value at the negative unit lies on the third ray, and continuous trigonometric coordinates on the nine arcs of a branched unit circle. The accompanying Lean 4 library formalizes the constructions and their limitations over the real numbers.
+A point on the real tripod has one of three signs and a nonnegative magnitude. We study cancellation between signs together with cyclic multiplication. Subtraction is a translation equation. Its two-valued cases coincide exactly with strict steps back towards the junction. A two-by-two matrix has a nonzero null vector exactly when the ordinary determinant of its entrywise radii vanishes. Even a matrix with a two-sided matrix inverse can have such a vector. We reduce eigenvalue equations to signed real matrices and exhibit three eigenvalues in dimension two. We develop ordered series, an exponential whose value at the negative unit lies on the third ray, and continuous trigonometric coordinates on the nine arcs of a branched unit circle. The accompanying Lean 4 library formalizes the constructions and their limitations over the real numbers.
 \end{abstract}
 
 \input{sections/introduction}
@@ -57,6 +57,8 @@ The operators $\oplus,\otimes$ take values in the tripod. Ordinary $+,\cdot$ act
 \input{sections/coordinates}
 \clearpage
 \input{sections/determinants}
+\clearpage
+\input{sections/eigenvalues}
 \clearpage
 \input{sections/series}
 \clearpage

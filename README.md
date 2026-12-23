@@ -13,6 +13,7 @@ cyclic multiplication of signs. The proofs use Lean 4 and Mathlib.
 | When does subtraction have two answers? | [Scalar arithmetic](Tripod/Algebra/Scalar.lean) |
 | Can a matrix fail to be linear? | [Coordinate algebra](Tripod/Algebra/Coordinates.lean) |
 | When does a two-by-two matrix have a nonzero null vector? | [Determinants](Tripod/Algebra/Determinants.lean) |
+| Can a 2×2 matrix have three eigenvalues? | [Spectral reduction](Tripod/Algebra/SpectralReduction.lean) |
 | Where does the exponential of the negative unit land? | [Series](Tripod/Analysis/Series.lean) |
 | What takes the place of the unit circle? | [Unit graph and routes](Tripod/Geometry/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
