@@ -10,12 +10,6 @@ open Point
 
 def feasible (m : Sign → ℝ) := ∀ i j, i ≠ j → m i + m j ≤ 0
 
-theorem fold_pair (x : Point) {i j : Sign} (h : i ≠ j) : fold i x + fold j x ≤ 0 := by
-  cases x <;> simp [fold]; split_ifs <;> grind
-
-theorem fold_square (i : Sign) (x : Point) : fold i x ^ 2 = radius x ^ 2 := by
-  rw [← sq_abs,fold_abs]
-
 theorem square_distance (x : Point) (i : Sign) {r : ℝ} (hr : 0 ≤ r) :
     d x (branch i r) ^ 2 = radius x ^ 2 + r^2 - 2*r*fold i x := by
   rw [square_fold _ _ hr,← fold_square i]; ring

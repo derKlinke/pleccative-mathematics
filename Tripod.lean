@@ -4,7 +4,9 @@ public import Tripod.Algebra.Coordinates
 public import Tripod.Algebra.Determinants
 public import Tripod.Algebra.Eigenvalues
 public import Tripod.Algebra.Scalar
+public import Tripod.Algebra.SpectralGaps
 public import Tripod.Algebra.SpectralReduction
+public import Tripod.Algebra.SpectrumBound
 public import Tripod.Analysis.Chambers
 public import Tripod.Analysis.Functions
 public import Tripod.Analysis.Gradients

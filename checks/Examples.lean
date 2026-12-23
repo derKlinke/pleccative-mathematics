@@ -127,3 +127,9 @@ example {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure
 example : varianceP (unitLaw fun _ => 1/3) id < pairVariance (unitLaw fun _ => 1/3) := by
   rw [uniform_unit_variance,uniform_unit_pair]
   norm_num
+
+example : (specP (mult₂ threeMatrix)).ncard = 3 := spectrum_bound_sharp
+
+example (A : M₂) : (specP (mult₂ A)).ncard ≤ (specP (mult₂ threeMatrix)).ncard := by
+  rw [spectrum_bound_sharp]
+  exact spectrum_bound_three A

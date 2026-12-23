@@ -317,6 +317,26 @@ theorem fold_abs (i : Sign) (x : Point) : |fold i x| = radius x := by
   | O => simp [fold, radius]
   | ray j a ha => simp [fold,radius]; split <;> simp [abs_of_pos ha]
 
+theorem fold_pair (x : Point) {i j : Sign} (h : i ≠ j) : fold i x + fold j x ≤ 0 := by
+  cases x <;> simp [fold]; split_ifs <;> grind
+
+theorem fold_square (i : Sign) (x : Point) : fold i x ^ 2 = radius x ^ 2 := by
+  rw [← sq_abs,fold_abs]
+
+theorem fold_label (x : Point) : fold (label x) x = radius x := by
+  cases x <;> simp [label,fold,radius]
+
+theorem fold_off {i : Sign} {x : Point} (h : i ≠ label x) : fold i x = -radius x := by
+  cases x <;> simp_all [fold,label,radius]
+
+theorem fold_pos_label {i : Sign} {x : Point} (h : 0 < fold i x) : i = label x := by
+  by_contra e
+  rw [fold_off e] at h
+  linarith [radius_nonneg x]
+
+theorem fold_le_radius (i : Sign) (x : Point) : fold i x ≤ radius x :=
+  (le_abs_self _).trans (fold_abs _ _).le
+
 theorem sum_ray_iff (x y : Point) (k : Sign) {u : ℝ} (hu : 0 < u) :
     x ⊕ₚ y = ray k u hu ↔ fold k x + fold k y = u := by
   cases x <;> cases y <;> simp [plus,fold,hu.ne] <;> split_ifs <;> grind

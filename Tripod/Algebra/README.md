@@ -20,3 +20,8 @@ equation. For a weighted shift in dimension n, see `shift_matrix_spectrum`.
 Look at `spectral_reduction` for the three possible relative signs and
 `positive_test` for the real inequalities. The worked `threeMatrix_spectrum`
 has three eigenvalues even though there are only two coordinates.
+
+[Spectral gaps](SpectralGaps.lean) groups candidates by the signs of the two
+folded diagonal gaps. [Spectrum bound](SpectrumBound.lean) proves that every
+two-by-two spectrum has at most three points. The twelve test candidates in
+`SpectralReduction` include roots that fail the sign tests.

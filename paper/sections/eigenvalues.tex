@@ -65,6 +65,49 @@ They require $(u-p)(u-s)=qr$. If $q\ne0$, the remaining test is $(u-p)q>0$. If $
 This holds at $u=0$ for a zero eigenvalue by Theorem~\ref{thm:kernel}. There are two monic quadratics for each of three labels. Their real roots yield at most twelve candidate points. Only strictly positive roots enter Theorem~\ref{thm:block}, and zero is checked separately. The bound counts candidates before the positivity constraints are applied.
 \lean{eigen_root, six_quadratics, candidate_rule, candidates_bound, spectrum_subset, spectrum_bound}%
 
+\subsection{A sharp bound in dimension two}\label{sec:bound}
+Write $\alpha,\beta,\gamma,\varphi$ for the labels of $a,b,c,f$, respectively, with label $0$ assigned to $o$. Put
+\[
+ P=\rho(b)\rho(c),\qquad D=\delta(A)=\rho(a)\rho(f)-P,\qquad
+ x_k=F_k(a),\quad y_k=F_k(f).
+\]
+When $P=0$, the product equation implies that every nonzero eigenvalue equals $a$ or $f$. Indeed a positive fold recovers both the magnitude and the label of its argument. If $o$ is an eigenvalue, then $D=0$ and one of these diagonal entries is $o$.
+\lean{fold_label, fold_off, fold_pos_label, spectral_product, spectrum_triangular}%
+
+Suppose $P>0$. The gaps $u-x_k,u-y_k$ of a nonzero eigenvalue are both nonzero. Call the eigenvalue \emph{upper} if both gaps are positive, \emph{lower} if both are negative, and \emph{mixed} if they have opposite signs. Include $o$, when present, in the lower class.
+\lean{crossSize, leftGap, rightGap, upperSpectrum, lowerSpectrum, mixedSpectrum, spectral_partition}%
+
+\begin{lem}[Sign constraint]\label{lem:alignment}
+An upper eigenvalue satisfies $2k=\beta+\gamma$ in $C$. A mixed eigenvalue satisfies $2k\ne\beta+\gamma$.
+\end{lem}
+\begin{proof}
+Since $P>0$, the normalized equations of Theorem~\ref{thm:block} give
+\[
+ u-x_k=hF_{k-t}(b),\qquad u-y_k=h^{-1}F_{k+t}(c),\qquad h>0 .
+\]
+Positivity of the first gap means $k-t=\beta$, and positivity of the second means $k+t=\gamma$. If both hold, their sum gives $2k=\beta+\gamma$. Conversely, under this last identity the two sign equalities are equivalent, excluding the mixed case.
+\end{proof}
+\lean{aligned, spectral_signs, upper_aligned, mixed_unaligned}%
+
+\begin{thm}[Sharp spectral bound]\label{thm:sharp}
+A two-by-two tripod matrix has at most three distinct eigenvalues, including the origin. The bound is attained.
+\end{thm}
+\begin{proof}
+It remains to consider $P>0$. For fixed $k$ the quadratic $(u-x_k)(u-y_k)$ is strictly increasing above both diagonal entries and strictly decreasing below both. There is at most one upper eigenvalue, since doubling is bijective on $C$. A nonzero lower eigenvalue forces $k=\alpha=\varphi$ and $P=(x_k-u)(y_k-u)<\rho(a)\rho(f)$. Hence $D>0$, excluding the origin. This proves that the lower class also contains at most one point.
+
+For mixed eigenvalues we have $k\in\{\alpha,\varphi\}$ and
+\begin{equation}\label{eq:mixed}
+ u^2-(x_k+y_k)u+x_ky_k+P=0 .
+\end{equation}
+If $D\le0$, the constant term is nonnegative, so a positive root requires $x_k+y_k>0$. There is at most one such label, since $F_i+F_j\le0$ for $i\ne j$. If $\alpha=\varphi$, the label is already fixed. In either situation at most two positive roots occur. In the remaining case $D>0$ and $\alpha\ne\varphi$, the constant term is $-D<0$ on each possible label. There is at most one positive root per label, again giving at most two mixed eigenvalues.
+
+It suffices to exclude two mixed eigenvalues when both outer classes are occupied. The lower class then gives $D\ge0$. An upper eigenvalue must have $k\in\{\alpha,\varphi\}$, since otherwise
+$(u-x_k)(u-y_k)>\rho(a)\rho(f)\ge P$.
+If $\alpha=\varphi$, the upper and mixed labels would have to agree, contradicting Lemma~\ref{lem:alignment}. If $\alpha\ne\varphi$, the lower eigenvalue must be $o$, so $D=0$. Then \eqref{eq:mixed} has constant term zero on both possible labels, and only one label can have positive trace. This leaves at most one positive mixed root. The example in Section~\ref{sec:three} proves sharpness.
+\end{proof}
+\lean{gap_equation_unique, upper_product, upper_bound, lower_nonzero, lower_bound, lower_det, upper_label}%
+\lean{mixed_product, mixed_label, mixed_trace_pos, mixed_single_label, mixed_unique, mixed_ray_bound, mixed_bound, mixed_outer_bound, spectrum_bound_three, spectrum_bound_sharp}%
+
 \subsection{A two-dimensional example with three eigenvalues}\label{sec:three}
 Consider the matrix
 \[

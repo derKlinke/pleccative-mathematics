@@ -17,7 +17,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | When does subtraction have two answers? | [Scalar arithmetic](Tripod/Algebra/Scalar.lean) |
 | Can a matrix fail to be linear? | [Coordinate algebra](Tripod/Algebra/Coordinates.lean) |
 | When does a two-by-two matrix have a nonzero null vector? | [Determinants](Tripod/Algebra/Determinants.lean) |
-| Can a 2×2 matrix have three eigenvalues? | [Spectral reduction](Tripod/Algebra/SpectralReduction.lean) |
+| How many eigenvalues can a 2×2 matrix have? | [The sharp bound of three](Tripod/Algebra/SpectrumBound.lean) |
 | Which derivatives agree at a shared face? | [Orthants](Tripod/Analysis/Chambers.lean) and [Jacobians](Tripod/Analysis/Jacobians.lean) |
 | Which ray contains the ordered exponential of the second unit? | [Series](Tripod/Analysis/Series.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |

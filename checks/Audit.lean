@@ -129,6 +129,12 @@ import Tripod
 #print axioms Tripod.square_roots
 #print axioms Tripod.cube
 #print axioms Tripod.fold_abs
+#print axioms Tripod.fold_pair
+#print axioms Tripod.fold_square
+#print axioms Tripod.fold_label
+#print axioms Tripod.fold_off
+#print axioms Tripod.fold_pos_label
+#print axioms Tripod.fold_le_radius
 #print axioms Tripod.sum_ray_iff
 #print axioms Tripod.fold_product
 #print axioms Tripod.row_ray_iff
@@ -154,6 +160,14 @@ import Tripod
 #print axioms Tripod.sign_count
 #print axioms Tripod.quadratic
 
+-- Tripod/Algebra/SpectralGaps.lean
+#print axioms Tripod.spectral_product
+#print axioms Tripod.spectral_partition
+#print axioms Tripod.spectral_signs
+#print axioms Tripod.upper_aligned
+#print axioms Tripod.mixed_unaligned
+#print axioms Tripod.spectrum_triangular
+
 -- Tripod/Algebra/SpectralReduction.lean
 #print axioms Tripod.positivePair_iff
 #print axioms Tripod.full_support_iff
@@ -171,6 +185,25 @@ import Tripod
 #print axioms Tripod.threeMatrix_vectors
 #print axioms Tripod.threeMatrix_excludes_eight
 #print axioms Tripod.threeMatrix_spectrum
+
+-- Tripod/Algebra/SpectrumBound.lean
+#print axioms Tripod.gap_equation_unique
+#print axioms Tripod.upper_product
+#print axioms Tripod.upper_bound
+#print axioms Tripod.lower_nonzero
+#print axioms Tripod.lower_bound
+#print axioms Tripod.lower_det
+#print axioms Tripod.mixed_product
+#print axioms Tripod.mixed_label
+#print axioms Tripod.upper_label
+#print axioms Tripod.mixed_trace_pos
+#print axioms Tripod.mixed_single_label
+#print axioms Tripod.mixed_unique
+#print axioms Tripod.mixed_ray_bound
+#print axioms Tripod.mixed_bound
+#print axioms Tripod.mixed_outer_bound
+#print axioms Tripod.spectrum_bound_three
+#print axioms Tripod.spectrum_bound_sharp
 
 -- Tripod/Analysis/Chambers.lean
 #print axioms Tripod.radii_nonneg
@@ -487,8 +520,6 @@ import Tripod
 #print axioms Tripod.empirical_risk_line
 
 -- Tripod/Probability/Folds.lean
-#print axioms Tripod.fold_pair
-#print axioms Tripod.fold_square
 #print axioms Tripod.square_distance
 #print axioms Tripod.feasible.unique
 #print axioms Tripod.bary_origin
