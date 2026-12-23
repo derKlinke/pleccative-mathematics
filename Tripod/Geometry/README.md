@@ -13,6 +13,6 @@ on a connected parameter space is constant.
 
 [Routes](Routes.lean) joins oriented arcs into continuous periodic coordinates.
 
-The numerical [unit circle](../../demos/unit-graph.html) compares two routes.
-Only the vertices represent junctions. The diagrams use straight edges to show
-incidence, and the mathematical lengths are computed in the radius charts.
+The [unit circle section](../../paper/sections/circle.tex) illustrates the nine
+arcs and two different closed routes. The straight edges in the incidence
+diagrams record adjacency. Lengths are computed in the radius charts.

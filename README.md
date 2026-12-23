@@ -8,7 +8,7 @@ ordinary addition has to work on every pair of rays? The constructions
 use real magnitudes, cancellation between different rays and cyclic
 multiplication of the labels. The proof library is written in Lean 4 with Mathlib.
 
-[Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Paper-to-proof concordance](docs/formalization.md) · [Theorem index](docs/theorems.md) · [Interactive unit circle](demos/unit-graph.html) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
+[Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Paper-to-proof concordance](docs/formalization.md) · [Theorem index](docs/theorems.md) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
 ## Explore
 
@@ -58,7 +58,6 @@ With TeX Live installed, run `make paper` to rebuild the PDF and its source arch
 
 - [Tripod/](Tripod/README.md) contains the mathematical definitions and proofs.
 - [paper/](paper/README.md) contains the LaTeX preprint.
-- [demos/](demos/README.md) contains interactive local visualizations.
 - [docs/](docs/formalization.md) connects sections of the paper to Lean source lines.
 - [checks/](checks/README.md) contains examples and dependency checks.
 - [scripts/](scripts/) contains the index and audit tools.
