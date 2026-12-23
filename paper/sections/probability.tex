@@ -99,3 +99,69 @@ The real strong law applies to each sequence $F_i(X_j)$ since $|F_i(X_j)|=\rho(X
 \lean{empiricalMean, empiricalFold, bary_tendsto, bary_clipped, fold_strong_law, tripod_strong_law, sticky_strong_law, active_strong_law, clipped_strong_law}%
 
 The first case is called \emph{sticky} in the terminology of Hotz et al.\ \cite[Theorem~4.3]{hotz}. For the uniform law in Example~\ref{ex:units}, all three moments equal $-1/3$. Almost surely the sample mean eventually equals the vertex for every subsequent sample size. The third case is \emph{partly sticky}. The positive part in $B_k$ matters because convergence of a real sequence to zero does not determine its eventual sign. The convergence assertion also covers laws supported on just two rays, for which two folded moments can vanish simultaneously.
+
+\subsection{A sharp finite-sample bound}\label{sec:finite}
+We compare the empirical mean with an average of planar vectors. Their directions depend on the population law, while their lengths are the observed radii.
+
+\begin{thm}[Mean squared error]\label{thm:finite}
+In the setting of Theorem~\ref{thm:strong}, assume $\mathbb E\rho(X_0)^2<\infty$ and put $b=b_{X_0}$ and $V=V(X_0)$. For $n\ge1$ and $t>0$,
+\[
+ \mathbb E d(\widehat b_n,b)^2\le\frac Vn,\qquad
+ \mathbb P\{d(\widehat b_n,b)\ge t\}\le\frac{V}{nt^2}.
+\]
+Equality holds in the first bound if the observations lie almost surely on two fixed closed rays. Thus the constant in the first bound is optimal.
+\end{thm}
+
+For comparison, Brunel and Serres \cite[Theorem~3]{brunel} give the upper bound $2V/n$ for independent identically distributed observations in a general $\mathrm{CAT}(0)$ space. Another bound for independent samples uses the metric variance $V_{\rm pair}=\tfrac12\mathbb E d(X_0,X_0')^2$, where $X_0'$ is an independent copy \cite[Eq.~(3)]{rico}. For the unit masses in Example~\ref{ex:units}, $d(X_0,X_0')$ is two when the signs differ and zero otherwise, giving $V_{\rm pair}=2(1-\sum_i p_i^2)$. In the uniform case $V_{\rm pair}=4/3$ while $V=1$.
+\lean{pairVariance, unitLaw_risk, unitLaw_pair, uniform_unit_pair}%
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+We construct a continuous map $H:\T\to\R^2$ with
+\begin{align}
+ \|H(x)\|_2&=\rho(x),\qquad \|\mathbb E H(X_0)\|_2=\rho(b),\label{eq:compare1}\\
+ d(\widehat b_n,b)&\le
+ \left\|\frac1n\sum_{j=0}^{n-1}H(X_j)-\mathbb E H(X_0)\right\|_2 .\label{eq:compare2}
+\end{align}
+The second inequality will hold for every realization of the sample.
+
+\emph{Case 1.} If $m_k\ge0$ for some $k$, take $H=(F_k,0)$. Then $b=[k,m_k]$, so \eqref{eq:compare1} holds. Write $v=\widehat m_n$. If $v_k>0$, then $d(b(v),b)=|v_k-m_k|$. Otherwise $v_k\le F_k(b(v))\le0$ and
+\[
+ d(b(v),b)=m_k-F_k(b(v))\le m_k-v_k .
+\]
+\lean{single_fold_comparison}%
+
+\emph{Case 2.} Suppose $m_i<0$ for all $i$. Then $b=o$. Put $a_i=\mathbb E\max\{F_i(X_0),0\}$. For $\{i,j,k\}=C$ we have $m_i=a_i-a_j-a_k$, so the three $a_i$ satisfy the strict triangle inequalities. Choose unit vectors $u_i\in\R^2$ such that
+\[
+ a_0u_0+a_1u_1+a_2u_2=0.
+\]
+Indeed, the three terms may be taken as the directed sides of a triangle (Figure~\ref{fig:comparison}). Set $H(o)=0$ and $H([i,r])=ru_i$. This map preserves radius and has expectation zero, proving \eqref{eq:compare1}. For every $x$ the inequality
+$F_i(x)\le\langle u_i,H(x)\rangle$ holds, with equality on ray $i$. Average over the sample and use Cauchy--Schwarz to bound each $\widehat m_{i,n}$ by the norm of the average of the $H(X_j)$. Taking the maximum with zero gives \eqref{eq:compare2}.
+\lean{rayShare, firstOnRay, directional_linear, directional_cont, directional_energy, directional_lower, triangle_directions, directional_mean, moments_from_rays, centered_directions, directional_average, planar_sample_bound, comparison_observables}%
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[thick,>=stealth]
+\begin{scope}[xshift=-3.2cm]
+\draw[->,ink] (0,0)--(1.45,0) node[right] {$u_0$};
+\draw[->,sea] (0,0)--(-.87,1.16) node[above] {$u_1$};
+\draw[->,red] (0,0)--(-.87,-1.16) node[below] {$u_2$};
+\fill (0,0) circle(1.5pt);
+\end{scope}
+\begin{scope}[xshift=1.3cm,yshift=-1cm]
+\draw[->,ink] (0,0)--(3,0) node[midway,below] {$a_0u_0$};
+\draw[->,sea] (3,0)--(1.5,2) node[midway,above right] {$a_1u_1$};
+\draw[->,red] (1.5,2)--(0,0) node[midway,above left] {$a_2u_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The planar comparison for $a_0:a_1:a_2=6:5:5$. Each ray maps to a unit direction (left). The weighted directions close up (right), so the image of the population has mean zero.}\label{fig:comparison}
+\end{figure}
+
+Finally, the centered vectors $H(X_j)-\mathbb E H(X_0)$ are pairwise independent with mean zero, so the cross terms in the expected square of the right side of \eqref{eq:compare2} vanish. The remaining terms sum to
+\[
+ \frac{\mathbb E\|H(X_0)\|_2^2-\|\mathbb E H(X_0)\|_2^2}{n}
+ =\frac{\mathbb E\rho(X_0)^2-\rho(b)^2}{n}=\frac Vn .
+\]
+The tail estimate follows by Markov's inequality. On two fixed rays the fold at either is an isometry onto the real line. Both the population and sample means then correspond to ordinary real means, giving equality in the mean squared error bound.
+\end{proof}
+\lean{avgReal_mean, avgReal_memLp, avgReal_variance, observable_memLp, observable_error, comparison_variances, empirical_risk_bound, empirical_chebyshev}%
+\lean{fold_pair_zero, bary_on_line, sample_on_line, moments_on_line, line_variance, empirical_risk_line}%

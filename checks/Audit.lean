@@ -427,6 +427,22 @@ import Tripod
 #print axioms Tripod.length_ball
 #print axioms Tripod.length_ball_root
 
+-- Tripod/Probability/Comparison.lean
+#print axioms Tripod.rayShare_cont
+#print axioms Tripod.directional_linear
+#print axioms Tripod.directional_cont
+#print axioms Tripod.directional_energy
+#print axioms Tripod.directional_lower
+#print axioms Tripod.triangle_directions
+#print axioms Tripod.finiteFirst.share
+#print axioms Tripod.directional_mean
+#print axioms Tripod.moments_from_rays
+#print axioms Tripod.centered_directions
+#print axioms Tripod.directional_average
+#print axioms Tripod.planar_sample_bound
+#print axioms Tripod.single_fold_comparison
+#print axioms Tripod.comparison_observables
+
 -- Tripod/Probability/Expectation.lean
 #print axioms Tripod.finiteFirst.fold
 #print axioms Tripod.moments_feasible
@@ -453,6 +469,22 @@ import Tripod
 #print axioms Tripod.frechet_exists_unique
 #print axioms Tripod.variance_zero_iff
 #print axioms Tripod.metric_chebyshev
+
+-- Tripod/Probability/FiniteSample.lean
+#print axioms Tripod.avgReal_mean
+#print axioms Tripod.avgReal_memLp
+#print axioms Tripod.avgReal_variance
+#print axioms Tripod.observable_memLp
+#print axioms Tripod.observable_error
+#print axioms Tripod.comparison_variances
+#print axioms Tripod.empirical_risk_bound
+#print axioms Tripod.empirical_chebyshev
+#print axioms Tripod.fold_pair_zero
+#print axioms Tripod.bary_on_line
+#print axioms Tripod.sample_on_line
+#print axioms Tripod.moments_on_line
+#print axioms Tripod.line_variance
+#print axioms Tripod.empirical_risk_line
 
 -- Tripod/Probability/Folds.lean
 #print axioms Tripod.fold_pair
@@ -501,3 +533,6 @@ import Tripod
 #print axioms Tripod.uniform_weights
 #print axioms Tripod.uniform_unit_mean
 #print axioms Tripod.uniform_unit_variance
+#print axioms Tripod.unitLaw_risk
+#print axioms Tripod.unitLaw_pair
+#print axioms Tripod.uniform_unit_pair

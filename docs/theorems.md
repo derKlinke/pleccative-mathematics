@@ -1,6 +1,6 @@
 # Theorem index
 
-These 452 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 483 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -117,11 +117,23 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`compact_closed_ball`](../Tripod/Measure/Length.lean#L14) · [`rayLength_apply`](../Tripod/Measure/Length.lean#L32) · [`length_apply`](../Tripod/Measure/Length.lean#L37) · [`length_singleton`](../Tripod/Measure/Length.lean#L41) · [`branch_distance_formula`](../Tripod/Measure/Length.lean#L53) · [`ball_preimage`](../Tripod/Measure/Length.lean#L59) · [`ray_ball`](../Tripod/Measure/Length.lean#L69) · [`length_ball`](../Tripod/Measure/Length.lean#L78) · [`length_ball_root`](../Tripod/Measure/Length.lean#L100)
 
+## Tripod.Probability.Comparison
+
+14 named proofs
+
+[`rayShare_cont`](../Tripod/Probability/Comparison.lean#L18) · [`directional_linear`](../Tripod/Probability/Comparison.lean#L21) · [`directional_cont`](../Tripod/Probability/Comparison.lean#L32) · [`directional_energy`](../Tripod/Probability/Comparison.lean#L37) · [`directional_lower`](../Tripod/Probability/Comparison.lean#L41) · [`triangle_directions`](../Tripod/Probability/Comparison.lean#L54) · [`finiteFirst.share`](../Tripod/Probability/Comparison.lean#L94) · [`directional_mean`](../Tripod/Probability/Comparison.lean#L101) · [`moments_from_rays`](../Tripod/Probability/Comparison.lean#L111) · [`centered_directions`](../Tripod/Probability/Comparison.lean#L123) · [`directional_average`](../Tripod/Probability/Comparison.lean#L140) · [`planar_sample_bound`](../Tripod/Probability/Comparison.lean#L149) · [`single_fold_comparison`](../Tripod/Probability/Comparison.lean#L169) · [`comparison_observables`](../Tripod/Probability/Comparison.lean#L182)
+
 ## Tripod.Probability.Expectation
 
 25 named proofs
 
 [`finiteFirst.fold`](../Tripod/Probability/Expectation.lean#L36) · [`moments_feasible`](../Tripod/Probability/Expectation.lean#L41) · [`mean_origin`](../Tripod/Probability/Expectation.lean#L46) · [`mean_active`](../Tripod/Probability/Expectation.lean#L49) · [`mean_radius_bound`](../Tripod/Probability/Expectation.lean#L52) · [`distance_integrable`](../Tripod/Probability/Expectation.lean#L58) · [`moments_coupling`](../Tripod/Probability/Expectation.lean#L66) · [`mean_contraction`](../Tripod/Probability/Expectation.lean#L73) · [`finiteSecond.first`](../Tripod/Probability/Expectation.lean#L78) · [`square_expansion`](../Tripod/Probability/Expectation.lean#L86) · [`finiteSecond.loss`](../Tripod/Probability/Expectation.lean#L90) · [`centered_expansion`](../Tripod/Probability/Expectation.lean#L95) · [`finiteFirst.centered_loss`](../Tripod/Probability/Expectation.lean#L99) · [`centered_formula`](../Tripod/Probability/Expectation.lean#L106) · [`centered_inequality`](../Tripod/Probability/Expectation.lean#L114) · [`centered_minimizer`](../Tripod/Probability/Expectation.lean#L119) · [`centered_exists_unique`](../Tripod/Probability/Expectation.lean#L124) · [`risk_formula`](../Tripod/Probability/Expectation.lean#L129) · [`risk_ray`](../Tripod/Probability/Expectation.lean#L139) · [`variance_identity`](../Tripod/Probability/Expectation.lean#L147) · [`variance_inequality`](../Tripod/Probability/Expectation.lean#L151) · [`frechet_minimizer`](../Tripod/Probability/Expectation.lean#L156) · [`frechet_exists_unique`](../Tripod/Probability/Expectation.lean#L161) · [`variance_zero_iff`](../Tripod/Probability/Expectation.lean#L166) · [`metric_chebyshev`](../Tripod/Probability/Expectation.lean#L174)
+
+## Tripod.Probability.FiniteSample
+
+14 named proofs
+
+[`avgReal_mean`](../Tripod/Probability/FiniteSample.lean#L18) · [`avgReal_memLp`](../Tripod/Probability/FiniteSample.lean#L28) · [`avgReal_variance`](../Tripod/Probability/FiniteSample.lean#L34) · [`observable_memLp`](../Tripod/Probability/FiniteSample.lean#L49) · [`observable_error`](../Tripod/Probability/FiniteSample.lean#L60) · [`comparison_variances`](../Tripod/Probability/FiniteSample.lean#L79) · [`empirical_risk_bound`](../Tripod/Probability/FiniteSample.lean#L98) · [`empirical_chebyshev`](../Tripod/Probability/FiniteSample.lean#L116) · [`fold_pair_zero`](../Tripod/Probability/FiniteSample.lean#L130) · [`bary_on_line`](../Tripod/Probability/FiniteSample.lean#L139) · [`sample_on_line`](../Tripod/Probability/FiniteSample.lean#L143) · [`moments_on_line`](../Tripod/Probability/FiniteSample.lean#L149) · [`line_variance`](../Tripod/Probability/FiniteSample.lean#L159) · [`empirical_risk_line`](../Tripod/Probability/FiniteSample.lean#L172)
 
 ## Tripod.Probability.Folds
 
@@ -143,6 +155,6 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 ## Tripod.Probability.UnitLaw
 
-11 named proofs
+14 named proofs
 
-[`unitLaw_probability`](../Tripod/Probability/UnitLaw.lean#L18) · [`integrable_unitLaw`](../Tripod/Probability/UnitLaw.lean#L24) · [`integral_unitLaw`](../Tripod/Probability/UnitLaw.lean#L28) · [`unitLaw_second`](../Tripod/Probability/UnitLaw.lean#L36) · [`unitLaw_moments`](../Tripod/Probability/UnitLaw.lean#L39) · [`unitLaw_origin`](../Tripod/Probability/UnitLaw.lean#L49) · [`unitLaw_active`](../Tripod/Probability/UnitLaw.lean#L57) · [`unitLaw_variance`](../Tripod/Probability/UnitLaw.lean#L63) · [`uniform_weights`](../Tripod/Probability/UnitLaw.lean#L69) · [`uniform_unit_mean`](../Tripod/Probability/UnitLaw.lean#L74) · [`uniform_unit_variance`](../Tripod/Probability/UnitLaw.lean#L77)
+[`unitLaw_probability`](../Tripod/Probability/UnitLaw.lean#L18) · [`integrable_unitLaw`](../Tripod/Probability/UnitLaw.lean#L24) · [`integral_unitLaw`](../Tripod/Probability/UnitLaw.lean#L28) · [`unitLaw_second`](../Tripod/Probability/UnitLaw.lean#L36) · [`unitLaw_moments`](../Tripod/Probability/UnitLaw.lean#L39) · [`unitLaw_origin`](../Tripod/Probability/UnitLaw.lean#L49) · [`unitLaw_active`](../Tripod/Probability/UnitLaw.lean#L57) · [`unitLaw_variance`](../Tripod/Probability/UnitLaw.lean#L63) · [`uniform_weights`](../Tripod/Probability/UnitLaw.lean#L69) · [`uniform_unit_mean`](../Tripod/Probability/UnitLaw.lean#L74) · [`uniform_unit_variance`](../Tripod/Probability/UnitLaw.lean#L77) · [`unitLaw_risk`](../Tripod/Probability/UnitLaw.lean#L86) · [`unitLaw_pair`](../Tripod/Probability/UnitLaw.lean#L93) · [`uniform_unit_pair`](../Tripod/Probability/UnitLaw.lean#L103)

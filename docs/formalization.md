@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **452 named theorems**. The paper points to 409 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **483 named theorems**. The paper points to 441 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -25,11 +25,13 @@ The library has **452 named theorems**. The paper points to 409 distinct declara
 | [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
 | [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
 | [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
+| [Probability.Comparison](../Tripod/Probability/Comparison.lean) | 14 |
 | [Probability.Expectation](../Tripod/Probability/Expectation.lean) | 25 |
+| [Probability.FiniteSample](../Tripod/Probability/FiniteSample.lean) | 14 |
 | [Probability.Folds](../Tripod/Probability/Folds.lean) | 15 |
 | [Probability.Samples](../Tripod/Probability/Samples.lean) | 8 |
 | [Probability.StrongLaw](../Tripod/Probability/StrongLaw.lean) | 6 |
-| [Probability.UnitLaw](../Tripod/Probability/UnitLaw.lean) | 11 |
+| [Probability.UnitLaw](../Tripod/Probability/UnitLaw.lean) | 14 |
 
 ## 2. Scalar operations on the real tripod
 
@@ -172,3 +174,8 @@ The library has **452 named theorems**. The paper points to 409 distinct declara
 - [Line 73](../paper/sections/probability.tex#L73) · [`probWeights`](../Tripod/Probability/UnitLaw.lean#L14), [`unitLaw`](../Tripod/Probability/UnitLaw.lean#L11), [`unitLaw_probability`](../Tripod/Probability/UnitLaw.lean#L18), [`integrable_unitLaw`](../Tripod/Probability/UnitLaw.lean#L24), [`integral_unitLaw`](../Tripod/Probability/UnitLaw.lean#L28), [`unitLaw_second`](../Tripod/Probability/UnitLaw.lean#L36), [`unitLaw_moments`](../Tripod/Probability/UnitLaw.lean#L39), [`unitLaw_origin`](../Tripod/Probability/UnitLaw.lean#L49), [`unitLaw_active`](../Tripod/Probability/UnitLaw.lean#L57), [`unitLaw_variance`](../Tripod/Probability/UnitLaw.lean#L63), [`uniform_unit_mean`](../Tripod/Probability/UnitLaw.lean#L74), [`uniform_unit_variance`](../Tripod/Probability/UnitLaw.lean#L77)
 - [Line 86](../paper/sections/probability.tex#L86) · [`sampleFolds`](../Tripod/Probability/Samples.lean#L10), [`sampleMean`](../Tripod/Probability/Samples.lean#L13), [`sampleRisk`](../Tripod/Probability/Samples.lean#L15), [`sample_feasible`](../Tripod/Probability/Samples.lean#L18), [`sample_risk_formula`](../Tripod/Probability/Samples.lean#L24), [`sample_variance_gap`](../Tripod/Probability/Samples.lean#L33), [`sample_minimizer`](../Tripod/Probability/Samples.lean#L38), [`sample_contraction`](../Tripod/Probability/Samples.lean#L43), [`sample_continuous`](../Tripod/Probability/Samples.lean#L66), [`empirical_measurable`](../Tripod/Probability/StrongLaw.lean#L21)
 - [Line 99](../paper/sections/probability.tex#L99) · [`empiricalMean`](../Tripod/Probability/StrongLaw.lean#L15), [`empiricalFold`](../Tripod/Probability/StrongLaw.lean#L18), [`bary_tendsto`](../Tripod/Probability/Samples.lean#L53), [`bary_clipped`](../Tripod/Probability/Samples.lean#L75), [`fold_strong_law`](../Tripod/Probability/StrongLaw.lean#L31), [`tripod_strong_law`](../Tripod/Probability/StrongLaw.lean#L40), [`sticky_strong_law`](../Tripod/Probability/StrongLaw.lean#L45), [`active_strong_law`](../Tripod/Probability/StrongLaw.lean#L53), [`clipped_strong_law`](../Tripod/Probability/StrongLaw.lean#L62)
+- [Line 116](../paper/sections/probability.tex#L116) · [`pairVariance`](../Tripod/Probability/UnitLaw.lean#L83), [`unitLaw_risk`](../Tripod/Probability/UnitLaw.lean#L86), [`unitLaw_pair`](../Tripod/Probability/UnitLaw.lean#L93), [`uniform_unit_pair`](../Tripod/Probability/UnitLaw.lean#L103)
+- [Line 131](../paper/sections/probability.tex#L131) · [`single_fold_comparison`](../Tripod/Probability/Comparison.lean#L169)
+- [Line 139](../paper/sections/probability.tex#L139) · [`rayShare`](../Tripod/Probability/Comparison.lean#L16), [`firstOnRay`](../Tripod/Probability/Comparison.lean#L91), [`directional_linear`](../Tripod/Probability/Comparison.lean#L21), [`directional_cont`](../Tripod/Probability/Comparison.lean#L32), [`directional_energy`](../Tripod/Probability/Comparison.lean#L37), [`directional_lower`](../Tripod/Probability/Comparison.lean#L41), [`triangle_directions`](../Tripod/Probability/Comparison.lean#L54), [`directional_mean`](../Tripod/Probability/Comparison.lean#L101), [`moments_from_rays`](../Tripod/Probability/Comparison.lean#L111), [`centered_directions`](../Tripod/Probability/Comparison.lean#L123), [`directional_average`](../Tripod/Probability/Comparison.lean#L140), [`planar_sample_bound`](../Tripod/Probability/Comparison.lean#L149), [`comparison_observables`](../Tripod/Probability/Comparison.lean#L182)
+- [Line 166](../paper/sections/probability.tex#L166) · [`avgReal_mean`](../Tripod/Probability/FiniteSample.lean#L18), [`avgReal_memLp`](../Tripod/Probability/FiniteSample.lean#L28), [`avgReal_variance`](../Tripod/Probability/FiniteSample.lean#L34), [`observable_memLp`](../Tripod/Probability/FiniteSample.lean#L49), [`observable_error`](../Tripod/Probability/FiniteSample.lean#L60), [`comparison_variances`](../Tripod/Probability/FiniteSample.lean#L79), [`empirical_risk_bound`](../Tripod/Probability/FiniteSample.lean#L98), [`empirical_chebyshev`](../Tripod/Probability/FiniteSample.lean#L116)
+- [Line 167](../paper/sections/probability.tex#L167) · [`fold_pair_zero`](../Tripod/Probability/FiniteSample.lean#L130), [`bary_on_line`](../Tripod/Probability/FiniteSample.lean#L139), [`sample_on_line`](../Tripod/Probability/FiniteSample.lean#L143), [`moments_on_line`](../Tripod/Probability/FiniteSample.lean#L149), [`line_variance`](../Tripod/Probability/FiniteSample.lean#L159), [`empirical_risk_line`](../Tripod/Probability/FiniteSample.lean#L172)

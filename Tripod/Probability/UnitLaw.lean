@@ -78,4 +78,30 @@ theorem uniform_unit_variance : varianceP (unitLaw fun _ => 1/3) id = 1 := by
   rw [unitLaw_variance uniform_weights,uniform_unit_mean]
   simp [radius]
 
+/-- Half the mean squared distance of two independent draws, written as
+an iterated integral. This can exceed the minimum expected squared loss. -/
+def pairVariance (μ : Measure Point) :=
+  (∫ x, (∫ y, d y x ^ 2 ∂μ) ∂μ) / 2
+
+theorem unitLaw_risk (h : probWeights p) (i : Sign) :
+    risk (unitLaw p) id (U i) = 4*(1-p i) := by
+  let := unitLaw_probability h
+  rw [risk_formula (unitLaw_second p),integral_unitLaw h,score]
+  simp only [id_eq,U,radius,label,one_pow,mul_one,h.2,unitLaw_moments h]
+  ring
+
+theorem unitLaw_pair (h : probWeights p) :
+    pairVariance (unitLaw p) = 2 * (1 - ∑ i, p i ^ 2) := by
+  change (∫ x, risk (unitLaw p) id x ∂unitLaw p) / 2 = _
+  rw [integral_unitLaw h]
+  simp_rw [unitLaw_risk h]
+  have e (i : Sign) : p i * (4 * (1 - p i)) = 4 * (p i - p i ^ 2) := by ring
+  simp_rw [e]
+  rw [← Finset.mul_sum,Finset.sum_sub_distrib,h.2]
+  ring
+
+theorem uniform_unit_pair : pairVariance (unitLaw fun _ => 1/3) = 4/3 := by
+  rw [unitLaw_pair uniform_weights]
+  norm_num [Sign,ZMod.card]
+
 end Tripod

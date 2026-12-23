@@ -99,3 +99,31 @@ example {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure
     (h.comp (fold_cont i).measurable).integral_eq
   rw [e,unitLaw_moments uniform_weights]
   norm_num
+
+open MeasureTheory ProbabilityTheory in
+example {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : ℕ → Ω → Point} (hd : ∀ j, IdentDistrib (X j) (X 0) μ μ)
+    (hi : Pairwise fun j k => IndepFun (X j) (X k) μ)
+    (h : IdentDistrib (X 0) id μ (unitLaw fun _ => 1/3)) :
+    (∫ ω, d (empiricalMean X 100 ω) O ^ 2 ∂μ) ≤ 1/100 := by
+  have hx : finiteSecond μ (X 0) := ⟨h.aemeasurable_fst,
+    (h.comp (radius_cont.pow 2).measurable).integrable_iff.mpr (integrable_unitLaw _ _)⟩
+  have e : meanP μ (X 0) = O := by
+    apply (mean_origin _ _).mpr
+    intro i
+    have m : moments μ (X 0) i = moments (unitLaw fun _ => 1/3) id i :=
+      (h.comp (fold_cont i).measurable).integral_eq
+    rw [m,unitLaw_moments uniform_weights]
+    norm_num
+  have v : varianceP μ (X 0) = 1 := by
+    rw [variance_identity hx,e]
+    have u := (h.comp (radius_cont.pow 2).measurable).integral_eq
+    simp only [Function.comp_apply,Pi.pow_apply,id_eq] at u
+    rw [u,integral_unitLaw uniform_weights]
+    simp [U,radius]
+  have b := (empirical_risk_bound hx hi hd (n := 100) (by decide)).2
+  simpa [e,v] using b
+
+example : varianceP (unitLaw fun _ => 1/3) id < pairVariance (unitLaw fun _ => 1/3) := by
+  rw [uniform_unit_variance,uniform_unit_pair]
+  norm_num
