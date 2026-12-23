@@ -2,13 +2,15 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **721 named theorems**. The paper points to 705 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **749 named theorems**. The paper points to 740 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
+| [Algebra.AdditiveRows](../Tripod/Algebra/AdditiveRows.lean) | 13 |
 | [Algebra.Coordinates](../Tripod/Algebra/Coordinates.lean) | 23 |
 | [Algebra.Determinants](../Tripod/Algebra/Determinants.lean) | 34 |
 | [Algebra.Eigenvalues](../Tripod/Algebra/Eigenvalues.lean) | 17 |
+| [Algebra.LinearMaps](../Tripod/Algebra/LinearMaps.lean) | 15 |
 | [Algebra.OrderExample](../Tripod/Algebra/OrderExample.lean) | 7 |
 | [Algebra.Scalar](../Tripod/Algebra/Scalar.lean) | 76 |
 | [Algebra.SignedRadii](../Tripod/Algebra/SignedRadii.lean) | 16 |
@@ -84,6 +86,9 @@ The library has **721 named theorems**. The paper points to 705 distinct declara
 - [Line 88](../paper/sections/coordinates.tex#L88) · [`star_sum`](../Tripod/Algebra/Coordinates.lean#L42), [`star_product`](../Tripod/Algebra/Coordinates.lean#L40), [`hermitian`](../Tripod/Algebra/Coordinates.lean#L61), [`dot_scale`](../Tripod/Algebra/Coordinates.lean#L66), [`energy`](../Tripod/Algebra/Coordinates.lean#L79), [`self_dot`](../Tripod/Geometry/Euclidean.lean#L58), [`dot_bound`](../Tripod/Geometry/Euclidean.lean#L70), [`schwarz`](../Tripod/Geometry/Euclidean.lean#L80)
 - [Line 97](../paper/sections/coordinates.tex#L97) · [`applyM`](../Tripod/Algebra/Coordinates.lean#L94), [`product`](../Tripod/Algebra/Coordinates.lean#L92), [`reduce_scale`](../Tripod/Algebra/Coordinates.lean#L51), [`homogeneous`](../Tripod/Algebra/Coordinates.lean#L97), [`id_left`](../Tripod/Algebra/Coordinates.lean#L112), [`id_right`](../Tripod/Algebra/Coordinates.lean#L114)
 - [Line 118](../paper/sections/coordinates.tex#L118) · [`matrix_failure`](../Tripod/Algebra/Coordinates.lean#L116), [`linear_failure`](../Tripod/Algebra/Coordinates.lean#L122)
+- [Line 145](../paper/sections/coordinates.tex#L145) · [`AdditiveRow`](../Tripod/Algebra/AdditiveRows.lean#L15), [`axisVector`](../Tripod/Algebra/AdditiveRows.lean#L18), [`clearCoord`](../Tripod/Algebra/AdditiveRows.lean#L20), [`axis_decomposition`](../Tripod/Algebra/AdditiveRows.lean#L22), [`axis_sum`](../Tripod/Algebra/AdditiveRows.lean#L27), [`axis_act`](../Tripod/Algebra/AdditiveRows.lean#L32), [`axis_off_assoc`](../Tripod/Algebra/AdditiveRows.lean#L37), [`right_nucleus`](../Tripod/Algebra/AdditiveRows.lean#L45), [`axis_additive`](../Tripod/Algebra/AdditiveRows.lean#L56), [`vanishes_off_axis`](../Tripod/Algebra/AdditiveRows.lean#L61), [`row_factors`](../Tripod/Algebra/AdditiveRows.lean#L70), [`unique_active_axis`](../Tripod/Algebra/AdditiveRows.lean#L76), [`row_origin`](../Tripod/Algebra/AdditiveRows.lean#L81), [`row_zero_finite_support`](../Tripod/Algebra/AdditiveRows.lean#L88), [`row_zero`](../Tripod/Algebra/AdditiveRows.lean#L104), [`additive_row_classification`](../Tripod/Algebra/AdditiveRows.lean#L109)
+- [Line 148](../paper/sections/coordinates.tex#L148) · [`AdditiveMap`](../Tripod/Algebra/LinearMaps.lean#L16), [`LinearP`](../Tripod/Algebra/LinearMaps.lean#L19), [`RowSparse`](../Tripod/Algebra/LinearMaps.lean#L22), [`columns`](../Tripod/Algebra/LinearMaps.lean#L25), [`additive_components`](../Tripod/Algebra/LinearMaps.lean#L27), [`additive_columns`](../Tripod/Algebra/LinearMaps.lean#L33), [`reduce_zeros`](../Tripod/Algebra/LinearMaps.lean#L37), [`applyM_axis`](../Tripod/Algebra/LinearMaps.lean#L43), [`recover_matrix`](../Tripod/Algebra/LinearMaps.lean#L51), [`matrix_action_injective`](../Tripod/Algebra/LinearMaps.lean#L56), [`zero_row_action`](../Tripod/Algebra/LinearMaps.lean#L62), [`sparse_action`](../Tripod/Algebra/LinearMaps.lean#L67), [`sparse_additive`](../Tripod/Algebra/LinearMaps.lean#L79), [`matrix_additive_iff`](../Tripod/Algebra/LinearMaps.lean#L91), [`sparse_order_independent`](../Tripod/Algebra/LinearMaps.lean#L99), [`represent_linear`](../Tripod/Algebra/LinearMaps.lean#L109), [`linear_representation`](../Tripod/Algebra/LinearMaps.lean#L124)
+- [Line 152](../paper/sections/coordinates.tex#L152) · [`sparse_composition`](../Tripod/Algebra/LinearMaps.lean#L137), [`sparse_product`](../Tripod/Algebra/LinearMaps.lean#L154)
 
 ## 4. Determinants and null vectors
 

@@ -201,3 +201,18 @@ example {f : Point → Point} (h : AdditiveP f) : Continuous f :=
 
 example {f : Point → Point} (h : AdditiveP f) (hu : f unit ≠ O) :
     Function.Bijective f := additive_bijective h hu
+
+example : AdditiveMap (applyM [false,true] eye) := by
+  apply (matrix_additive_iff _ (by decide) (by decide) _).mpr
+  intro i j k
+  cases i <;> cases j <;> cases k <;> simp [eye,mat2]
+
+example : ¬ AdditiveMap (applyM [false,true] (mat2 unit unit O O)) := by
+  intro h
+  have hs := (matrix_additive_iff _ (by decide) (by decide) _).mp h
+  have e : false = true := hs false false true (by simp [mat2,unit]) (by simp [mat2,unit])
+  contradiction
+
+example (f : Vec Bool → Vec Bool) (hf : LinearP f) :
+    ∃! A, RowSparse A ∧ applyM [false,true] A = f :=
+  (linear_representation [false,true] (by decide) (by decide) f).mp hf

@@ -2,6 +2,21 @@ module
 
 import Tripod
 
+-- Tripod/Algebra/AdditiveRows.lean
+#print axioms Tripod.axis_decomposition
+#print axioms Tripod.axis_sum
+#print axioms Tripod.axis_act
+#print axioms Tripod.axis_off_assoc
+#print axioms Tripod.right_nucleus
+#print axioms Tripod.axis_additive
+#print axioms Tripod.vanishes_off_axis
+#print axioms Tripod.row_factors
+#print axioms Tripod.unique_active_axis
+#print axioms Tripod.row_origin
+#print axioms Tripod.row_zero_finite_support
+#print axioms Tripod.row_zero
+#print axioms Tripod.additive_row_classification
+
 -- Tripod/Algebra/Coordinates.lean
 #print axioms Tripod.vector_comm
 #print axioms Tripod.vector_zero
@@ -81,6 +96,23 @@ import Tripod
 #print axioms Tripod.shift_matrix_spectrum
 #print axioms Tripod.spectrum_empty
 #print axioms Tripod.swap_unique
+
+-- Tripod/Algebra/LinearMaps.lean
+#print axioms Tripod.additive_components
+#print axioms Tripod.additive_columns
+#print axioms Tripod.reduce_zeros
+#print axioms Tripod.applyM_axis
+#print axioms Tripod.recover_matrix
+#print axioms Tripod.matrix_action_injective
+#print axioms Tripod.zero_row_action
+#print axioms Tripod.sparse_action
+#print axioms Tripod.sparse_additive
+#print axioms Tripod.matrix_additive_iff
+#print axioms Tripod.sparse_order_independent
+#print axioms Tripod.represent_linear
+#print axioms Tripod.linear_representation
+#print axioms Tripod.sparse_composition
+#print axioms Tripod.sparse_product
 
 -- Tripod/Algebra/OrderExample.lean
 #print axioms Tripod.same_radii_three

@@ -118,3 +118,35 @@ For the second assertion set $x=(p,q)^{\mathsf T}$ and $y=(o,r)^{\mathsf T}$. Th
 \lean{matrix_failure, linear_failure}%
 
 The equalities $A(Bv)=(AB)v$ and $A(x\m y)=Ax\m Ay$ cannot be used as general rules. In Section~\ref{sec:det} we give an explicit failure of the first identity for an invertible matrix product. Ordinary real matrices on spaces of scalar profiles will be distinguished from these tripod matrix actions.
+
+\subsection{Which matrix actions preserve addition?}\label{sec:linear}
+Let $e_j(a)$ denote the vector with entry $a$ at $j$ and $o$ elsewhere. We call $F:V_J\to V_I$ \emph{linear} if it preserves coordinatewise addition and satisfies $F(a\g x)=a\g F(x)$. These two equations make sense independently of associativity.
+
+\begin{thm}[Additive rows and linear maps]\label{thm:linear}
+Let $J$ be finite.
+\begin{enumerate}
+\item Each nonzero additive map $f:V_J\to\T$ has one of the forms
+\[
+ f(x)=p\g x_j\qquad\text{or}\qquad f(x)=p\g\overline{x_j}
+\]
+for a unique index $j$ and a unique nonzero scalar $p$.
+\item A matrix action $x\mapsto Ax$ preserves addition if and only if each row of $A$ has at most one nonzero entry. These matrices represent all linear maps $V_J\to V_I$ uniquely, independently of the enumeration of $J$.
+\item If $A$ satisfies this row condition, then $(AB)x=A(Bx)$ for every compatible matrix $B$ and list of input coordinates of $B$. If $B$ also satisfies the condition, then so does $AB$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Write $f_j(a)=f(e_j(a))$. Every $f_j$ is additive. If all vanish then $f=0$, since each vector is a finite sum of its coordinate vectors with disjoint supports. Choose $j$ with $f_j\ne0$. Theorem~\ref{thm:additive} makes $f_j$ surjective.
+
+Fix $z$ with $z_j=o$. For any $a,b\in\T$, the triple $e_j(a),e_j(b),z$ associates, since at each coordinate at least one summand vanishes. Applying $f$ and varying $a,b$ gives
+\[
+ (u\m v)\m f(z)=u\m(v\m f(z))\qquad(u,v\in\T).
+\]
+If $f(z)\ne o$, choose $u,v$ of the same radius as $f(z)$ on the two remaining rays. The two sides are $f(z)$ and $u$, a contradiction. Hence $f(z)=o$. Decomposing $x$ as $e_j(x_j)\m z$ now gives $f(x)=f_j(x_j)$. This also gives uniqueness of $j$ and $p=f_j(\mathbf1)$.
+\lean{AdditiveRow, axisVector, clearCoord, axis_decomposition, axis_sum, axis_act, axis_off_assoc, right_nucleus, axis_additive, vanishes_off_axis, row_factors, unique_active_axis, row_origin, row_zero_finite_support, row_zero, additive_row_classification}%
+
+For a linear map $F$, apply the first assertion to each output coordinate. Homogeneity gives $F(e_j(a))=a\g F(e_j(\mathbf1))$, so the matrix with columns $F(e_j(\mathbf1))$ represents $F$. Conversely, evaluating an arbitrary matrix on these coordinate vectors recovers its columns. Thus an additive matrix action must satisfy the row condition. A row with a single nonzero coefficient acts as scalar multiplication on its selected coordinate, and a zero row acts as zero. These actions are linear and independent of summation order.
+\lean{AdditiveMap, LinearP, RowSparse, columns, additive_components, additive_columns, reduce_zeros, applyM_axis, recover_matrix, matrix_action_injective, zero_row_action, sparse_action, sparse_additive, matrix_additive_iff, sparse_order_independent, represent_linear, linear_representation}%
+
+Finally, each row of $AB$ is zero or a scalar multiple of a single row of $B$. Distributivity moves that scalar through the ordered sum defining $Bx$, proving both assertions about composition.
+\end{proof}
+\lean{sparse_composition, sparse_product}%

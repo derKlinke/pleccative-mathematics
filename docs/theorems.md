@@ -1,7 +1,13 @@
 # Theorem index
 
-These 721 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 749 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
+
+## Tripod.Algebra.AdditiveRows
+
+13 named proofs
+
+[`axis_decomposition`](../Tripod/Algebra/AdditiveRows.lean#L22) · [`axis_sum`](../Tripod/Algebra/AdditiveRows.lean#L27) · [`axis_act`](../Tripod/Algebra/AdditiveRows.lean#L32) · [`axis_off_assoc`](../Tripod/Algebra/AdditiveRows.lean#L37) · [`right_nucleus`](../Tripod/Algebra/AdditiveRows.lean#L45) · [`axis_additive`](../Tripod/Algebra/AdditiveRows.lean#L56) · [`vanishes_off_axis`](../Tripod/Algebra/AdditiveRows.lean#L61) · [`row_factors`](../Tripod/Algebra/AdditiveRows.lean#L70) · [`unique_active_axis`](../Tripod/Algebra/AdditiveRows.lean#L76) · [`row_origin`](../Tripod/Algebra/AdditiveRows.lean#L81) · [`row_zero_finite_support`](../Tripod/Algebra/AdditiveRows.lean#L88) · [`row_zero`](../Tripod/Algebra/AdditiveRows.lean#L104) · [`additive_row_classification`](../Tripod/Algebra/AdditiveRows.lean#L109)
 
 ## Tripod.Algebra.Coordinates
 
@@ -20,6 +26,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 17 named proofs
 
 [`right_cancel_point`](../Tripod/Algebra/Eigenvalues.lean#L16) · [`zero_eigen_iff`](../Tripod/Algebra/Eigenvalues.lean#L21) · [`eigen_scale`](../Tripod/Algebra/Eigenvalues.lean#L26) · [`col_ne_zero`](../Tripod/Algebra/Eigenvalues.lean#L31) · [`eigen_two_iff`](../Tripod/Algebra/Eigenvalues.lean#L37) · [`diag_spectrum`](../Tripod/Algebra/Eigenvalues.lean#L57) · [`anti_spectrum`](../Tripod/Algebra/Eigenvalues.lean#L70) · [`reduce_one`](../Tripod/Algebra/Eigenvalues.lean#L96) · [`select_action`](../Tripod/Algebra/Eigenvalues.lean#L109) · [`shift_step`](../Tripod/Algebra/Eigenvalues.lean#L118) · [`shift_last`](../Tripod/Algebra/Eigenvalues.lean#L121) · [`shift_rec`](../Tripod/Algebra/Eigenvalues.lean#L124) · [`shift_spectrum`](../Tripod/Algebra/Eigenvalues.lean#L135) · [`shift_action`](../Tripod/Algebra/Eigenvalues.lean#L162) · [`shift_matrix_spectrum`](../Tripod/Algebra/Eigenvalues.lean#L171) · [`spectrum_empty`](../Tripod/Algebra/Eigenvalues.lean#L175) · [`swap_unique`](../Tripod/Algebra/Eigenvalues.lean#L179)
+
+## Tripod.Algebra.LinearMaps
+
+15 named proofs
+
+[`additive_components`](../Tripod/Algebra/LinearMaps.lean#L27) · [`additive_columns`](../Tripod/Algebra/LinearMaps.lean#L33) · [`reduce_zeros`](../Tripod/Algebra/LinearMaps.lean#L37) · [`applyM_axis`](../Tripod/Algebra/LinearMaps.lean#L43) · [`recover_matrix`](../Tripod/Algebra/LinearMaps.lean#L51) · [`matrix_action_injective`](../Tripod/Algebra/LinearMaps.lean#L56) · [`zero_row_action`](../Tripod/Algebra/LinearMaps.lean#L62) · [`sparse_action`](../Tripod/Algebra/LinearMaps.lean#L67) · [`sparse_additive`](../Tripod/Algebra/LinearMaps.lean#L79) · [`matrix_additive_iff`](../Tripod/Algebra/LinearMaps.lean#L91) · [`sparse_order_independent`](../Tripod/Algebra/LinearMaps.lean#L99) · [`represent_linear`](../Tripod/Algebra/LinearMaps.lean#L109) · [`linear_representation`](../Tripod/Algebra/LinearMaps.lean#L124) · [`sparse_composition`](../Tripod/Algebra/LinearMaps.lean#L137) · [`sparse_product`](../Tripod/Algebra/LinearMaps.lean#L154)
 
 ## Tripod.Algebra.OrderExample
 

@@ -8,6 +8,12 @@ nonzero points. The formula for all roots uses multiplication modulo three.
 order for reductions, and gives small counterexamples. Read `collapse` for
 a short obstruction to representing addition by an associative operation.
 
+[Additive rows](AdditiveRows.lean) shows that an additive map from a finite
+product to one tripod uses at most one input coordinate. [Linear maps](LinearMaps.lean)
+classifies the matrices preserving addition and proves a representation theorem.
+Every row has at most one nonzero entry. Matrix multiplication represents composition
+whenever the matrix on the left satisfies this condition.
+
 [Determinants](Determinants.lean) separates two questions about a two-by-two matrix.
 The set `detRel` solves the diagonal-product subtraction equation. The real
 number `detR` is the determinant after taking entrywise radii. Its vanishing
