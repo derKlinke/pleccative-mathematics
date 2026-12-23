@@ -19,8 +19,6 @@ instance : MetricSpace Point where
   dist_triangle := d_triangle
   eq_of_dist_eq_zero := (d_zero _ _).mp
 
-theorem radius_nonneg (x : Point) : 0 ≤ radius x := by
-  cases x <;> simp [radius]; linarith
 theorem radius_dist (x : Point) : radius x = dist x O := by cases x <;> rfl
 theorem radius_cont : Continuous radius := by
   simp_rw [funext radius_dist]
@@ -35,6 +33,27 @@ theorem radius_branch (i : Sign) {t : ℝ} (ht : 0 ≤ t) : radius (branch i t) 
   rcases ht.eq_or_lt with h|h
   · subst t; simp [radius]
   · rw [branch_pos i h]; rfl
+
+theorem rad_branch (s : Sign) (r : ℝ) : radius (branch s r) = max r 0 := by
+  unfold branch; split <;> simp [radius,max_def] <;> intro <;> linarith
+
+theorem point_rep (x : Point) : branch (label x) (radius x) = x := by
+  cases x with
+  | O => exact branch_zero _
+  | ray _ _ ha => exact branch_pos _ ha
+
+theorem product_branch (x : Point) (s : Sign) {r : ℝ} (hr : 0 ≤ r) :
+    x ⊗ₚ branch s r = branch (label x + s) (radius x * r) := by
+  rcases hr.eq_or_lt with e|e
+  · subst r; simp
+  cases x with
+  | O => simp [radius]
+  | ray i a ha => simp [branch_pos _ e, times, label, radius, branch_pos _ (mul_pos ha e)]
+
+theorem cancel_branch {i j : Sign} (hne : i ≠ j) (r : ℝ) :
+    branch i r ⊕ₚ branch j r = O := by
+  unfold branch
+  split <;> first | exact cancel _ hne | rfl
 
 theorem branch_dist (i : Sign) (a b : ℝ) :
     dist (branch i a) (branch i b) = |max a 0 - max b 0| := by

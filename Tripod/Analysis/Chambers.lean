@@ -1,6 +1,5 @@
 module
 public import Tripod.Geometry.Euclidean
-public import Tripod.Algebra.Determinants
 public import Mathlib.Analysis.Calculus.FDeriv.Partial
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 

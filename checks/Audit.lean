@@ -29,13 +29,7 @@ import Tripod
 
 -- Tripod/Algebra/Determinants.lean
 #print axioms Tripod.mult₂_apply
-#print axioms Tripod.rad_zero
-#print axioms Tripod.rad_pos
-#print axioms Tripod.rad_branch
-#print axioms Tripod.point_rep
-#print axioms Tripod.product_branch
 #print axioms Tripod.sum_zero_radii
-#print axioms Tripod.cancel_branch
 #print axioms Tripod.detR_formula
 #print axioms Tripod.detR_products
 #print axioms Tripod.detRel_zero
@@ -89,6 +83,9 @@ import Tripod
 #print axioms Tripod.swap_unique
 
 -- Tripod/Algebra/Scalar.lean
+#print axioms Tripod.radius_nonneg
+#print axioms Tripod.rad_zero
+#print axioms Tripod.rad_pos
 #print axioms Tripod.d_symm
 #print axioms Tripod.d_zero
 #print axioms Tripod.plus_O
@@ -131,6 +128,10 @@ import Tripod
 #print axioms Tripod.roots_none
 #print axioms Tripod.square_roots
 #print axioms Tripod.cube
+#print axioms Tripod.fold_abs
+#print axioms Tripod.sum_ray_iff
+#print axioms Tripod.fold_product
+#print axioms Tripod.row_ray_iff
 #print axioms Tripod.fold_short
 #print axioms Tripod.fold_exact
 #print axioms Tripod.d_nonneg
@@ -154,16 +155,12 @@ import Tripod
 #print axioms Tripod.quadratic
 
 -- Tripod/Algebra/SpectralReduction.lean
-#print axioms Tripod.sum_ray_iff
-#print axioms Tripod.fold_product
-#print axioms Tripod.row_ray_iff
 #print axioms Tripod.positivePair_iff
 #print axioms Tripod.full_support_iff
 #print axioms Tripod.spectral_reduction
 #print axioms Tripod.block_polynomial
 #print axioms Tripod.positive_test
 #print axioms Tripod.eigen_root
-#print axioms Tripod.fold_abs
 #print axioms Tripod.six_quadratics
 #print axioms Tripod.testValues_bound
 #print axioms Tripod.candidates_bound
@@ -266,12 +263,15 @@ import Tripod
 #print axioms Tripod.mode_derivative
 
 -- Tripod/Analysis/Metric.lean
-#print axioms Tripod.radius_nonneg
 #print axioms Tripod.radius_dist
 #print axioms Tripod.radius_cont
 #print axioms Tripod.branch_zero
 #print axioms Tripod.branch_pos
 #print axioms Tripod.radius_branch
+#print axioms Tripod.rad_branch
+#print axioms Tripod.point_rep
+#print axioms Tripod.product_branch
+#print axioms Tripod.cancel_branch
 #print axioms Tripod.branch_dist
 #print axioms Tripod.branch_cont
 #print axioms Tripod.half_iso

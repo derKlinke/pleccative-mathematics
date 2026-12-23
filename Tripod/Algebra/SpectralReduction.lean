@@ -1,5 +1,6 @@
 module
 public import Tripod.Algebra.Eigenvalues
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-! Two-term rows reduce exactly to real equations once the output ray
 is fixed and has positive radius. This leads to a finite spectrum test. -/
@@ -7,20 +8,6 @@ is fixed and has positive radius. This leads to a finite spectrum test. -/
 noncomputable section
 namespace Tripod
 open Point
-
-theorem sum_ray_iff (x y : Point) (k : Sign) {u : ℝ} (hu : 0 < u) :
-    x ⊕ₚ y = ray k u hu ↔ fold k x + fold k y = u := by
-  cases x <;> cases y <;> simp [plus,fold,hu.ne] <;> split_ifs <;> grind
-
-theorem fold_product (x : Point) (k j : Sign) {r : ℝ} (hr : 0 < r) :
-    fold k (x ⊗ₚ ray j r hr) = fold (k-j) x * r := by
-  cases x <;> simp [fold,times,sub_eq_iff_eq_add]
-
-theorem row_ray_iff (a b : Point) (i j k : Sign) {r s u : ℝ}
-    (hr : 0 < r) (hs : 0 < s) (hu : 0 < u) :
-    (a ⊗ₚ ray i r hr) ⊕ₚ (b ⊗ₚ ray j s hs) = ray k u hu ↔
-      fold (k-i) a * r + fold (k-j) b * s = u := by
-  rw [sum_ray_iff, fold_product, fold_product]
 
 abbrev Real₂ := Matrix (Fin 2) (Fin 2) ℝ
 
@@ -134,11 +121,6 @@ theorem eigen_root (A : M₂) (k : Sign) {u : ℝ} (hu : 0 < u)
   · exact ⟨0,(block_polynomial _ _).mpr (by simp [signedBlock,ha,hb,fold])⟩
   · exact ⟨0,(block_polynomial _ _).mpr (by simp [signedBlock,ha,hb,fold])⟩
   · exact ⟨t,((positive_test _ _).mp h).1⟩
-
-theorem fold_abs (i : Sign) (x : Point) : |fold i x| = radius x := by
-  cases x with
-  | O => simp [fold, radius]
-  | ray j a ha => simp [fold,radius]; split <;> simp [abs_of_pos ha]
 
 /-- For each eigenvalue label only two monic real quadratics are needed. -/
 theorem six_quadratics (A : M₂) (k : Sign) {u : ℝ} (hu : 0 < u)

@@ -1,6 +1,6 @@
 module
 public import Tripod.Analysis.Series
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! Determinants defined by equations and by the matrix of radii. -/
 @[expose] public section
@@ -24,41 +24,10 @@ theorem mult₂_apply (A : M₂) (v : V₂) (i : Bool) :
 def hasNull (A : M₂) : Prop :=
   ∃ v : V₂, v ≠ (fun _ => O) ∧ mult₂ A v = (fun _ => O)
 
-def label : Point → Sign
-  | O => 0
-  | ray s _ _ => s
-
-theorem rad_zero (x : Point) : radius x = 0 ↔ x = O := by
-  cases x <;> simp [radius]; linarith
-
-theorem rad_pos {x : Point} (h : x ≠ O) : 0 < radius x :=
-  lt_of_le_of_ne (radius_nonneg x) (Ne.symm (mt (rad_zero x).mp h))
-
-theorem rad_branch (s : Sign) (r : ℝ) : radius (branch s r) = max r 0 := by
-  unfold branch; split <;> simp [radius,max_def] <;> intro <;> linarith
-
-theorem point_rep (x : Point) : branch (label x) (radius x) = x := by
-  cases x with
-  | O => exact branch_zero _
-  | ray _ _ ha => exact branch_pos _ ha
-
-theorem product_branch (x : Point) (s : Sign) {r : ℝ} (hr : 0 ≤ r) :
-    x ⊗ₚ branch s r = branch (label x + s) (radius x * r) := by
-  rcases hr.eq_or_lt with e|e
-  · subst r; simp
-  cases x with
-  | O => simp [radius]
-  | ray i a ha => simp [branch_pos _ e, times, label, radius, branch_pos _ (mul_pos ha e)]
-
 theorem sum_zero_radii {x y : Point} (h : x ⊕ₚ y = O) : radius x = radius y := by
   have e := step_distance x y
   rw [h, ← radius_dist] at e
   exact e
-
-theorem cancel_branch {i j : Sign} (hne : i ≠ j) (r : ℝ) :
-    branch i r ⊕ₚ branch j r = O := by
-  unfold branch
-  split <;> first | exact cancel _ hne | rfl
 
 def mainProd (A : M₂) := A false false ⊗ₚ A true true
 def crossProd (A : M₂) := A false true ⊗ₚ A true false

@@ -22,6 +22,20 @@ def radius : Point → ℝ
   | O => 0
   | ray _ a _ => a
 
+/-- The label at the root is a convention. Recovering a point from its
+label and radius is independent of this choice. -/
+def label : Point → Sign
+  | O => 0
+  | ray s _ _ => s
+
+theorem radius_nonneg (x : Point) : 0 ≤ radius x := by
+  cases x <;> simp [radius]; linarith
+theorem rad_zero (x : Point) : radius x = 0 ↔ x = O := by
+  cases x <;> simp [radius]; linarith
+
+theorem rad_pos {x : Point} (h : x ≠ O) : 0 < radius x :=
+  lt_of_le_of_ne (radius_nonneg x) (Ne.symm (mt (rad_zero x).mp h))
+
 def d : Point → Point → ℝ
   | O, y => radius y
   | x, O => radius x
@@ -297,6 +311,25 @@ theorem cube (s : Sign) :
 def fold (i : Sign) : Point → ℝ
   | O => 0
   | ray s a _ => if i = s then a else -a
+
+theorem fold_abs (i : Sign) (x : Point) : |fold i x| = radius x := by
+  cases x with
+  | O => simp [fold, radius]
+  | ray j a ha => simp [fold,radius]; split <;> simp [abs_of_pos ha]
+
+theorem sum_ray_iff (x y : Point) (k : Sign) {u : ℝ} (hu : 0 < u) :
+    x ⊕ₚ y = ray k u hu ↔ fold k x + fold k y = u := by
+  cases x <;> cases y <;> simp [plus,fold,hu.ne] <;> split_ifs <;> grind
+
+theorem fold_product (x : Point) (k j : Sign) {r : ℝ} (hr : 0 < r) :
+    fold k (x ⊗ₚ ray j r hr) = fold (k-j) x * r := by
+  cases x <;> simp [fold,times,sub_eq_iff_eq_add]
+
+theorem row_ray_iff (a b : Point) (i j k : Sign) {r s u : ℝ}
+    (hr : 0 < r) (hs : 0 < s) (hu : 0 < u) :
+    (a ⊗ₚ ray i r hr) ⊕ₚ (b ⊗ₚ ray j s hs) = ray k u hu ↔
+      fold (k-i) a * r + fold (k-j) b * s = u := by
+  rw [sum_ray_iff, fold_product, fold_product]
 
 theorem fold_short (i : Sign) (x y : Point) :
     |fold i x - fold i y| ≤ d x y := by
