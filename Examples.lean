@@ -1,0 +1,33 @@
+module
+import Tripod
+
+open Tripod Tripod.Point
+
+example : diff (ray 0 3 (by norm_num)) (ray 0 7 (by norm_num)) =
+    {ray 1 4 (by norm_num), ray 2 4 (by norm_num)} := by
+  rw [diff_in _ _ _ (by norm_num), (others_two _ _).1]
+  norm_num
+
+example : diff (ray 2 3 (by norm_num)) (ray 0 7 (by norm_num)) =
+    {ray 2 10 (by norm_num)} := by
+  rw [diff_across _ _ (by decide)]
+  norm_num
+
+example : divide (ray 0 12 (by norm_num)) (ray 1 3 (by norm_num)) (by simp) =
+    ray 2 4 (by norm_num) := by
+  rw [division_formula]
+  have h : (0 : Sign) - 1 = 2 := by decide
+  rw [h]; norm_num
+
+example : roots 2 (ray 1 9 (by norm_num)) = {ray 2 3 (by norm_num)} := by
+  have h : (2 : Sign) = -1 := by decide
+  have r : (9 : ℝ) ^ (↑(2 : ℕ) : ℝ)⁻¹ = 3 := by
+    norm_num
+  rw [square_roots, h]
+  simp only [rootAt, r]
+
+example : roots 3 (ray 2 8 (by norm_num)) = ∅ :=
+  roots_none _ (by decide) (by decide) (by decide)
+
+example : power (ray 1 2 (by norm_num)) 3 = ray 0 8 (by norm_num) := by
+  rw [cube]; norm_num

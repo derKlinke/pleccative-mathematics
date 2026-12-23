@@ -1,0 +1,16 @@
+.lake/
+__pycache__/
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.zip
+/Tripod.tex
+/Tripod.pdf
+/Analysis.tex
+/Analysis.pdf
+/verification.txt
+/Audit.lean
