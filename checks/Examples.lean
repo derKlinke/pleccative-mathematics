@@ -48,3 +48,12 @@ example : specP (applyM (List.finRange 3) (shiftMatrix 2 (U 1))) = ∅ := by
 
 example : specP (mult₂ threeMatrix) =
     {unit, ray 0 4 (by norm_num), ray 0 5 (by norm_num)} := threeMatrix_spectrum
+
+-- On this region the ordinary Jacobian is nonzero, even though the
+-- determinant of radii vanishes and there is a nonzero null vector.
+example : detR paradoxA = 0 ∧
+    (fderiv ℝ (actionR paradoxA ![0,0]) ![1,2]).det = 2 :=
+  ⟨(kernel_criterion _).mp paradox_null,
+    paradox_jacobian (r := ![1,2]) (by norm_num) (by norm_num)⟩
+
+example : ¬ DifferentiableAt ℝ (actionR shear ![0,1]) ![1,1] := shear_cusp

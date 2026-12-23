@@ -1,0 +1,104 @@
+\section{Differential calculus on products of tripods}\label{sec:deriv}
+Let $I$ be finite, $K=\R_{\ge0}^I$, and $\sigma\in C^I$. The closed orthant with labels $\sigma$ is parametrized by
+\[
+ \Phi_\sigma(r)_i=[\sigma_i,r_i],\qquad r\in K .
+\]
+For evaluation on $\R^I$ we extend each coordinate by $B_{\sigma_i}(t)=[\sigma_i,\max(t,0)]$. This extension will only be differentiated within $K$ at boundary points.
+
+\begin{prop}[Orthants and their intersections]
+The charts cover $\T^I$ and restrict to isometries from the Euclidean orthant $(K,\|\cdot\|_2)$ onto their images. For $r,s\in K$, $\Phi_\sigma(r)=\Phi_\tau(s)$ if and only if $r=s$ and $r_i=0$ whenever $\sigma_i\ne\tau_i$. A map $f:\T^I\to X$ to a topological space is continuous if and only if every extended chart composition $f\circ\Phi_\sigma$ is continuous.
+\end{prop}
+\begin{proof}
+Write $R(x)_i=\rho(x_i)$. The identity $R\Phi_\sigma(r)=r$ on $K$ gives injectivity. Choosing the labels of the nonzero coordinates of $x$ gives a chart containing $x$. The intersection and distance formulas now follow coordinatewise. For continuity, the chart images are the closed sets $\{x:\Phi_\sigma(R(x))=x\}$. On such a set $f=(f\circ\Phi_\sigma)\circ R$, which proves sufficiency by the finite closed cover. Necessity follows from continuity of each chart.
+\end{proof}
+\lean{radii_chart, chart_covers, chart_gluing, chart_distance_sq, charts_continuous_iff}
+
+\begin{defn}[Differential in a closed orthant]
+Let $E$ be a real normed space and $f:\T^I\to E$. Write $f_\sigma=f\circ\Phi_\sigma$. We write $D_\sigma f(r)=L$ if $L:\R^I\to E$ is linear and
+\[
+ f_\sigma(r+h)=f_\sigma(r)+Lh+o(\|h\|_2)
+ \quad\text{as }h\to0,\quad r+h\in K .
+\]
+\end{defn}
+The differential is unique since $K$ is convex with nonempty interior. On the interior it agrees with the ordinary Fréchet derivative. The sum and real product rules hold. Postcomposition by a differentiable map and precomposition by a differentiable map of orthants satisfy the chain rule, with the latter derivative taken within the source orthant.
+\lean{orthant_unique, HasChartDeriv.unique, HasChartDeriv.interior, HasChartDeriv.add}
+\lean{HasChartDeriv.mul, HasChartDeriv.post, HasChartDeriv.pullback}
+
+\begin{prop}[Compatibility on a face]
+Suppose $\Phi_\sigma(r)=\Phi_\tau(r)$ and both differentials exist. If $v\in K$ vanishes on every coordinate where the labels differ, then $D_\sigma f(r)v=D_\tau f(r)v$.
+At a local minimum of a real profile $f_\sigma$ on $K$, $D_\sigma f(r)v\ge0$ for every $v\in K$. At an interior minimum $D_\sigma f(r)=0$.
+\end{prop}
+\begin{proof}
+The paths $t\mapsto\Phi_\sigma(r+tv)$ and $t\mapsto\Phi_\tau(r+tv)$ agree for $t\ge0$. Applying the chain rule from the right gives the first assertion. At a minimum, the right derivative in a feasible direction is nonnegative. At an interior point both a direction and its negative are feasible.
+\end{proof}
+\lean{HasChartDeriv.outgoing, HasChartDeriv.face, HasChartDeriv.min_nonneg, HasChartDeriv.interior_min}
+
+\newpage
+\subsection{The squared-distance function and projection}\label{sec:projection}
+For $x\in\T^I$ fixed, write $q_x(y)=D(x,y)^2$ and $c_i=F_{\sigma_i}(x_i)$. The scalar identity
+\[
+ d(x_i,[\sigma_i,t])^2=(t-F_{\sigma_i}(x_i))^2,\qquad t\ge0,
+\]
+is the distance formula on the same ray and on distinct rays, respectively. Thus $(q_x)_\sigma(r)=\|r-c\|_2^2$. In particular the Euclidean gradient and the derivative of the gradient are
+\[
+ \nabla(q_x)_\sigma(r)=2(r-c),\qquad
+ D(\nabla(q_x)_\sigma)(r)=2\,\mathrm{Id}.
+\]
+At a boundary point the Hessian is that of the displayed quadratic extension. Its bilinear form $2\langle v,w\rangle$ is positive definite. For $r,r+h\in K$ the exact expansion is
+\[
+ q_x(\Phi_\sigma(r+h))=q_x(\Phi_\sigma(r))
+     +2\langle r-c,h\rangle+\|h\|_2^2.
+\]
+These formulas follow by differentiating the real coordinate squares and expanding each square. The Euclidean pairing identifies the differential with the gradient vector.
+\lean{square_fold, chart_distance_to, pairing_apply, pairing_basis, square_differential}
+\lean{square_hessian, hessian_form, hessian_pos, square_taylor}
+
+\begin{thm}[Metric projection]\label{thm:projection}
+Let $P_\sigma x=\Phi_\sigma(c_+)$ with $(c_+)_i=\max(c_i,0)$. For all $y\in\Phi_\sigma(K)$,
+\[
+ D(x,P_\sigma x)^2+D(P_\sigma x,y)^2\le D(x,y)^2 .
+\]
+In particular $P_\sigma x$ is the unique nearest point to $x$ in the closed orthant. The map $P_\sigma$ fixes that orthant pointwise and is $1$-Lipschitz.
+\end{thm}
+\begin{proof}
+For $u\ge0$ and $a\in\R$,
+\[
+ (a_+-a)^2+(u-a_+)^2\le(u-a)^2.
+\]
+For $a\ge0$ equality holds. For $a<0$ the difference between the right and left sides is $-2au\ge0$. Sum over all coordinates. Equality of competing minimum distances forces the distance between the minimizers to vanish. Finally, each fold is $1$-Lipschitz and $a\mapsto a_+$ is a contraction in the weak sense. Apply the isometry of the chart.
+\end{proof}
+\lean{project_fixed, projection_bound, projection_optimal, project_short}
+
+\newpage
+\subsection{Jacobian matrices and cancellation}\label{sec:jac}
+Let $A$ be a two-by-two tripod matrix. For prescribed input and output labels $\sigma,\tau\in C^2$ define a real matrix $J=J_{\tau,\sigma}(A)$ and an open region $\Omega(J)$ by
+\[
+ J_{ij}=F_{\tau_i-\sigma_j}(A_{ij}),\qquad
+ \Omega(J)=\{r\in\R^2:r>0,\ Jr>0\}.
+\]
+Inequalities between vectors in this display are strict in every coordinate. Define the radius profile $H_\sigma(r)=R(A\Phi_\sigma(r))$.
+
+\begin{thm}[Local matrix formula]\label{thm:jac}
+For $r,s>0$,
+\[
+ A\Phi_\sigma(r)=\Phi_\tau(s)\quad\Longleftrightarrow\quad Jr=s .
+\]
+Consequently, on $\Omega(J)$ the profile $H_\sigma$ equals $r\mapsto Jr$ and its Jacobian determinant is $\det J$. If $\det J\ne0$, it maps $\Omega(J)$ bijectively onto $\Omega(J^{-1})$ with inverse $s\mapsto J^{-1}s$.
+\end{thm}
+\begin{proof}
+The two-term folding equivalence in Theorem~\ref{thm:block} applies to each row, since both target radii are positive. It gives precisely $Jr=s$. Positivity defines an open set, so the equality of profiles gives equality of their derivatives there. The remaining assertions follow from ordinary real matrix inversion.
+\end{proof}
+\lean{chart_action_iff, cell_open, cell_action, cell_derivative, cell_jacobian, cell_bijection}
+
+For a nonzero eigenvalue $[k,u]$ with both input coordinates nonzero, $\tau_i=k+\sigma_i$. Hence $J=M_{k,\sigma_2-\sigma_1}$. The spectral reduction is a special case of the local matrix formula.
+\lean{eigen_jacobian}
+
+The matrix $A=\left(\begin{smallmatrix}U_0&U_0\\U_1&U_0\end{smallmatrix}\right)$ of Section~\ref{sec:det} has $\delta(A)=0$. With $\sigma=\tau=(0,0)$, however,
+\[
+ J=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad
+ \Omega(J)=\{0<r_1<r_2\},\qquad \det J=2 .
+\]
+Here $\delta$ tests the global zero fibre, whereas $\det J$ describes the local action in the specified orthants.
+
+Finally consider the shear $S$ of Section~\ref{sec:det}, with $\sigma=(0,1)$. For $t>-1$ the first coordinate of its radius profile at $(1+t,1)$ is $|t|$. Differentiability at $(1,1)$ would imply differentiability of $|t|$ at zero by composition with an affine line and a coordinate projection. Thus cancellation can prevent differentiability even at an interior point of the input orthant.
+\lean{paradox_block, paradox_jacobian, shear_abs, shear_cusp}

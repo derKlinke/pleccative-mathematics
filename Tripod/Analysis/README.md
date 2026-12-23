@@ -7,3 +7,10 @@
 3. [Functions](Functions.lean) proves continuity estimates and studies homogeneous maps.
 4. [Junction](Junction.lean) treats **real** amplitudes carried by the branches,
    including a Kirchhoff condition and an energy-preserving scattering map.
+5. [Chambers](Chambers.lean) defines the derivative within a closed orthant.
+   Theorems on shared faces and extrema keep track of the junctions.
+6. [Gradients](Gradients.lean) computes the gradient and Hessian of squared
+   distance, then proves the metric projection inequality.
+7. [Jacobians](Jacobians.lean) identifies the signed real matrices on open
+   regions of a two-coordinate matrix action. See `shear_cusp` for a
+   failure of differentiability at the boundary of two regions.

@@ -1,6 +1,6 @@
 # Theorem index
 
-These 278 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 331 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -33,11 +33,29 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`sum_ray_iff`](../Tripod/Algebra/SpectralReduction.lean#L11) · [`fold_product`](../Tripod/Algebra/SpectralReduction.lean#L15) · [`row_ray_iff`](../Tripod/Algebra/SpectralReduction.lean#L19) · [`positivePair_iff`](../Tripod/Algebra/SpectralReduction.lean#L37) · [`full_support_iff`](../Tripod/Algebra/SpectralReduction.lean#L46) · [`spectral_reduction`](../Tripod/Algebra/SpectralReduction.lean#L63) · [`block_polynomial`](../Tripod/Algebra/SpectralReduction.lean#L90) · [`positive_test`](../Tripod/Algebra/SpectralReduction.lean#L100) · [`eigen_root`](../Tripod/Algebra/SpectralReduction.lean#L129) · [`fold_abs`](../Tripod/Algebra/SpectralReduction.lean#L138) · [`six_quadratics`](../Tripod/Algebra/SpectralReduction.lean#L144) · [`testValues_bound`](../Tripod/Algebra/SpectralReduction.lean#L164) · [`candidates_bound`](../Tripod/Algebra/SpectralReduction.lean#L173) · [`candidate_rule`](../Tripod/Algebra/SpectralReduction.lean#L180) · [`spectrum_subset`](../Tripod/Algebra/SpectralReduction.lean#L193) · [`spectrum_finite`](../Tripod/Algebra/SpectralReduction.lean#L203) · [`spectrum_bound`](../Tripod/Algebra/SpectralReduction.lean#L206) · [`threeMatrix_vectors`](../Tripod/Algebra/SpectralReduction.lean#L214) · [`threeMatrix_excludes_eight`](../Tripod/Algebra/SpectralReduction.lean#L225) · [`threeMatrix_spectrum`](../Tripod/Algebra/SpectralReduction.lean#L236)
 
+## Tripod.Analysis.Chambers
+
+22 named proofs
+
+[`radii_nonneg`](../Tripod/Analysis/Chambers.lean#L21) · [`radii_chart`](../Tripod/Analysis/Chambers.lean#L23) · [`chart_covers`](../Tripod/Analysis/Chambers.lean#L26) · [`chart_cont`](../Tripod/Analysis/Chambers.lean#L29) · [`chart_gluing`](../Tripod/Analysis/Chambers.lean#L32) · [`square_fold`](../Tripod/Analysis/Chambers.lean#L49) · [`chart_distance_sq`](../Tripod/Analysis/Chambers.lean#L64) · [`chart_distance_to`](../Tripod/Analysis/Chambers.lean#L72) · [`orthant_nhds`](../Tripod/Analysis/Chambers.lean#L77) · [`orthant_unique`](../Tripod/Analysis/Chambers.lean#L82) · [`HasChartDeriv.unique`](../Tripod/Analysis/Chambers.lean#L95) · [`HasChartDeriv.interior`](../Tripod/Analysis/Chambers.lean#L98) · [`HasChartDeriv.post`](../Tripod/Analysis/Chambers.lean#L102) · [`HasChartDeriv.pullback`](../Tripod/Analysis/Chambers.lean#L107) · [`HasChartDeriv.outgoing`](../Tripod/Analysis/Chambers.lean#L113) · [`HasChartDeriv.face`](../Tripod/Analysis/Chambers.lean#L123) · [`HasChartDeriv.min_nonneg`](../Tripod/Analysis/Chambers.lean#L137) · [`radii_cont`](../Tripod/Analysis/Chambers.lean#L145) · [`charts_continuous_iff`](../Tripod/Analysis/Chambers.lean#L148) · [`HasChartDeriv.add`](../Tripod/Analysis/Chambers.lean#L171) · [`HasChartDeriv.mul`](../Tripod/Analysis/Chambers.lean#L175) · [`HasChartDeriv.interior_min`](../Tripod/Analysis/Chambers.lean#L180)
+
 ## Tripod.Analysis.Functions
 
 12 named proofs
 
 [`homogeneous_maps`](../Tripod/Analysis/Functions.lean#L8) · [`homogeneous_cont`](../Tripod/Analysis/Functions.lean#L14) · [`homogeneous_additive`](../Tripod/Analysis/Functions.lean#L20) · [`product_bound`](../Tripod/Analysis/Functions.lean#L25) · [`continuous_product`](../Tripod/Analysis/Functions.lean#L30) · [`translation_short`](../Tripod/Analysis/Functions.lean#L43) · [`sum_bound`](../Tripod/Analysis/Functions.lean#L60) · [`continuous_sum`](../Tripod/Analysis/Functions.lean#L66) · [`powers_cont`](../Tripod/Analysis/Functions.lean#L76) · [`polynomial_cont`](../Tripod/Analysis/Functions.lean#L81) · [`prefix_cont`](../Tripod/Analysis/Functions.lean#L86) · [`expP_cont`](../Tripod/Analysis/Functions.lean#L89)
+
+## Tripod.Analysis.Gradients
+
+13 named proofs
+
+[`pairing_apply`](../Tripod/Analysis/Gradients.lean#L16) · [`pairing_basis`](../Tripod/Analysis/Gradients.lean#L19) · [`squareGradient_apply`](../Tripod/Analysis/Gradients.lean#L30) · [`square_differential`](../Tripod/Analysis/Gradients.lean#L33) · [`square_hessian`](../Tripod/Analysis/Gradients.lean#L46) · [`hessian_form`](../Tripod/Analysis/Gradients.lean#L50) · [`hessian_pos`](../Tripod/Analysis/Gradients.lean#L54) · [`square_taylor`](../Tripod/Analysis/Gradients.lean#L62) · [`projectR_nonneg`](../Tripod/Analysis/Gradients.lean#L76) · [`project_fixed`](../Tripod/Analysis/Gradients.lean#L80) · [`projection_bound`](../Tripod/Analysis/Gradients.lean#L89) · [`projection_optimal`](../Tripod/Analysis/Gradients.lean#L102) · [`project_short`](../Tripod/Analysis/Gradients.lean#L112)
+
+## Tripod.Analysis.Jacobians
+
+18 named proofs
+
+[`asLinear_mul`](../Tripod/Analysis/Jacobians.lean#L28) · [`asLinear_det`](../Tripod/Analysis/Jacobians.lean#L33) · [`strict_open`](../Tripod/Analysis/Jacobians.lean#L38) · [`planeR_chart`](../Tripod/Analysis/Jacobians.lean#L45) · [`chart_action_iff`](../Tripod/Analysis/Jacobians.lean#L49) · [`cell_open`](../Tripod/Analysis/Jacobians.lean#L60) · [`cell_action`](../Tripod/Analysis/Jacobians.lean#L66) · [`cell_radii`](../Tripod/Analysis/Jacobians.lean#L70) · [`cell_derivative`](../Tripod/Analysis/Jacobians.lean#L74) · [`cell_jacobian`](../Tripod/Analysis/Jacobians.lean#L80) · [`eigen_jacobian`](../Tripod/Analysis/Jacobians.lean#L85) · [`inverse_left`](../Tripod/Analysis/Jacobians.lean#L91) · [`inverse_right`](../Tripod/Analysis/Jacobians.lean#L97) · [`cell_bijection`](../Tripod/Analysis/Jacobians.lean#L103) · [`paradox_block`](../Tripod/Analysis/Jacobians.lean#L118) · [`paradox_jacobian`](../Tripod/Analysis/Jacobians.lean#L122) · [`shear_abs`](../Tripod/Analysis/Jacobians.lean#L132) · [`shear_cusp`](../Tripod/Analysis/Jacobians.lean#L138)
 
 ## Tripod.Analysis.Junction
 

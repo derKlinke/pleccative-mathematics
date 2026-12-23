@@ -175,6 +175,30 @@ import Tripod
 #print axioms Tripod.threeMatrix_excludes_eight
 #print axioms Tripod.threeMatrix_spectrum
 
+-- Tripod/Analysis/Chambers.lean
+#print axioms Tripod.radii_nonneg
+#print axioms Tripod.radii_chart
+#print axioms Tripod.chart_covers
+#print axioms Tripod.chart_cont
+#print axioms Tripod.chart_gluing
+#print axioms Tripod.square_fold
+#print axioms Tripod.chart_distance_sq
+#print axioms Tripod.chart_distance_to
+#print axioms Tripod.orthant_nhds
+#print axioms Tripod.orthant_unique
+#print axioms Tripod.HasChartDeriv.unique
+#print axioms Tripod.HasChartDeriv.interior
+#print axioms Tripod.HasChartDeriv.post
+#print axioms Tripod.HasChartDeriv.pullback
+#print axioms Tripod.HasChartDeriv.outgoing
+#print axioms Tripod.HasChartDeriv.face
+#print axioms Tripod.HasChartDeriv.min_nonneg
+#print axioms Tripod.radii_cont
+#print axioms Tripod.charts_continuous_iff
+#print axioms Tripod.HasChartDeriv.add
+#print axioms Tripod.HasChartDeriv.mul
+#print axioms Tripod.HasChartDeriv.interior_min
+
 -- Tripod/Analysis/Functions.lean
 #print axioms Tripod.homogeneous_maps
 #print axioms Tripod.homogeneous_cont
@@ -188,6 +212,41 @@ import Tripod
 #print axioms Tripod.polynomial_cont
 #print axioms Tripod.prefix_cont
 #print axioms Tripod.expP_cont
+
+-- Tripod/Analysis/Gradients.lean
+#print axioms Tripod.pairing_apply
+#print axioms Tripod.pairing_basis
+#print axioms Tripod.squareGradient_apply
+#print axioms Tripod.square_differential
+#print axioms Tripod.square_hessian
+#print axioms Tripod.hessian_form
+#print axioms Tripod.hessian_pos
+#print axioms Tripod.square_taylor
+#print axioms Tripod.projectR_nonneg
+#print axioms Tripod.project_fixed
+#print axioms Tripod.projection_bound
+#print axioms Tripod.projection_optimal
+#print axioms Tripod.project_short
+
+-- Tripod/Analysis/Jacobians.lean
+#print axioms Tripod.asLinear_mul
+#print axioms Tripod.asLinear_det
+#print axioms Tripod.strict_open
+#print axioms Tripod.planeR_chart
+#print axioms Tripod.chart_action_iff
+#print axioms Tripod.cell_open
+#print axioms Tripod.cell_action
+#print axioms Tripod.cell_radii
+#print axioms Tripod.cell_derivative
+#print axioms Tripod.cell_jacobian
+#print axioms Tripod.eigen_jacobian
+#print axioms Tripod.inverse_left
+#print axioms Tripod.inverse_right
+#print axioms Tripod.cell_bijection
+#print axioms Tripod.paradox_block
+#print axioms Tripod.paradox_jacobian
+#print axioms Tripod.shear_abs
+#print axioms Tripod.shear_cusp
 
 -- Tripod/Analysis/Junction.lean
 #print axioms Tripod.balanced_iff
