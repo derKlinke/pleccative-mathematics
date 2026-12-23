@@ -19,6 +19,7 @@ public import Tripod.Analysis.Additive
 public import Tripod.Analysis.CantorZeros
 public import Tripod.Analysis.Chambers
 public import Tripod.Analysis.Decode
+public import Tripod.Analysis.ExpFibres
 public import Tripod.Analysis.ExtremalWords
 public import Tripod.Analysis.Functions
 public import Tripod.Analysis.Gradients
@@ -29,6 +30,8 @@ public import Tripod.Analysis.Metric
 public import Tripod.Analysis.PiOverFour
 public import Tripod.Analysis.PrefixWidth
 public import Tripod.Analysis.Series
+public import Tripod.Analysis.SignedLevels
+public import Tripod.Analysis.SignedSeries
 public import Tripod.Analysis.TaylorTails
 public import Tripod.Analysis.UnitExponential
 public import Tripod.Analysis.ZeroBounds

@@ -1,6 +1,6 @@
 # Theorem index
 
-These 874 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 917 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -117,6 +117,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`zero_radius_bound`](../Tripod/Analysis/Decode.lean#L14) · [`zero_next_small`](../Tripod/Analysis/Decode.lean#L21) · [`zero_off_ray`](../Tripod/Analysis/Decode.lean#L28) · [`zero_no_tie`](../Tripod/Analysis/Decode.lean#L42) · [`zero_recursion`](../Tripod/Analysis/Decode.lean#L57) · [`decoded_admissible`](../Tripod/Analysis/Decode.lean#L75) · [`radius_difference`](../Tripod/Analysis/Decode.lean#L94) · [`decode_zero`](../Tripod/Analysis/Decode.lean#L103) · [`unitZeros_image`](../Tripod/Analysis/Decode.lean#L118) · [`zero_bijection`](../Tripod/Analysis/Decode.lean#L125) · [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
 
+## Tripod.Analysis.ExpFibres
+
+17 named proofs
+
+[`prefix_sign_step`](../Tripod/Analysis/ExpFibres.lean#L17) · [`lifted_radius`](../Tripod/Analysis/ExpFibres.lean#L34) · [`lifted_prefix_sum`](../Tripod/Analysis/ExpFibres.lean#L44) · [`signed_negate`](../Tripod/Analysis/ExpFibres.lean#L53) · [`exponential_signed`](../Tripod/Analysis/ExpFibres.lean#L60) · [`branch_lipschitz`](../Tripod/Analysis/ExpFibres.lean#L77) · [`exp_level_signed`](../Tripod/Analysis/ExpFibres.lean#L86) · [`exp_level_subset`](../Tripod/Analysis/ExpFibres.lean#L94) · [`exp_level_dimension`](../Tripod/Analysis/ExpFibres.lean#L98) · [`exp_level_hausdorff`](../Tripod/Analysis/ExpFibres.lean#L104) · [`exp_level_closed`](../Tripod/Analysis/ExpFibres.lean#L112) · [`exp_level_length`](../Tripod/Analysis/ExpFibres.lean#L115) · [`exp_level_nowhere_dense`](../Tripod/Analysis/ExpFibres.lean#L124) · [`exp_fibre_subset`](../Tripod/Analysis/ExpFibres.lean#L133) · [`exp_fibre_dimension`](../Tripod/Analysis/ExpFibres.lean#L136) · [`exp_fibre_length`](../Tripod/Analysis/ExpFibres.lean#L139) · [`exp_fibre_nowhere_dense`](../Tripod/Analysis/ExpFibres.lean#L142)
+
 ## Tripod.Analysis.ExtremalWords
 
 7 named proofs
@@ -177,6 +183,18 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 [`step_distance`](../Tripod/Analysis/Series.lean#L10) · [`series_limit`](../Tripod/Analysis/Series.lean#L17) · [`prefix_bound`](../Tripod/Analysis/Series.lean#L25) · [`radius_power`](../Tripod/Analysis/Series.lean#L40) · [`radius_product`](../Tripod/Analysis/Series.lean#L45) · [`term_size`](../Tripod/Analysis/Series.lean#L48) · [`exp_exists`](../Tripod/Analysis/Series.lean#L52) · [`expP_limit`](../Tripod/Analysis/Series.lean#L58) · [`size_limit`](../Tripod/Analysis/Series.lean#L61) · [`exp_error`](../Tripod/Analysis/Series.lean#L67) · [`origin_exp`](../Tripod/Analysis/Series.lean#L75) · [`pos_exp`](../Tripod/Analysis/Series.lean#L81) · [`e_value`](../Tripod/Analysis/Series.lean#L106) · [`negative_prefix`](../Tripod/Analysis/Series.lean#L108) · [`negative_exp`](../Tripod/Analysis/Series.lean#L113) · [`series_not_exp_law`](../Tripod/Analysis/Series.lean#L132)
 
+## Tripod.Analysis.SignedLevels
+
+11 named proofs
+
+[`signed_prefix`](../Tripod/Analysis/SignedLevels.lean#L15) · [`signed_cover`](../Tripod/Analysis/SignedLevels.lean#L37) · [`patch_cover`](../Tripod/Analysis/SignedLevels.lean#L54) · [`patch_width`](../Tripod/Analysis/SignedLevels.lean#L58) · [`tail_scale`](../Tripod/Analysis/SignedLevels.lean#L78) · [`tail_cost`](../Tripod/Analysis/SignedLevels.lean#L89) · [`patch_null`](../Tripod/Analysis/SignedLevels.lean#L108) · [`simple_hausdorff`](../Tripod/Analysis/SignedLevels.lean#L118) · [`signed_hausdorff`](../Tripod/Analysis/SignedLevels.lean#L122) · [`signed_dimension`](../Tripod/Analysis/SignedLevels.lean#L126) · [`signed_null`](../Tripod/Analysis/SignedLevels.lean#L129)
+
+## Tripod.Analysis.SignedSeries
+
+14 named proofs
+
+[`skipSigns_zero`](../Tripod/Analysis/SignedSeries.lean#L28) · [`skipSigns_succ`](../Tripod/Analysis/SignedSeries.lean#L30) · [`taylor_abs`](../Tripod/Analysis/SignedSeries.lean#L34) · [`signed_summable`](../Tripod/Analysis/SignedSeries.lean#L37) · [`signed_tail_bound`](../Tripod/Analysis/SignedSeries.lean#L43) · [`signed_bound`](../Tripod/Analysis/SignedSeries.lean#L48) · [`signed_at_zero`](../Tripod/Analysis/SignedSeries.lean#L53) · [`taylor_antidiagonal`](../Tripod/Analysis/SignedSeries.lean#L59) · [`signed_translation`](../Tripod/Analysis/SignedSeries.lean#L70) · [`signed_simple`](../Tripod/Analysis/SignedSeries.lean#L111) · [`signed_remainder`](../Tripod/Analysis/SignedSeries.lean#L126) · [`signed_level_split`](../Tripod/Analysis/SignedSeries.lean#L157) · [`signed_local`](../Tripod/Analysis/SignedSeries.lean#L165) · [`signed_deriv`](../Tripod/Analysis/SignedSeries.lean#L192)
+
 ## Tripod.Analysis.TaylorTails
 
 15 named proofs
@@ -197,9 +215,9 @@ Run `make refresh` after editing Lean files to update line references and the de
 
 ## Tripod.Analysis.ZeroDimension
 
-7 named proofs
+8 named proofs
 
-[`zero_cover`](../Tripod/Analysis/ZeroDimension.lean#L18) · [`cylinder_width`](../Tripod/Analysis/ZeroDimension.lean#L21) · [`prefix_cost_limit`](../Tripod/Analysis/ZeroDimension.lean#L34) · [`cylinder_cost`](../Tripod/Analysis/ZeroDimension.lean#L49) · [`hausdorff_zero`](../Tripod/Analysis/ZeroDimension.lean#L64) · [`zero_dimension`](../Tripod/Analysis/ZeroDimension.lean#L74) · [`unitZeros_null`](../Tripod/Analysis/ZeroDimension.lean#L83)
+[`zero_cover`](../Tripod/Analysis/ZeroDimension.lean#L18) · [`cylinder_width`](../Tripod/Analysis/ZeroDimension.lean#L21) · [`prefix_cost_limit`](../Tripod/Analysis/ZeroDimension.lean#L34) · [`binary_cover_zero`](../Tripod/Analysis/ZeroDimension.lean#L51) · [`dimension_zero_of_null`](../Tripod/Analysis/ZeroDimension.lean#L75) · [`hausdorff_zero`](../Tripod/Analysis/ZeroDimension.lean#L85) · [`zero_dimension`](../Tripod/Analysis/ZeroDimension.lean#L94) · [`unitZeros_null`](../Tripod/Analysis/ZeroDimension.lean#L97)
 
 ## Tripod.Analysis.ZeroEquations
 

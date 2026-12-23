@@ -284,3 +284,10 @@ example : Module.finrank ℝ (Submodule.span ℝ (starSolutions (Real.pi/2) 4)) 
   change m 4 = 2
   norm_num [show 2 * (Real.pi/2) = Real.pi by ring, Real.pi_ne_zero] at h
   exact h
+
+-- No restriction on the input radius. The zero fibre is uncountable on
+-- a unit segment, yet even the full fibre has dimension and length zero.
+example : dimH {x : Point | expP x = O} = 0 := exp_fibre_dimension O
+example : lengthMeasure {x : Point | expP x = O} = 0 := exp_fibre_length O
+example : IsNowhereDense {x : Point | radius (expP x) = 1} := exp_level_nowhere_dense 1
+example (z : ℝ) : dimH {x : ℝ | ∃ c, signedSeries c x = z} = 0 := signed_dimension z

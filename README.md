@@ -29,6 +29,7 @@ The proof library is written in Lean 4 with Mathlib.
 | Why does the exponential vanish at radius π/4? | [The alternating itinerary](Tripod/Analysis/PiOverFour.lean) |
 | Where are the first and last zeros in (0, 1)? | [Equations](Tripod/Analysis/ZeroEquations.lean) and [certified intervals](Tripod/Analysis/ZeroBounds.lean) |
 | How much of the interval do the zeros occupy? | [Hausdorff dimension zero](Tripod/Analysis/ZeroDimension.lean) |
+| Can the exponential be constant along an interval? | [All level sets have dimension zero](Tripod/Analysis/ExpFibres.lean) via [signed series](Tripod/Analysis/SignedLevels.lean) |
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |
 | Can the unit circle rotate continuously? | [Classification of the 72 chord isometries](Tripod/Geometry/CircleSymmetry.lean) |
 | How does integration count the junction? | [Length and Green’s identity](Tripod/Measure/README.md) |

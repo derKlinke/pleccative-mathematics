@@ -1,4 +1,4 @@
-\section{Zeros of the ordered exponential}\label{sec:zeros}
+\section{Zeros and level sets of the ordered exponential}\label{sec:zeros}
 The values $\EP(o)=U_0$ and $\EP(U_1)=\p r$ force a zero between the two inputs, since the image of a connected path joining different open rays contains the vertex. In fact there are continuum many such zeros. We identify them by recording which summand determines the surviving sign at each step.
 
 \subsection{From partial sums to binary sequences}
@@ -90,9 +90,9 @@ Partition $Z$ according to the initial $k$ bits of its code. By \eqref{eq:prefix
 \]
 The largest diameter also tends to zero, so the definition of Hausdorff measure gives the result. On the line $\mathcal H^1$ coincides with Lebesgue measure.
 \end{proof}
-\lean{zeroCylinder, zero_cover, cylinder_width, prefix_cost_limit, cylinder_cost, hausdorff_zero, zero_dimension, unitZeros_null}%
+\lean{zeroCylinder, zero_cover, cylinder_width, prefix_cost_limit, binary_cover_zero, dimension_zero_of_null, hausdorff_zero, zero_dimension, unitZeros_null}%
 
-\subsection{The first and last zeros}
+\subsection{Extremal zeros on the unit interval}
 Write $\overline{w}$ for the infinite repetition of a finite word $w$. With $\omega=(-1+\mathrm i\sqrt3)/2$ as in Theorem~\ref{thm:unit-exp}, define the real functions
 \[
  \Phi_z(t)=\frac{4\operatorname{Re}(z e^{\omega t})-e^t}{3}
@@ -195,3 +195,68 @@ The two rules give admissible infinite words. At the first difference from any o
 \end{tikzpicture}
 \caption{Successive magnifications around $\tau(\overline{0})$ (vertical mark). Each row rescales the interval at its left to the full width. The bars show the spans of the two possible continuations. The shaded region identifies the interval expanded in the next row. Each displayed closed interval lies inside the corresponding gap.}\label{fig:zero-gaps}
 \end{figure}
+
+\subsection{Level sets at arbitrary radii}\label{sec:global-levels}
+For large inputs the Taylor terms may grow before they decrease, so the early comparisons in an itinerary need not satisfy the rules of $\Sigma$. A different argument applies to every level of the exponential on the whole tripod.
+
+For a sequence $\epsilon\in\{-1,1\}^{\N}$ put
+\[
+ f_\epsilon(t)=\sum_{n=0}^\infty\epsilon_n\frac{t^n}{n!},
+ \qquad (S\epsilon)_n=\epsilon_{n+1}.
+\]
+All signs are now free. For $z\in\R$ let $L_z=\{t\in\R:f_\epsilon(t)=z\text{ for some }\epsilon\}$. This set is a union over uncountably many functions. Discreteness of the zeros of each individual function would give no dimension bound for the union.
+\lean{signedSeries, skipSigns, signedLevel, simpleLevel, taylor_abs, signed_summable, signed_at_zero, signed_bound}%
+
+\begin{thm}[Level sets of signed exponential series]\label{thm:levels}
+For every $z\in\R$ and every $s>0$ one has $\mathcal H^s(L_z)=0$. In particular $L_z$ has Hausdorff dimension zero and Lebesgue measure zero.
+\end{thm}
+\begin{proof}
+\emph{Reduction to simple roots.}
+The binomial theorem and absolute convergence give
+\begin{equation}\label{eq:shift}
+ f_\epsilon(x+h)=\sum_{k=0}^\infty f_{S^k\epsilon}(x)\frac{h^k}{k!}.
+\end{equation}
+Indeed the double series is absolutely bounded by $e^{|x|+|h|}$. The coefficient of $h$ shows that $f_\epsilon'=f_{S\epsilon}$. For $|h|\le1$ the terms of degree at least two have absolute sum at most $e^{|x|}|h|^2$, by \eqref{eq:small-tail}.
+\lean{taylor_antidiagonal, signed_translation, signed_remainder, signed_deriv}%
+
+Write $L_z^*$ for the set of points admitting a witness $\epsilon$ with $f_\epsilon(x)=z$ and $f_{S\epsilon}(x)\ne0$. If $f_\epsilon(x)=0$, some shift has nonzero value at $x$, since otherwise \eqref{eq:shift} with $h=-x$ gives $\epsilon_0=0$. Choosing the shift immediately before the first nonzero one proves $L_0=L_0^*$. At a multiple root of $f_\epsilon-z$, the first derivative itself vanishes. Consequently
+\[
+ L_z\subseteq L_z^*\cup L_0^* .
+\]
+\lean{skipSigns_zero, skipSigns_succ, signed_simple, signed_level_split}%
+
+\emph{Uniform bounds on a countable cover.}
+For $x\in L_z^*$ fix a witness. By the nonzero derivative there are a bounded open interval $I$ with rational endpoints containing $x$ and an integer $m\ge1$ such that
+\begin{equation}\label{eq:local-level}
+ |y-x|\le m|f_\epsilon(y)-z|\qquad(y\in I).
+\end{equation}
+It suffices to treat those $x$ that admit such a witness for a fixed pair $(I,m)$. Choose $B>0$ bounding $|y|$ on $I$. For each of the $2^k$ possible prefixes of length $k$, take the set of these points admitting a witness with that prefix. If $x,y$ belong to the same such set, with witnesses $\epsilon,\eta$, then
+\[
+ |y-x|\le m|f_\epsilon(y)-f_\eta(y)|\le 2m T_k(B).
+\]
+The last inequality follows by subtracting the common first $k$ terms.
+\lean{signed_local, signed_tail_bound, signed_prefix, rootEstimate, rootPatch, signed_cover, rootCylinder, patch_cover, patch_width}%
+
+For $s>0$ put $a=2^{1/s}$. Since $a^k T_k(B)\le T_k(aB)$ term by term, the total cost satisfies
+\[
+ 2^k\bigl(2m T_k(B)\bigr)^s\le\bigl(2m T_k(aB)\bigr)^s\longrightarrow0 .
+\]
+The diameters tend to zero as well. Countable subadditivity over the pairs $(I,m)$ proves the assertion.
+\end{proof}
+\lean{tail_scale, tail_cost, patch_null, simple_hausdorff, signed_hausdorff, signed_dimension, signed_null}%
+
+\begin{cor}[Fibres on the whole tripod]\label{cor:global}
+For every $r\ge0$ the set $\{x\in\T:\rho(\EP(x))=r\}$ has Hausdorff dimension zero, has zero length and is nowhere dense. The same holds for every fibre $\EP^{-1}(\{p\})$, in particular for the full zero set.
+\end{cor}
+\begin{proof}
+Fix $x\in\T$ and put $t=\rho(x)$. We can choose a single sequence of signs such that
+\[
+ \rho(P_n(x))=\left|\sum_{j<n}\epsilon_j\,\frac{t^j}{j!}\right|
+ \qquad\text{for every }n .
+\]
+Indeed, if the current signed sum is $u$ and the next radius is $v$, the next tripod radius is either $|u+v|$ or $|u-v|$. This follows from the two cases of addition and holds for either sign of $u$. Starting at zero, choose the corresponding sign at each step. Passage to the limit gives $\rho(\EP(x))=|f_\epsilon(t)|$. Negating every sign if necessary shows $t\in L_{\rho(\EP(x))}$.
+\lean{prefix_sign_step, liftedPrefix, prefixSigns, lifted_radius, lifted_prefix_sum, signed_negate, exponential_signed}%
+
+The level at $r$ therefore lies in $\bigcup_{i\in C}B_i(L_r)$. The maps $B_i$ are $1$-Lipschitz, so Theorem~\ref{thm:levels} gives the dimension bound. On each open ray the radii form a Lebesgue null set, hence the total length is zero by the definition in Section~\ref{sec:length}. The level is closed by continuity of $\rho\circ\EP$. Since every open ball of positive radius has positive length by Proposition~\ref{prop:length}, this closed set has empty interior. Each fibre is contained in the level at the radius of its target.
+\end{proof}
+\lean{branch_lipschitz, expRadiusLevel, exp_level_signed, exp_level_subset, exp_level_dimension, exp_level_hausdorff, exp_level_closed, exp_level_length, exp_level_nowhere_dense, exp_fibre_subset, exp_fibre_dimension, exp_fibre_length, exp_fibre_nowhere_dense}%

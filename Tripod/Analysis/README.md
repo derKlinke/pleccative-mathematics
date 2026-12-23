@@ -34,3 +34,16 @@
 - [An exact zero](PiOverFour.lean) sums the signed terms for the alternating code `0101…` to obtain `1 − cos t + sin t`. This gives the radius π/4 on both nonidentity rays.
 - [Bounds](ZeroBounds.lean) certifies the three numerical enclosures using rational arithmetic and a Taylor remainder.
 - [Extremal words](ExtremalWords.lean) constructs the left and right endpoints for any admissible prefix. [Zero gaps](ZeroGaps.lean) proves the bounds behind the three magnifications in the paper.
+
+## Level sets on the whole tripod
+
+[Signed series](SignedSeries.lean) permits every choice of signs for the
+real exponential series. Differentiation shifts the signs. [Signed
+levels](SignedLevels.lean) shows that even the union of all real solutions
+at a fixed level, over all choices of signs, has Hausdorff dimension zero.
+
+[Exponential fibres](ExpFibres.lean) chooses one real sequence of signs that
+recovers all prefix radii by absolute value. As a result every set of
+inputs with a given output radius is nowhere dense, has length zero and
+has Hausdorff dimension zero. This applies at every input radius. The
+Cantor description above concerns the open unit segment.

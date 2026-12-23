@@ -414,6 +414,25 @@ import Tripod
 #print axioms Tripod.zero_bijection
 #print axioms Tripod.zero_cardinality
 
+-- Tripod/Analysis/ExpFibres.lean
+#print axioms Tripod.prefix_sign_step
+#print axioms Tripod.lifted_radius
+#print axioms Tripod.lifted_prefix_sum
+#print axioms Tripod.signed_negate
+#print axioms Tripod.exponential_signed
+#print axioms Tripod.branch_lipschitz
+#print axioms Tripod.exp_level_signed
+#print axioms Tripod.exp_level_subset
+#print axioms Tripod.exp_level_dimension
+#print axioms Tripod.exp_level_hausdorff
+#print axioms Tripod.exp_level_closed
+#print axioms Tripod.exp_level_length
+#print axioms Tripod.exp_level_nowhere_dense
+#print axioms Tripod.exp_fibre_subset
+#print axioms Tripod.exp_fibre_dimension
+#print axioms Tripod.exp_fibre_length
+#print axioms Tripod.exp_fibre_nowhere_dense
+
 -- Tripod/Analysis/ExtremalWords.lean
 #print axioms Tripod.extremal_prefix
 #print axioms Tripod.state_succ
@@ -589,6 +608,35 @@ import Tripod
 #print axioms Tripod.negative_exp
 #print axioms Tripod.series_not_exp_law
 
+-- Tripod/Analysis/SignedLevels.lean
+#print axioms Tripod.signed_prefix
+#print axioms Tripod.signed_cover
+#print axioms Tripod.patch_cover
+#print axioms Tripod.patch_width
+#print axioms Tripod.tail_scale
+#print axioms Tripod.tail_cost
+#print axioms Tripod.patch_null
+#print axioms Tripod.simple_hausdorff
+#print axioms Tripod.signed_hausdorff
+#print axioms Tripod.signed_dimension
+#print axioms Tripod.signed_null
+
+-- Tripod/Analysis/SignedSeries.lean
+#print axioms Tripod.skipSigns_zero
+#print axioms Tripod.skipSigns_succ
+#print axioms Tripod.taylor_abs
+#print axioms Tripod.signed_summable
+#print axioms Tripod.signed_tail_bound
+#print axioms Tripod.signed_bound
+#print axioms Tripod.signed_at_zero
+#print axioms Tripod.taylor_antidiagonal
+#print axioms Tripod.signed_translation
+#print axioms Tripod.signed_simple
+#print axioms Tripod.signed_remainder
+#print axioms Tripod.signed_level_split
+#print axioms Tripod.signed_local
+#print axioms Tripod.signed_deriv
+
 -- Tripod/Analysis/TaylorTails.lean
 #print axioms Tripod.taylor_pos
 #print axioms Tripod.taylor_nonneg
@@ -640,7 +688,8 @@ import Tripod
 #print axioms Tripod.zero_cover
 #print axioms Tripod.cylinder_width
 #print axioms Tripod.prefix_cost_limit
-#print axioms Tripod.cylinder_cost
+#print axioms Tripod.binary_cover_zero
+#print axioms Tripod.dimension_zero_of_null
 #print axioms Tripod.hausdorff_zero
 #print axioms Tripod.zero_dimension
 #print axioms Tripod.unitZeros_null
