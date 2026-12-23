@@ -74,3 +74,16 @@ Taking $t=\tau(d)$ and applying \eqref{eq:code-slope} to $G_c$ gives \eqref{eq:p
 Every sequence in $\Sigma$ has a unique decomposition into the two words $0$ and $01$. At each zero, take the following bit with it precisely when that bit is a one. The next unparsed bit is again a zero. Conversely, replacing the bits $0$ and $1$ of an arbitrary sequence by $0$ and $01$, respectively, produces a sequence in $\Sigma$. This substitution is continuous since $k$ input bits determine at least $k$ output bits. Its composition with $\tau$ is a continuous bijection from the compact space $\{0,1\}^{\N}$ onto $Z\subset\R$, hence a homeomorphism. Identifying binary sequences with ternary expansions using the digits $0,2$ gives the assertion.
 \end{proof}
 \lean{shiftBits, expandBits, nextWord, parseBits, expand_admissible, nextWord_admissible, nextWord_expand, parse_expand, expand_parse, expandBits_continuous, binaryZeros, binaryZeroHomeo, cantorZeroHomeo, zero_cantor, zero_compact}%
+
+\begin{cor}[Hausdorff dimension]\label{cor:dimension}
+For every $s>0$, $\mathcal H^s(Z)=0$. In particular $Z$ has Hausdorff dimension zero and Lebesgue measure zero.
+\end{cor}
+\begin{proof}
+Partition $Z$ according to the initial $k$ bits of its code. By \eqref{eq:prefixwidth} these at most $2^k$ sets have diameter at most $12/(k+2)!$. For $a=2^{1/s}$ their total $s$-dimensional cost is at most
+\[
+ 2^k\left(\frac{12}{(k+2)!}\right)^s
+ = \frac14\left(\frac{12a^{k+2}}{(k+2)!}\right)^s \longrightarrow 0 .
+\]
+The largest diameter also tends to zero, so the definition of Hausdorff measure gives the result. On the line $\mathcal H^1$ coincides with Lebesgue measure.
+\end{proof}
+\lean{zeroCylinder, zero_cover, cylinder_width, prefix_cost_limit, cylinder_cost, hausdorff_zero, zero_dimension, unitZeros_null}%

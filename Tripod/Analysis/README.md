@@ -25,3 +25,4 @@
 - [Decoding](Decode.lean) recovers a unique sequence from each zero on the open unit segment. The admissible sequences start with zero and have no consecutive ones.
 - [Prefix estimates](PrefixWidth.lean) bound the change in a root by `12 / (k+2)!` for two codes with the same first `k` bits.
 - [Cantor set](CantorZeros.lean) constructs a homeomorphism from the middle-thirds Cantor set to the zero radii. Each binary digit encodes one block, either `0` or `01`.
+- [Hausdorff dimension](ZeroDimension.lean) uses the same prefix bound to prove that the zero set has vanishing Hausdorff measure in every positive dimension, including ordinary length.

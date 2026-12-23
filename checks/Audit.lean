@@ -492,6 +492,15 @@ import Tripod
 #print axioms Tripod.exp_second_unit
 #print axioms Tripod.exp_third_unit
 
+-- Tripod/Analysis/ZeroDimension.lean
+#print axioms Tripod.zero_cover
+#print axioms Tripod.cylinder_width
+#print axioms Tripod.prefix_cost_limit
+#print axioms Tripod.cylinder_cost
+#print axioms Tripod.hausdorff_zero
+#print axioms Tripod.zero_dimension
+#print axioms Tripod.unitZeros_null
+
 -- Tripod/Analysis/ZeroSet.lean
 #print axioms Tripod.incoming_step
 #print axioms Tripod.initial_prefix

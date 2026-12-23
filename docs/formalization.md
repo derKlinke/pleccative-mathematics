@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **653 named theorems**. The paper points to 628 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **660 named theorems**. The paper points to 636 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -29,6 +29,7 @@ The library has **653 named theorems**. The paper points to 628 distinct declara
 | [Analysis.Series](../Tripod/Analysis/Series.lean) | 16 |
 | [Analysis.TaylorTails](../Tripod/Analysis/TaylorTails.lean) | 15 |
 | [Analysis.UnitExponential](../Tripod/Analysis/UnitExponential.lean) | 19 |
+| [Analysis.ZeroDimension](../Tripod/Analysis/ZeroDimension.lean) | 7 |
 | [Analysis.ZeroSet](../Tripod/Analysis/ZeroSet.lean) | 16 |
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
@@ -154,6 +155,7 @@ The library has **653 named theorems**. The paper points to 628 distinct declara
 - [Line 58](../paper/sections/zeros.tex#L58) · [`unitZeros`](../Tripod/Analysis/ZeroSet.lean#L114), [`unitZeros_symmetry`](../Tripod/Analysis/ZeroSet.lean#L116), [`unitZeros_positive`](../Tripod/Analysis/ZeroSet.lean#L129), [`spacedCode`](../Tripod/Analysis/ZeroSet.lean#L136), [`spaced_admissible`](../Tripod/Analysis/ZeroSet.lean#L139), [`spaced_injective`](../Tripod/Analysis/ZeroSet.lean#L147), [`zeroEmbedding_injective`](../Tripod/Analysis/ZeroSet.lean#L156), [`unitZeros_uncountable`](../Tripod/Analysis/ZeroSet.lean#L161), [`zero_cardinality`](../Tripod/Analysis/Decode.lean#L128)
 - [Line 72](../paper/sections/zeros.tex#L72) · [`samePrefix`](../Tripod/Analysis/PrefixWidth.lean#L11), [`prefixWidth`](../Tripod/Analysis/PrefixWidth.lean#L13), [`codeSign_prefix`](../Tripod/Analysis/PrefixWidth.lean#L20), [`codeTail_prefix`](../Tripod/Analysis/PrefixWidth.lean#L26), [`codeValue_prefix`](../Tripod/Analysis/PrefixWidth.lean#L31), [`codeRoot_change`](../Tripod/Analysis/PrefixWidth.lean#L43), [`codeRoot_distance`](../Tripod/Analysis/PrefixWidth.lean#L56), [`prefixWidth_limit`](../Tripod/Analysis/PrefixWidth.lean#L64), [`eventually_samePrefix`](../Tripod/Analysis/PrefixWidth.lean#L70), [`codeRoot_continuous`](../Tripod/Analysis/PrefixWidth.lean#L79)
 - [Line 76](../paper/sections/zeros.tex#L76) · [`shiftBits`](../Tripod/Analysis/CantorZeros.lean#L12), [`expandBits`](../Tripod/Analysis/CantorZeros.lean#L15), [`nextWord`](../Tripod/Analysis/CantorZeros.lean#L20), [`parseBits`](../Tripod/Analysis/CantorZeros.lean#L23), [`expand_admissible`](../Tripod/Analysis/CantorZeros.lean#L37), [`nextWord_admissible`](../Tripod/Analysis/CantorZeros.lean#L56), [`nextWord_expand`](../Tripod/Analysis/CantorZeros.lean#L66), [`parse_expand`](../Tripod/Analysis/CantorZeros.lean#L74), [`expand_parse`](../Tripod/Analysis/CantorZeros.lean#L82), [`expandBits_continuous`](../Tripod/Analysis/CantorZeros.lean#L102), [`binaryZeros`](../Tripod/Analysis/CantorZeros.lean#L118), [`binaryZeroHomeo`](../Tripod/Analysis/CantorZeros.lean#L129), [`cantorZeroHomeo`](../Tripod/Analysis/CantorZeros.lean#L134), [`zero_cantor`](../Tripod/Analysis/CantorZeros.lean#L137), [`zero_compact`](../Tripod/Analysis/CantorZeros.lean#L139)
+- [Line 89](../paper/sections/zeros.tex#L89) · [`zeroCylinder`](../Tripod/Analysis/ZeroDimension.lean#L15), [`zero_cover`](../Tripod/Analysis/ZeroDimension.lean#L18), [`cylinder_width`](../Tripod/Analysis/ZeroDimension.lean#L21), [`prefix_cost_limit`](../Tripod/Analysis/ZeroDimension.lean#L34), [`cylinder_cost`](../Tripod/Analysis/ZeroDimension.lean#L49), [`hausdorff_zero`](../Tripod/Analysis/ZeroDimension.lean#L64), [`zero_dimension`](../Tripod/Analysis/ZeroDimension.lean#L74), [`unitZeros_null`](../Tripod/Analysis/ZeroDimension.lean#L83)
 
 ## 9. The unit circle and trigonometric coordinates
 

@@ -1,6 +1,6 @@
 # Theorem index
 
-These 653 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 660 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -140,6 +140,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 19 named proofs
 
 [`star_isometry`](../Tripod/Analysis/UnitExponential.lean#L11) · [`star_power`](../Tripod/Analysis/UnitExponential.lean#L17) · [`star_term`](../Tripod/Analysis/UnitExponential.lean#L22) · [`star_prefix`](../Tripod/Analysis/UnitExponential.lean#L26) · [`star_exp`](../Tripod/Analysis/UnitExponential.lean#L32) · [`partial_distance_three`](../Tripod/Analysis/UnitExponential.lean#L37) · [`unit_prefix_ray`](../Tripod/Analysis/UnitExponential.lean#L49) · [`unit_term_fold`](../Tripod/Analysis/UnitExponential.lean#L63) · [`unit_prefix_fold`](../Tripod/Analysis/UnitExponential.lean#L70) · [`cubicPhase_cube`](../Tripod/Analysis/UnitExponential.lean#L92) · [`cubicPhase_coeff`](../Tripod/Analysis/UnitExponential.lean#L97) · [`phase_hasSum`](../Tripod/Analysis/UnitExponential.lean#L113) · [`unitRadius_trig`](../Tripod/Analysis/UnitExponential.lean#L128) · [`unitRadius_fold`](../Tripod/Analysis/UnitExponential.lean#L135) · [`unitRadius_approx`](../Tripod/Analysis/UnitExponential.lean#L143) · [`unitRadius_bounds`](../Tripod/Analysis/UnitExponential.lean#L152) · [`unitRadius_pos`](../Tripod/Analysis/UnitExponential.lean#L159) · [`exp_second_unit`](../Tripod/Analysis/UnitExponential.lean#L161) · [`exp_third_unit`](../Tripod/Analysis/UnitExponential.lean#L169)
+
+## Tripod.Analysis.ZeroDimension
+
+7 named proofs
+
+[`zero_cover`](../Tripod/Analysis/ZeroDimension.lean#L18) · [`cylinder_width`](../Tripod/Analysis/ZeroDimension.lean#L21) · [`prefix_cost_limit`](../Tripod/Analysis/ZeroDimension.lean#L34) · [`cylinder_cost`](../Tripod/Analysis/ZeroDimension.lean#L49) · [`hausdorff_zero`](../Tripod/Analysis/ZeroDimension.lean#L64) · [`zero_dimension`](../Tripod/Analysis/ZeroDimension.lean#L74) · [`unitZeros_null`](../Tripod/Analysis/ZeroDimension.lean#L83)
 
 ## Tripod.Analysis.ZeroSet
 

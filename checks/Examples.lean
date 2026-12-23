@@ -172,3 +172,9 @@ example : Nonempty (cantorSet ≃ₜ unitZeros 2) := by
   exact zero_cantor
 
 example : IsClosed (unitZeros 1) := zero_compact.isClosed
+
+example : dimH (unitZeros 2) = 0 := by
+  rw [unitZeros_symmetry, zero_dimension]
+
+example : MeasureTheory.volume (unitZeros 2) = 0 := by
+  rw [unitZeros_symmetry, unitZeros_null]
