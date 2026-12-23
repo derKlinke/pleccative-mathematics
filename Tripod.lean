@@ -15,6 +15,7 @@ public import Tripod.Analysis.Series
 public import Tripod.Geometry.Circle
 public import Tripod.Geometry.Euclidean
 public import Tripod.Geometry.Routes
+public import Tripod.Measure.Area
 public import Tripod.Measure.Green
 public import Tripod.Measure.Integral
 public import Tripod.Measure.Length

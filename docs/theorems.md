@@ -1,6 +1,6 @@
 # Theorem index
 
-These 369 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 387 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.Coordinates
@@ -92,6 +92,12 @@ Run `make refresh` after editing Lean files to update line references and the de
 10 named proofs
 
 [`Route.wave_cont`](../Tripod/Geometry/Routes.lean#L66) · [`Route.wave_period`](../Tripod/Geometry/Routes.lean#L71) · [`Route.wave_unit`](../Tripod/Geometry/Routes.lean#L75) · [`Route.initial`](../Tripod/Geometry/Routes.lean#L81) · [`Route.trig`](../Tripod/Geometry/Routes.lean#L88) · [`four_period`](../Tripod/Geometry/Routes.lean#L94) · [`six_period`](../Tripod/Geometry/Routes.lean#L99) · [`six_at_two_pi`](../Tripod/Geometry/Routes.lean#L105) · [`six_not_two_pi`](../Tripod/Geometry/Routes.lean#L115) · [`graph_length`](../Tripod/Geometry/Routes.lean#L123)
+
+## Tripod.Measure.Area
+
+18 named proofs
+
+[`box_area`](../Tripod/Measure/Area.lean#L17) · [`tripod_fubini`](../Tripod/Measure/Area.lean#L23) · [`quadrant_fubini`](../Tripod/Measure/Area.lean#L28) · [`disc_measurable`](../Tripod/Measure/Area.lean#L41) · [`disc_iff`](../Tripod/Measure/Area.lean#L45) · [`disc_slice`](../Tripod/Measure/Area.lean#L49) · [`disc_finite`](../Tripod/Measure/Area.lean#L55) · [`slice_integral`](../Tripod/Measure/Area.lean#L64) · [`quarter_unit`](../Tripod/Measure/Area.lean#L73) · [`quarter_area`](../Tripod/Measure/Area.lean#L85) · [`disc_area_real`](../Tripod/Measure/Area.lean#L98) · [`disc_area`](../Tripod/Measure/Area.lean#L112) · [`disc_derivative`](../Tripod/Measure/Area.lean#L116) · [`area_derivative_unit`](../Tripod/Measure/Area.lean#L124) · [`radius_level_null`](../Tripod/Measure/Area.lean#L128) · [`circle_area_zero`](../Tripod/Measure/Area.lean#L136) · [`cell_image_volume`](../Tripod/Measure/Area.lean#L150) · [`cell_change_variables`](../Tripod/Measure/Area.lean#L160)
 
 ## Tripod.Measure.Green
 

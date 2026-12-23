@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **369 named theorems**. The paper points to 317 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **387 named theorems**. The paper points to 335 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -21,6 +21,7 @@ The library has **369 named theorems**. The paper points to 317 distinct declara
 | [Geometry.Circle](../Tripod/Geometry/Circle.lean) | 20 |
 | [Geometry.Euclidean](../Tripod/Geometry/Euclidean.lean) | 13 |
 | [Geometry.Routes](../Tripod/Geometry/Routes.lean) | 10 |
+| [Measure.Area](../Tripod/Measure/Area.lean) | 18 |
 | [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
 | [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
 | [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
@@ -143,3 +144,13 @@ The library has **369 named theorems**. The paper points to 317 distinct declara
 - [Line 67](../paper/sections/integration.tex#L67) · [`laplace_eigen_pair`](../Tripod/Measure/Green.lean#L77), [`laplace_orthogonal`](../Tripod/Measure/Green.lean#L89), [`rayleigh_quotient`](../Tripod/Measure/Green.lean#L96), [`laplace_nonneg`](../Tripod/Measure/Green.lean#L101)
 - [Line 72](../paper/sections/integration.tex#L72) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123), [`harmonic_second`](../Tripod/Measure/Green.lean#L128), [`oscillation_equation`](../Tripod/Measure/Green.lean#L144), [`oscillation_flux`](../Tripod/Measure/Green.lean#L149)
 - [Line 73](../paper/sections/integration.tex#L73) · [`symmetric_mode`](../Tripod/Measure/Green.lean#L153), [`balanced_mode`](../Tripod/Measure/Green.lean#L159), [`distinct_modes`](../Tripod/Measure/Green.lean#L165)
+
+## 11. Area on the product of two tripods
+
+[LaTeX source](../paper/sections/area.tex)
+
+- [Line 9](../paper/sections/area.tex#L9) · [`box_area`](../Tripod/Measure/Area.lean#L17), [`tripod_fubini`](../Tripod/Measure/Area.lean#L23), [`quadrant_fubini`](../Tripod/Measure/Area.lean#L28)
+- [Line 27](../paper/sections/area.tex#L27) · [`disc_measurable`](../Tripod/Measure/Area.lean#L41), [`disc_iff`](../Tripod/Measure/Area.lean#L45), [`disc_slice`](../Tripod/Measure/Area.lean#L49), [`disc_finite`](../Tripod/Measure/Area.lean#L55), [`slice_integral`](../Tripod/Measure/Area.lean#L64)
+- [Line 28](../paper/sections/area.tex#L28) · [`quarter_unit`](../Tripod/Measure/Area.lean#L73), [`quarter_area`](../Tripod/Measure/Area.lean#L85), [`disc_area_real`](../Tripod/Measure/Area.lean#L98), [`disc_area`](../Tripod/Measure/Area.lean#L112), [`disc_derivative`](../Tripod/Measure/Area.lean#L116), [`area_derivative_unit`](../Tripod/Measure/Area.lean#L124)
+- [Line 29](../paper/sections/area.tex#L29) · [`radius_level_null`](../Tripod/Measure/Area.lean#L128), [`circle_area_zero`](../Tripod/Measure/Area.lean#L136)
+- [Line 41](../paper/sections/area.tex#L41) · [`cell_image_volume`](../Tripod/Measure/Area.lean#L150), [`cell_change_variables`](../Tripod/Measure/Area.lean#L160)

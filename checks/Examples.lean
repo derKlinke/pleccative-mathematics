@@ -66,3 +66,10 @@ example : (∫ x in Metric.ball O 1, radius x ^ 2 ∂lengthMeasure) = 1 := by
 example {b : Amplitude} (hb : b ∈ balanced) :
     starPair (oscillation (Real.pi/2) 1 1 0) (oscillation (Real.pi/2) 0 2 b) = 0 :=
   distinct_modes hb
+
+example : areaMeasure.real (disc 1) = 9 * Real.pi / 4 := by
+  rw [disc_area_real zero_le_one]
+  ring
+
+example : deriv (fun r => areaMeasure.real (disc r)) 1 =
+    9 * ∫ t in (0:ℝ)..Q, speed t := area_derivative_unit

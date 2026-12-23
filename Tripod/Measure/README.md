@@ -13,3 +13,9 @@ It treats the vertex flux and outer boundary terms separately. The domain
 in `StarField.boundary` imposes Kirchhoff matching at the centre and a
 Dirichlet condition at the three outer endpoints. `laplace_orthogonal`
 concerns ordinary real edge functions.
+
+[Area](Area.lean) equips the product with product length. Start with
+`quadrant_fubini` and `disc_slice`, then compare `area_derivative_unit`
+with the independent calculation in
+[Routes](../Geometry/Routes.lean). The final two theorems concern ordinary
+Lebesgue measure in a single open orthant.

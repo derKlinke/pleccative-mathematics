@@ -363,6 +363,26 @@ import Tripod
 #print axioms Tripod.six_not_two_pi
 #print axioms Tripod.graph_length
 
+-- Tripod/Measure/Area.lean
+#print axioms Tripod.box_area
+#print axioms Tripod.tripod_fubini
+#print axioms Tripod.quadrant_fubini
+#print axioms Tripod.disc_measurable
+#print axioms Tripod.disc_iff
+#print axioms Tripod.disc_slice
+#print axioms Tripod.disc_finite
+#print axioms Tripod.slice_integral
+#print axioms Tripod.quarter_unit
+#print axioms Tripod.quarter_area
+#print axioms Tripod.disc_area_real
+#print axioms Tripod.disc_area
+#print axioms Tripod.disc_derivative
+#print axioms Tripod.area_derivative_unit
+#print axioms Tripod.radius_level_null
+#print axioms Tripod.circle_area_zero
+#print axioms Tripod.cell_image_volume
+#print axioms Tripod.cell_change_variables
+
 -- Tripod/Measure/Green.lean
 #print axioms Tripod.green_identity
 #print axioms Tripod.green_boundary

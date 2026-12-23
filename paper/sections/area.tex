@@ -1,0 +1,41 @@
+\section{Area on the product of two tripods}\label{sec:area}
+Let $m=\ell\otimes\ell$ be the product measure on $\T^2$. It assigns mass $9ab$ to $B(o,a)\times B(o,b)$ for $a,b\ge0$. Since $\ell$ is locally finite on a countable union of compact balls, it is $\sigma$-finite. For $m$-integrable $f:\T^2\to\R$, Fubini's theorem and the ray formula give
+\[
+ \int_{\T^2} f\,dm
+ =\sum_{i\in C}\int_0^\infty
+   \left(\sum_{j\in C}\int_0^\infty f(B_i(t),B_j(s))\,ds\right)dt .
+\]
+The coordinate axes have zero product measure. The inner integral formula is required only for almost every outer coordinate.
+\lean{box_area, tripod_fubini, quadrant_fubini}%
+
+\begin{thm}[Area and length]\label{thm:area}
+For $R\ge0$, let $\mathcal B_R=\{(x,y):\sqrt{\rho(x)^2+\rho(y)^2}<R\}$. Then
+\[
+ A(R)=m(\mathcal B_R)=\frac{9\pi}{4}R^2,\qquad
+ A'(1)=\frac{9\pi}{2}=\sum_{i,j\in C}\operatorname{length}(\gamma_{ij}).
+\]
+The unit circle $\mathcal S$ has $m$-measure zero.
+\end{thm}
+\begin{proof}
+The disc is contained in $B(o,R)\times B(o,R)$ and has finite measure. For fixed $x$ with $\rho(x)<R$, its vertical section is the ball of radius $\sqrt{R^2-\rho(x)^2}$ about $o$. For $\rho(x)\ge R$ the section is empty. Integrating the indicator by vertical sections and using \eqref{eq:radial} yields
+\[
+ A(R)=3\int_{B(o,R)}\sqrt{R^2-\rho(x)^2}\,d\ell(x)
+      =9\int_0^R\sqrt{R^2-t^2}\,dt .
+\]
+For $R>0$ the substitution $t=Ru$ reduces the last integral to $R^2$ times the area $\pi/4$ of a Euclidean unit quarter-disc. At $R=0$ the equality is immediate. Differentiation gives $A'(R)=9\pi R/2$ for $R>0$. The independent arc calculation in Section~\ref{sec:circle} gives the same value at one. Finally the vertical sections of $\mathcal S$ are finite. Their lengths vanish, so Tonelli's theorem gives $m(\mathcal S)=0$.
+\end{proof}
+\lean{disc_measurable, disc_iff, disc_slice, disc_finite, slice_integral}%
+\lean{quarter_unit, quarter_area, disc_area_real, disc_area, disc_derivative, area_derivative_unit}%
+\lean{radius_level_null, circle_area_zero}%
+
+\subsection{Change of variables in radius coordinates}
+Fix the labels and the real matrix $J$ of Theorem~\ref{thm:jac}. For a measurable subset $E\subseteq\Omega(J)$ and ordinary two-dimensional Lebesgue measure $\lambda_2$,
+\[
+ \lambda_2(H_\sigma(E))=|\det J|\,\lambda_2(E).
+\]
+For singular $J$ the image lies in a proper linear subspace and has zero area. For invertible $J$ and integrable $g$ on the image,
+\[
+ \int_{H_\sigma(E)} g(y)\,dy=|\det J|\int_E g(H_\sigma(x))\,dx .
+\]
+Both statements follow from $H_\sigma(x)=Jx$ on $E$ and real linear change of variables. The restriction to a single choice of signs matters because images of different orthants can overlap.
+\lean{cell_image_volume, cell_change_variables}%
