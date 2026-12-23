@@ -73,3 +73,15 @@ example : areaMeasure.real (disc 1) = 9 * Real.pi / 4 := by
 
 example : deriv (fun r => areaMeasure.real (disc r)) 1 =
     9 * ∫ t in (0:ℝ)..Q, speed t := area_derivative_unit
+
+example : meanP (unitLaw fun _ => 1/3) id = O ∧ varianceP (unitLaw fun _ => 1/3) id = 1 :=
+  ⟨uniform_unit_mean,uniform_unit_variance⟩
+
+example {p : Sign → ℝ} (h : probWeights p) (hp : p 2 = 3/4) :
+    meanP (unitLaw p) id = ray 2 (1/2) (by norm_num) ∧ varianceP (unitLaw p) id = 3/4 := by
+  have hm : meanP (unitLaw p) id = ray 2 (1/2) (by norm_num) := by
+    rw [unitLaw_active h (show 1/2 < p 2 by linarith),hp]
+    norm_num [branch]
+  refine ⟨hm,?_⟩
+  rw [unitLaw_variance h,hm]
+  norm_num [radius]

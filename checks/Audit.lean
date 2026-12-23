@@ -426,3 +426,60 @@ import Tripod
 #print axioms Tripod.ray_ball
 #print axioms Tripod.length_ball
 #print axioms Tripod.length_ball_root
+
+-- Tripod/Probability/Expectation.lean
+#print axioms Tripod.finiteFirst.fold
+#print axioms Tripod.moments_feasible
+#print axioms Tripod.mean_origin
+#print axioms Tripod.mean_active
+#print axioms Tripod.mean_radius_bound
+#print axioms Tripod.distance_integrable
+#print axioms Tripod.moments_coupling
+#print axioms Tripod.mean_contraction
+#print axioms Tripod.finiteSecond.first
+#print axioms Tripod.square_expansion
+#print axioms Tripod.finiteSecond.loss
+#print axioms Tripod.centered_expansion
+#print axioms Tripod.finiteFirst.centered_loss
+#print axioms Tripod.centered_formula
+#print axioms Tripod.centered_inequality
+#print axioms Tripod.centered_minimizer
+#print axioms Tripod.centered_exists_unique
+#print axioms Tripod.risk_formula
+#print axioms Tripod.risk_ray
+#print axioms Tripod.variance_identity
+#print axioms Tripod.variance_inequality
+#print axioms Tripod.frechet_minimizer
+#print axioms Tripod.frechet_exists_unique
+#print axioms Tripod.variance_zero_iff
+#print axioms Tripod.metric_chebyshev
+
+-- Tripod/Probability/Folds.lean
+#print axioms Tripod.fold_pair
+#print axioms Tripod.fold_square
+#print axioms Tripod.square_distance
+#print axioms Tripod.feasible.unique
+#print axioms Tripod.bary_origin
+#print axioms Tripod.bary_active
+#print axioms Tripod.bary_fold
+#print axioms Tripod.bary_majorizes
+#print axioms Tripod.bary_radius_upper
+#print axioms Tripod.bary_radius_le
+#print axioms Tripod.bary_radius_difference
+#print axioms Tripod.bary_lipschitz
+#print axioms Tripod.score_bary
+#print axioms Tripod.score_gap
+#print axioms Tripod.score_minimizer
+
+-- Tripod/Probability/UnitLaw.lean
+#print axioms Tripod.unitLaw_probability
+#print axioms Tripod.integrable_unitLaw
+#print axioms Tripod.integral_unitLaw
+#print axioms Tripod.unitLaw_second
+#print axioms Tripod.unitLaw_moments
+#print axioms Tripod.unitLaw_origin
+#print axioms Tripod.unitLaw_active
+#print axioms Tripod.unitLaw_variance
+#print axioms Tripod.uniform_weights
+#print axioms Tripod.uniform_unit_mean
+#print axioms Tripod.uniform_unit_variance

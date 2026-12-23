@@ -23,6 +23,7 @@ multiplication of the labels. The proof library is written in Lean 4 with Mathli
 | Why does the unit circle have nine arcs? | [Unit circle and routes](Tripod/Geometry/README.md) |
 | How does integration count the junction? | [Length and Green’s identity](Tripod/Measure/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
+| When does the mean lie at the origin? | [Probability and Fréchet means](Tripod/Probability/README.md) |
 
 The [preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.
 Use the [notation guide](Tripod/README.md) to translate formulas into Lean.

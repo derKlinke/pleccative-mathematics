@@ -19,3 +19,6 @@ public import Tripod.Measure.Area
 public import Tripod.Measure.Green
 public import Tripod.Measure.Integral
 public import Tripod.Measure.Length
+public import Tripod.Probability.Expectation
+public import Tripod.Probability.Folds
+public import Tripod.Probability.UnitLaw

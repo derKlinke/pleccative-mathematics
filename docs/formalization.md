@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **387 named theorems**. The paper points to 335 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **438 named theorems**. The paper points to 390 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -25,6 +25,9 @@ The library has **387 named theorems**. The paper points to 335 distinct declara
 | [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
 | [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
 | [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
+| [Probability.Expectation](../Tripod/Probability/Expectation.lean) | 25 |
+| [Probability.Folds](../Tripod/Probability/Folds.lean) | 15 |
+| [Probability.UnitLaw](../Tripod/Probability/UnitLaw.lean) | 11 |
 
 ## 2. Scalar operations on the real tripod
 
@@ -154,3 +157,14 @@ The library has **387 named theorems**. The paper points to 335 distinct declara
 - [Line 28](../paper/sections/area.tex#L28) · [`quarter_unit`](../Tripod/Measure/Area.lean#L73), [`quarter_area`](../Tripod/Measure/Area.lean#L85), [`disc_area_real`](../Tripod/Measure/Area.lean#L98), [`disc_area`](../Tripod/Measure/Area.lean#L112), [`disc_derivative`](../Tripod/Measure/Area.lean#L116), [`area_derivative_unit`](../Tripod/Measure/Area.lean#L124)
 - [Line 29](../paper/sections/area.tex#L29) · [`radius_level_null`](../Tripod/Measure/Area.lean#L128), [`circle_area_zero`](../Tripod/Measure/Area.lean#L136)
 - [Line 41](../paper/sections/area.tex#L41) · [`cell_image_volume`](../Tripod/Measure/Area.lean#L150), [`cell_change_variables`](../Tripod/Measure/Area.lean#L160)
+
+## 12. Fréchet means and probability on the tripod
+
+[LaTeX source](../paper/sections/probability.tex)
+
+- [Line 18](../paper/sections/probability.tex#L18) · [`feasible`](../Tripod/Probability/Folds.lean#L11), [`fold_pair`](../Tripod/Probability/Folds.lean#L13), [`finiteFirst`](../Tripod/Probability/Expectation.lean#L13), [`moments`](../Tripod/Probability/Expectation.lean#L19), [`moments_feasible`](../Tripod/Probability/Expectation.lean#L41), [`feasible.unique`](../Tripod/Probability/Folds.lean#L23), [`baryPoint`](../Tripod/Probability/Folds.lean#L29), [`bary_active`](../Tripod/Probability/Folds.lean#L41), [`bary_origin`](../Tripod/Probability/Folds.lean#L34), [`meanP`](../Tripod/Probability/Expectation.lean#L22), [`mean_active`](../Tripod/Probability/Expectation.lean#L49), [`mean_origin`](../Tripod/Probability/Expectation.lean#L46)
+- [Line 45](../paper/sections/probability.tex#L45) · [`fold_square`](../Tripod/Probability/Folds.lean#L16), [`square_distance`](../Tripod/Probability/Folds.lean#L19), [`square_expansion`](../Tripod/Probability/Expectation.lean#L86), [`centered_expansion`](../Tripod/Probability/Expectation.lean#L95), [`finiteFirst.centered_loss`](../Tripod/Probability/Expectation.lean#L99), [`centered_formula`](../Tripod/Probability/Expectation.lean#L106), [`score_bary`](../Tripod/Probability/Folds.lean#L93), [`score_gap`](../Tripod/Probability/Folds.lean#L101), [`centered_inequality`](../Tripod/Probability/Expectation.lean#L114), [`centered_minimizer`](../Tripod/Probability/Expectation.lean#L119), [`centered_exists_unique`](../Tripod/Probability/Expectation.lean#L124)
+- [Line 46](../paper/sections/probability.tex#L46) · [`finiteSecond`](../Tripod/Probability/Expectation.lean#L16), [`finiteSecond.first`](../Tripod/Probability/Expectation.lean#L78), [`finiteSecond.loss`](../Tripod/Probability/Expectation.lean#L90), [`risk_ray`](../Tripod/Probability/Expectation.lean#L139), [`variance_identity`](../Tripod/Probability/Expectation.lean#L147), [`variance_inequality`](../Tripod/Probability/Expectation.lean#L151), [`frechet_minimizer`](../Tripod/Probability/Expectation.lean#L156), [`frechet_exists_unique`](../Tripod/Probability/Expectation.lean#L161)
+- [Line 52](../paper/sections/probability.tex#L52) · [`variance_zero_iff`](../Tripod/Probability/Expectation.lean#L166), [`metric_chebyshev`](../Tripod/Probability/Expectation.lean#L174)
+- [Line 68](../paper/sections/probability.tex#L68) · [`bary_fold`](../Tripod/Probability/Folds.lean#L49), [`bary_majorizes`](../Tripod/Probability/Folds.lean#L61), [`bary_radius_upper`](../Tripod/Probability/Folds.lean#L64), [`bary_radius_le`](../Tripod/Probability/Folds.lean#L67), [`bary_radius_difference`](../Tripod/Probability/Folds.lean#L75), [`bary_lipschitz`](../Tripod/Probability/Folds.lean#L80), [`mean_radius_bound`](../Tripod/Probability/Expectation.lean#L52), [`distance_integrable`](../Tripod/Probability/Expectation.lean#L58), [`moments_coupling`](../Tripod/Probability/Expectation.lean#L66), [`mean_contraction`](../Tripod/Probability/Expectation.lean#L73)
+- [Line 73](../paper/sections/probability.tex#L73) · [`probWeights`](../Tripod/Probability/UnitLaw.lean#L14), [`unitLaw`](../Tripod/Probability/UnitLaw.lean#L11), [`unitLaw_probability`](../Tripod/Probability/UnitLaw.lean#L18), [`integrable_unitLaw`](../Tripod/Probability/UnitLaw.lean#L24), [`integral_unitLaw`](../Tripod/Probability/UnitLaw.lean#L28), [`unitLaw_second`](../Tripod/Probability/UnitLaw.lean#L36), [`unitLaw_moments`](../Tripod/Probability/UnitLaw.lean#L39), [`unitLaw_origin`](../Tripod/Probability/UnitLaw.lean#L49), [`unitLaw_active`](../Tripod/Probability/UnitLaw.lean#L57), [`unitLaw_variance`](../Tripod/Probability/UnitLaw.lean#L63), [`uniform_unit_mean`](../Tripod/Probability/UnitLaw.lean#L74), [`uniform_unit_variance`](../Tripod/Probability/UnitLaw.lean#L77)

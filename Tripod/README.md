@@ -15,8 +15,10 @@ The generated [index](../docs/theorems.md) links to individual declarations.
 | Δ, δ | `detRel`, `detR` | Translation determinant and real determinant of radii |
 | Φ, D | `chart`, `D` | Product orthant chart and product distance |
 | H | `dot` | Right-nested conjugate dot product on an ordered list |
+| Fᵢ, b, V | `fold`, `baryPoint`, `varianceP` | Signed distance, barycenter in folded coordinates and variance |
 
-Start with [Algebra](Algebra/README.md), then [Analysis](Analysis/README.md)
-[Geometry](Geometry/README.md) and [Measure](Measure/README.md). Repeating an operation in different orders is
+Start with [Algebra](Algebra/README.md), then [Analysis](Analysis/README.md),
+[Geometry](Geometry/README.md), [Measure](Measure/README.md) and
+[Probability](Probability/README.md). Repeating an operation in different orders is
 mathematically significant. In particular `partials` in the series module and
 `reduce` in the coordinate module deliberately use different parentheses.

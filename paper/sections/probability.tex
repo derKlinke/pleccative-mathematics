@@ -1,0 +1,73 @@
+\section{Fréchet means and probability on the tripod}\label{sec:prob}
+For the three units, $(U_0\m U_1)\m U_2=U_2$ and $U_0\m(U_1\m U_2)=U_0$. A mean defined by iterating addition would depend on an ordering and a choice of parentheses. A different construction uses the metric alone. We give direct proofs of the barycenter and variance formulas for the tripod, a special case of the theory in \cite[Propositions~4.3 and~4.4]{sturm}.
+
+\subsection{The mean in folded coordinates}
+Let $X$ be a $\T$-valued random variable on a probability space and assume $\mathbb E\rho(X)<\infty$. Put
+\[
+ m_i=\mathbb E F_i(X),\qquad
+ K=\{v\in\R^C:v_i+v_j\le0\text{ for }i\ne j\}.
+\]
+Since $F_i+F_j\le0$ for different labels, $m\in K$. At most one coordinate of a vector in $K$ is positive. Define
+\[
+ b(v)=\begin{cases}
+ [i,v_i]&\text{if }v_i>0,\\
+ o&\text{if }v_i\le0\text{ for every }i .
+ \end{cases}
+\]
+We write $b_X=b(m)$. The quantity $m_i$ is the expected radius contributed by ray $i$ minus the expected radius contributed by the other rays.
+\lean{feasible, fold_pair, finiteFirst, moments, moments_feasible, feasible.unique, baryPoint, bary_active, bary_origin, meanP, mean_active, mean_origin}%
+
+\begin{thm}[Mean and variance inequality]\label{thm:mean}
+The function
+\[
+ L_X(y)=\mathbb E\big[d(X,y)^2-\rho(X)^2\big]
+\]
+is finite everywhere and has the unique minimizer $b_X$. In fact,
+\begin{equation}\label{eq:risk}
+ L_X([i,r])=r^2-2rm_i,\qquad
+ L_X(y)\ge L_X(b_X)+d(b_X,y)^2 .
+\end{equation}
+If $\mathbb E\rho(X)^2<\infty$, the same point uniquely minimizes $\mathbb E d(X,y)^2$. Its minimum is
+\[
+ V(X)=\mathbb E d(X,b_X)^2=\mathbb E\rho(X)^2-\rho(b_X)^2.
+\]
+\end{thm}
+\begin{proof}
+For $r\ge0$ one has $d(x,[i,r])^2=(F_i(x)-r)^2$ and $F_i(x)^2=\rho(x)^2$. After subtracting $\rho(x)^2$ the resulting expression is integrable under the first moment hypothesis. This gives the formula for $L_X$ even when each of the two squares has infinite expectation.
+
+Write $s=\rho(b_X)$. We have $L_X(b_X)=-s^2$ and $F_i(b_X)\ge m_i$ for all $i$. Indeed, if $m_j>0$ then $F_j(b_X)=m_j$ and $F_i(b_X)=-m_j\ge m_i$ for $i\ne j$. If all coordinates are nonpositive the assertion follows from $b_X=o$. Hence
+\[
+ L_X([i,r])-L_X(b_X)=s^2+r^2-2rm_i
+ \ge s^2+r^2-2rF_i(b_X)=d(b_X,[i,r])^2.
+\]
+This proves uniqueness. With a finite second moment we can add $\mathbb E\rho(X)^2$ back to the loss, which yields the variance formula.
+\end{proof}
+\lean{fold_square, square_distance, square_expansion, centered_expansion, finiteFirst.centered_loss, centered_formula, score_bary, score_gap, centered_inequality, centered_minimizer, centered_exists_unique}%
+\lean{finiteSecond, finiteSecond.first, finiteSecond.loss, risk_ray, variance_identity, variance_inequality, frechet_minimizer, frechet_exists_unique}%
+
+For a finite second moment, $V(X)=0$ holds exactly when $X=b_X$ almost surely. For $t>0$, integrating $d(X,b_X)^2$ on the event where $d(X,b_X)\ge t$ gives
+\[
+ \mathbb P\{d(X,b_X)\ge t\}\le V(X)/t^2 .
+\]
+\lean{variance_zero_iff, metric_chebyshev}%
+
+\begin{prop}[Stability]\label{prop:mean-stability}
+For $v,w\in K$, $d(b(v),b(w))\le\|v-w\|_\infty$. In particular, if $X,Y$ are defined on the same probability space and have finite first moments, then
+\[
+ d(b_X,b_Y)\le\mathbb E d(X,Y).
+\]
+\end{prop}
+\begin{proof}
+Put $s(v)=\max(0,\max_i v_i)$. By the pairwise inequalities defining $K$,
+\[
+ \rho(b(v))=s(v),\qquad F_i(b(v))=\max\{v_i,-s(v)\}.
+\]
+Each expression on the right is $1$-Lipschitz in the supremum norm. Apply Theorem~\ref{thm:folding} to $b(v),b(w)$. Finally
+$|\mathbb E F_i(X)-\mathbb E F_i(Y)|\le\mathbb E d(X,Y)$ for each $i$ by the same theorem.
+\end{proof}
+\lean{bary_fold, bary_majorizes, bary_radius_upper, bary_radius_le, bary_radius_difference, bary_lipschitz, mean_radius_bound, distance_integrable, moments_coupling, mean_contraction}%
+
+\begin{example}[Three unit masses]\label{ex:units}
+Suppose that $\mathbb P(X=U_i)=p_i$ with $\sum_i p_i=1$. Then $m_i=2p_i-1$. The mean is $o$ precisely when every $p_i\le1/2$. For $p_k>1/2$ the mean is $[k,2p_k-1]$ and $V(X)=4p_k(1-p_k)$. Thus the uniform law has mean $o$ and variance $1$, while $p_2=3/4$ gives mean $\p{1/2}$ and variance $3/4$ irrespective of the split between the other two rays.
+\end{example}
+\lean{probWeights, unitLaw, unitLaw_probability, integrable_unitLaw, integral_unitLaw, unitLaw_second, unitLaw_moments, unitLaw_origin, unitLaw_active, unitLaw_variance, uniform_unit_mean, uniform_unit_variance}%
