@@ -23,7 +23,7 @@ A Borel function $f:\T\to\R$ is integrable if and only if all three restrictions
 \[
  \int_{\T} f\,d\ell=\sum_{i\in C}\int_0^\infty f_i(t)\,dt .
 \]
-The equality follows by integration against the finite sum of pushforward measures. Restriction to $B(o,R)$ gives the analogous formula with upper endpoint $R$. Continuous functions are integrable on this ball by compactness of its closure. For continuous $g:\R\to\R$,
+The equality follows by integration against the finite sum of pushforward measures. Restriction to $B(o,R)$ gives the analogous formula with upper endpoint $R$. Continuous functions are integrable on this ball by compactness of its closure. For $R\ge0$ and continuous $g:\R\to\R$,
 \begin{equation}\label{eq:radial}
  \int_{B(o,R)} g(\rho(x))\,d\ell(x)=3\int_0^R g(t)\,dt.
 \end{equation}
@@ -66,8 +66,38 @@ Integrating $-f_i g_i''$ by parts on each interval gives endpoint contributions 
 \lean{green_identity, green_boundary, energyPair_symm, laplace_symmetric, energyPair_nonneg}%
 \lean{laplace_eigen_pair, laplace_orthogonal, rayleigh_quotient, laplace_nonneg}%
 
-\begin{example}[Two families of modes]
-For real $\omega$, the profiles $a\cos(\omega t)+b_i\sin(\omega t)$ have eigenvalue $\omega^2$ when nonzero and satisfy the vertex flux condition when $\sum_i b_i=0$. The symmetric family with $b=0$ satisfies the outer boundary condition if $\cos(\omega R)=0$. For $a=0$ and $\sum_i b_i=0$ it suffices that $\sin(\omega R)=0$. At $R=\pi/2$ the profiles $\cos t$ and $b_i\sin(2t)$ are therefore orthogonal, with eigenvalues $1$ and $4$ for nonzero $b$ of zero sum.
-\end{example}
-\lean{harmonic_first, harmonic_second, oscillation_equation, oscillation_flux}%
-\lean{symmetric_mode, balanced_mode, distinct_modes}%
+\subsection{The eigenvalues of the finite tripod}\label{sec:star-spectrum}
+We now solve the classical boundary value problem above in the stated class of edge functions. This is the single-generation, three-edge case of the equilateral trees studied by Rozhenko \cite{rozhenko}, with zero potential. Multiplicity means the dimension over $\R$ of the space of solutions on the closed edges, including the zero function.
+
+\begin{thm}[Dirichlet endpoints and a Kirchhoff junction]\label{thm:star-spectrum}
+For $R>0$ the eigenvalues of $L$ are precisely
+\[
+ \lambda_n=\omega_n^2,\qquad \omega_n=\frac{n\pi}{2R},\qquad n=1,2,\ldots .
+\]
+For odd $n$ the eigenspace consists of $f_i(t)=a\cos(\omega_n t)$ and has dimension one. For even $n$ it consists of $f_i(t)=b_i\sin(\omega_n t)$ with $\sum_i b_i=0$ and has dimension two.
+\end{thm}
+\lean{StarField.nontrivial, starEigenvalue, star_spectrum, star_multiplicity}%
+
+\begin{proof}
+A nonzero value anywhere on a closed edge implies $(f,f)_R>0$ by continuity. Theorem~\ref{thm:green} excludes negative eigenvalues. At eigenvalue zero each profile is affine, say $f_i(t)=a+c_it$. Summing $a+c_iR=0$ over $i$ and using $\sum_i c_i=0$ gives $a=0$, hence $c_i=0$ for all $i$.
+\lean{starPair_pos, edge_constant, star_affine, star_zero_trivial, star_eigen_pos}%
+
+Write a positive eigenvalue as $\omega^2$ with $\omega>0$. Every solution has the form
+\[
+ f_i(t)=a\cos(\omega t)+b_i\sin(\omega t),\qquad
+ a=f(o),\quad b_i=f_i'(0)/\omega .
+\]
+Indeed the formula solves the equation with the prescribed initial data. For the difference $h$ between this formula and the given solution on any edge, $(h')^2+\omega^2h^2$ has derivative zero and vanishes at the origin. It vanishes on the whole edge, proving the formula and uniqueness of the coefficients.
+\lean{harmonic_first, harmonic_second, oscillation_equation, edge_uniqueness, star_profiles, star_solution, star_coefficients_unique}%
+
+The vertex condition is $\sum_i b_i=0$. The three endpoint equations therefore sum to $3a\cos(\omega R)=0$. Substituting back gives
+\[
+ a\cos(\omega R)=0,\qquad b_i\sin(\omega R)=0\quad(i\in C).
+\]
+A nonzero solution exists precisely when $\sin(2\omega R)=0$, since sine and cosine cannot vanish simultaneously. This gives the stated frequencies. For odd $n$ the cosine vanishes at the endpoints and $b=0$. For even $n$ the sine vanishes there and $a=0$, leaving two free coefficients, since $b_2=-b_0-b_1$. In both cases every indicated choice solves the problem, and distinct coefficients give distinct functions.
+\end{proof}
+\lean{oscillation_flux, wave_nontrivial, wave_boundary, star_frequency, star_frequency_iff, symmetric_mode, balanced_mode}%
+\lean{EdgeFunctions, starSolutions, balanced_parameters, balanced_dimension, cosineModes, sineModes, cosine_solutions, sine_solutions, cosine_dimension, sine_dimension}%
+
+For example, at $R=\pi/2$ the first two eigenvalues are $1$ and $4$. The common profile $\cos t$ is orthogonal to every profile $b_i\sin(2t)$ with $\sum_i b_i=0$ by Theorem~\ref{thm:green}.
+\lean{distinct_modes}%

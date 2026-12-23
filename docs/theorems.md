@@ -1,6 +1,6 @@
 # Theorem index
 
-These 853 theorems are in the `Tripod` namespace. Each link opens its definition.
+These 874 theorems are in the `Tripod` namespace. Each link opens its definition.
 Run `make refresh` after editing Lean files to update line references and the dependency report.
 
 ## Tripod.Algebra.AdditiveDeterminant
@@ -284,6 +284,18 @@ Run `make refresh` after editing Lean files to update line references and the de
 9 named proofs
 
 [`compact_closed_ball`](../Tripod/Measure/Length.lean#L14) · [`rayLength_apply`](../Tripod/Measure/Length.lean#L32) · [`length_apply`](../Tripod/Measure/Length.lean#L37) · [`length_singleton`](../Tripod/Measure/Length.lean#L41) · [`branch_distance_formula`](../Tripod/Measure/Length.lean#L53) · [`ball_preimage`](../Tripod/Measure/Length.lean#L59) · [`ray_ball`](../Tripod/Measure/Length.lean#L69) · [`length_ball`](../Tripod/Measure/Length.lean#L78) · [`length_ball_root`](../Tripod/Measure/Length.lean#L100)
+
+## Tripod.Measure.StarModes
+
+6 named proofs
+
+[`balanced_dimension`](../Tripod/Measure/StarModes.lean#L26) · [`cosine_dimension`](../Tripod/Measure/StarModes.lean#L40) · [`sine_dimension`](../Tripod/Measure/StarModes.lean#L48) · [`cosine_solutions`](../Tripod/Measure/StarModes.lean#L60) · [`sine_solutions`](../Tripod/Measure/StarModes.lean#L79) · [`star_multiplicity`](../Tripod/Measure/StarModes.lean#L99)
+
+## Tripod.Measure.StarSpectrum
+
+15 named proofs
+
+[`starPair_pos`](../Tripod/Measure/StarSpectrum.lean#L21) · [`edge_constant`](../Tripod/Measure/StarSpectrum.lean#L32) · [`star_affine`](../Tripod/Measure/StarSpectrum.lean#L43) · [`star_zero_trivial`](../Tripod/Measure/StarSpectrum.lean#L61) · [`star_eigen_pos`](../Tripod/Measure/StarSpectrum.lean#L76) · [`edge_uniqueness`](../Tripod/Measure/StarSpectrum.lean#L83) · [`star_profiles`](../Tripod/Measure/StarSpectrum.lean#L105) · [`star_coefficients_unique`](../Tripod/Measure/StarSpectrum.lean#L122) · [`wave_nontrivial`](../Tripod/Measure/StarSpectrum.lean#L137) · [`balanced_parameters`](../Tripod/Measure/StarSpectrum.lean#L156) · [`wave_boundary`](../Tripod/Measure/StarSpectrum.lean#L163) · [`star_solution`](../Tripod/Measure/StarSpectrum.lean#L193) · [`star_frequency`](../Tripod/Measure/StarSpectrum.lean#L201) · [`star_frequency_iff`](../Tripod/Measure/StarSpectrum.lean#L222) · [`star_spectrum`](../Tripod/Measure/StarSpectrum.lean#L228)
 
 ## Tripod.Probability.Comparison
 

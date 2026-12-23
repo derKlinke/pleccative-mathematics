@@ -47,6 +47,8 @@ public import Tripod.Measure.Area
 public import Tripod.Measure.Green
 public import Tripod.Measure.Integral
 public import Tripod.Measure.Length
+public import Tripod.Measure.StarModes
+public import Tripod.Measure.StarSpectrum
 public import Tripod.Probability.Comparison
 public import Tripod.Probability.Expectation
 public import Tripod.Probability.FiniteSample

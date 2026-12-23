@@ -14,6 +14,12 @@ in `StarField.boundary` imposes Kirchhoff matching at the centre and a
 Dirichlet condition at the three outer endpoints. `laplace_orthogonal`
 concerns ordinary real edge functions.
 
+[Star spectrum](StarSpectrum.lean) derives the complete list of eigenvalues
+for these boundary conditions. [Star modes](StarModes.lean) identifies the
+real eigenspaces of functions restricted to the three closed edges. The
+theorem `star_multiplicity` proves that odd indices give one symmetric mode
+and even indices give two independent modes with zero total amplitude.
+
 [Area](Area.lean) equips the product with product length. Start with
 `quadrant_fubini` and `disc_slice`, then compare `area_derivative_unit`
 with the independent calculation in

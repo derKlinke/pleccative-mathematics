@@ -2,7 +2,7 @@
 
 Each line link opens a source annotation in the [article](../paper/pleccative.pdf). The following links open the corresponding Lean definitions and proofs. These associations are an editorial guide. The build checks names and line references. Only the Lean statements are machine checked.
 
-The library has **853 named theorems**. The paper points to 882 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
+The library has **874 named theorems**. The paper points to 909 distinct declarations, including definitions. See the [theorem index](theorems.md) and [axiom report](../checks/axioms.txt).
 
 | Lean module | Theorems |
 | --- | ---: |
@@ -53,6 +53,8 @@ The library has **853 named theorems**. The paper points to 882 distinct declara
 | [Measure.Green](../Tripod/Measure/Green.lean) | 20 |
 | [Measure.Integral](../Tripod/Measure/Integral.lean) | 9 |
 | [Measure.Length](../Tripod/Measure/Length.lean) | 9 |
+| [Measure.StarModes](../Tripod/Measure/StarModes.lean) | 6 |
+| [Measure.StarSpectrum](../Tripod/Measure/StarSpectrum.lean) | 15 |
 | [Probability.Comparison](../Tripod/Probability/Comparison.lean) | 14 |
 | [Probability.Expectation](../Tripod/Probability/Expectation.lean) | 25 |
 | [Probability.FiniteSample](../Tripod/Probability/FiniteSample.lean) | 14 |
@@ -232,8 +234,12 @@ The library has **853 named theorems**. The paper points to 882 distinct declara
 - [Line 49](../paper/sections/integration.tex#L49) · [`StarField`](../Tripod/Measure/Green.lean#L14), [`starPair_integral`](../Tripod/Measure/Green.lean#L106), [`energyPair`](../Tripod/Measure/Green.lean#L36), [`laplacePair`](../Tripod/Measure/Green.lean#L37)
 - [Line 66](../paper/sections/integration.tex#L66) · [`green_identity`](../Tripod/Measure/Green.lean#L40), [`green_boundary`](../Tripod/Measure/Green.lean#L52), [`energyPair_symm`](../Tripod/Measure/Green.lean#L57), [`laplace_symmetric`](../Tripod/Measure/Green.lean#L65), [`energyPair_nonneg`](../Tripod/Measure/Green.lean#L69)
 - [Line 67](../paper/sections/integration.tex#L67) · [`laplace_eigen_pair`](../Tripod/Measure/Green.lean#L77), [`laplace_orthogonal`](../Tripod/Measure/Green.lean#L89), [`rayleigh_quotient`](../Tripod/Measure/Green.lean#L96), [`laplace_nonneg`](../Tripod/Measure/Green.lean#L101)
-- [Line 72](../paper/sections/integration.tex#L72) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123), [`harmonic_second`](../Tripod/Measure/Green.lean#L128), [`oscillation_equation`](../Tripod/Measure/Green.lean#L144), [`oscillation_flux`](../Tripod/Measure/Green.lean#L149)
-- [Line 73](../paper/sections/integration.tex#L73) · [`symmetric_mode`](../Tripod/Measure/Green.lean#L153), [`balanced_mode`](../Tripod/Measure/Green.lean#L159), [`distinct_modes`](../Tripod/Measure/Green.lean#L165)
+- [Line 79](../paper/sections/integration.tex#L79) · [`StarField.nontrivial`](../Tripod/Measure/StarSpectrum.lean#L15), [`starEigenvalue`](../Tripod/Measure/StarSpectrum.lean#L18), [`star_spectrum`](../Tripod/Measure/StarSpectrum.lean#L228), [`star_multiplicity`](../Tripod/Measure/StarModes.lean#L99)
+- [Line 83](../paper/sections/integration.tex#L83) · [`starPair_pos`](../Tripod/Measure/StarSpectrum.lean#L21), [`edge_constant`](../Tripod/Measure/StarSpectrum.lean#L32), [`star_affine`](../Tripod/Measure/StarSpectrum.lean#L43), [`star_zero_trivial`](../Tripod/Measure/StarSpectrum.lean#L61), [`star_eigen_pos`](../Tripod/Measure/StarSpectrum.lean#L76)
+- [Line 91](../paper/sections/integration.tex#L91) · [`harmonic_first`](../Tripod/Measure/Green.lean#L123), [`harmonic_second`](../Tripod/Measure/Green.lean#L128), [`oscillation_equation`](../Tripod/Measure/Green.lean#L144), [`edge_uniqueness`](../Tripod/Measure/StarSpectrum.lean#L83), [`star_profiles`](../Tripod/Measure/StarSpectrum.lean#L105), [`star_solution`](../Tripod/Measure/StarSpectrum.lean#L193), [`star_coefficients_unique`](../Tripod/Measure/StarSpectrum.lean#L122)
+- [Line 99](../paper/sections/integration.tex#L99) · [`oscillation_flux`](../Tripod/Measure/Green.lean#L149), [`wave_nontrivial`](../Tripod/Measure/StarSpectrum.lean#L137), [`wave_boundary`](../Tripod/Measure/StarSpectrum.lean#L163), [`star_frequency`](../Tripod/Measure/StarSpectrum.lean#L201), [`star_frequency_iff`](../Tripod/Measure/StarSpectrum.lean#L222), [`symmetric_mode`](../Tripod/Measure/Green.lean#L153), [`balanced_mode`](../Tripod/Measure/Green.lean#L159)
+- [Line 100](../paper/sections/integration.tex#L100) · [`EdgeFunctions`](../Tripod/Measure/StarModes.lean#L11), [`starSolutions`](../Tripod/Measure/StarModes.lean#L13), [`balanced_parameters`](../Tripod/Measure/StarSpectrum.lean#L156), [`balanced_dimension`](../Tripod/Measure/StarModes.lean#L26), [`cosineModes`](../Tripod/Measure/StarModes.lean#L16), [`sineModes`](../Tripod/Measure/StarModes.lean#L21), [`cosine_solutions`](../Tripod/Measure/StarModes.lean#L60), [`sine_solutions`](../Tripod/Measure/StarModes.lean#L79), [`cosine_dimension`](../Tripod/Measure/StarModes.lean#L40), [`sine_dimension`](../Tripod/Measure/StarModes.lean#L48)
+- [Line 103](../paper/sections/integration.tex#L103) · [`distinct_modes`](../Tripod/Measure/Green.lean#L165)
 
 ## 12. Area on the product of two tripods
 

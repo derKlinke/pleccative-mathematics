@@ -33,6 +33,7 @@ The proof library is written in Lean 4 with Mathlib.
 | Can the unit circle rotate continuously? | [Classification of the 72 chord isometries](Tripod/Geometry/CircleSymmetry.lean) |
 | How does integration count the junction? | [Length and Green’s identity](Tripod/Measure/README.md) |
 | How do waves scatter at the origin? | [Junction calculus](Tripod/Analysis/Junction.lean) |
+| Which frequencies can occur with fixed outer endpoints? | [Spectrum of the finite tripod](Tripod/Measure/StarSpectrum.lean) and [multiplicities](Tripod/Measure/StarModes.lean) |
 | When does the sample mean reach the origin and stay there? | [Probability and Fréchet means](Tripod/Probability/README.md) |
 
 The [preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.

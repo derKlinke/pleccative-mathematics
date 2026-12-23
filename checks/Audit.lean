@@ -855,6 +855,31 @@ import Tripod
 #print axioms Tripod.length_ball
 #print axioms Tripod.length_ball_root
 
+-- Tripod/Measure/StarModes.lean
+#print axioms Tripod.balanced_dimension
+#print axioms Tripod.cosine_dimension
+#print axioms Tripod.sine_dimension
+#print axioms Tripod.cosine_solutions
+#print axioms Tripod.sine_solutions
+#print axioms Tripod.star_multiplicity
+
+-- Tripod/Measure/StarSpectrum.lean
+#print axioms Tripod.starPair_pos
+#print axioms Tripod.edge_constant
+#print axioms Tripod.star_affine
+#print axioms Tripod.star_zero_trivial
+#print axioms Tripod.star_eigen_pos
+#print axioms Tripod.edge_uniqueness
+#print axioms Tripod.star_profiles
+#print axioms Tripod.star_coefficients_unique
+#print axioms Tripod.wave_nontrivial
+#print axioms Tripod.balanced_parameters
+#print axioms Tripod.wave_boundary
+#print axioms Tripod.star_solution
+#print axioms Tripod.star_frequency
+#print axioms Tripod.star_frequency_iff
+#print axioms Tripod.star_spectrum
+
 -- Tripod/Probability/Comparison.lean
 #print axioms Tripod.rayShare_cont
 #print axioms Tripod.directional_linear

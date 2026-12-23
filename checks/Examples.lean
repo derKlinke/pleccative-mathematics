@@ -262,3 +262,25 @@ example {A B : Point → Point → Point} (h : ScalarAxioms A B) (x y z : Point)
     B (B x y) z = B x (B y z) := by
   rw [((scalar_characterization A B).mp h).2]
   exact times_assoc _ _ _
+
+-- For edge length π/2 the eigenvalues are the positive integer squares.
+example (u : ℝ) : starEigenvalue (Real.pi/2) u ↔
+    ∃ n : ℕ, 0 < n ∧ u = (n:ℝ)^2 := by
+  have hR : 0 < Real.pi / 2 := by positivity
+  rw [star_spectrum hR]
+  simp [show 2 * (Real.pi/2) = Real.pi by ring, Real.pi_ne_zero]
+
+example : Module.finrank ℝ (Submodule.span ℝ (starSolutions (Real.pi/2) 1)) = 1 := by
+  let m (u : ℝ) := Module.finrank ℝ (Submodule.span ℝ (starSolutions (Real.pi/2) u))
+  have h := star_multiplicity (R := Real.pi/2) (by positivity) (n := 1) (by decide)
+  change m ((↑(1:ℕ) * Real.pi / (2 * (Real.pi/2)))^2) = _ at h
+  change m 1 = 1
+  simpa [show 2 * (Real.pi/2) = Real.pi by ring, Real.pi_ne_zero] using h
+
+example : Module.finrank ℝ (Submodule.span ℝ (starSolutions (Real.pi/2) 4)) = 2 := by
+  let m (u : ℝ) := Module.finrank ℝ (Submodule.span ℝ (starSolutions (Real.pi/2) u))
+  have h := star_multiplicity (R := Real.pi/2) (by positivity) (n := 2) (by decide)
+  change m ((↑(2:ℕ) * Real.pi / (2 * (Real.pi/2)))^2) = _ at h
+  change m 4 = 2
+  norm_num [show 2 * (Real.pi/2) = Real.pi by ring, Real.pi_ne_zero] at h
+  exact h
