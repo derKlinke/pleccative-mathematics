@@ -49,6 +49,40 @@ example : roots 3 (ray 2 8 (by norm_num)) = ∅ :=
 example : power (ray 1 2 (by norm_num)) 3 = ray 0 8 (by norm_num) := by
   rw [cube]; norm_num
 
+-- Section 3. The (3,4) example, with a change of ray.
+example :
+    let a := ray 0 3 (by norm_num)
+    let p := ray 2 4 (by norm_num)
+    let b := ray 1 4 (by norm_num)
+    lengthV (col a p) = 5 ∧ lengthV (col a b) = 5 ∧ D (col a p) (col a b) = 8 ∧
+      dot [false,true] (col a p) (col a p) = ray 0 25 (by norm_num) := by
+  norm_num [lengthV, D, Fintype.sum_bool, col, radius, d, dot, reduce, starP, times,
+    plus, show (2 : Sign) ≠ 1 by decide]
+  rw [show (25 : ℝ) = 5 ^ 2 by norm_num, show (64 : ℝ) = 8 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 5), Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 8)]
+  exact ⟨rfl, rfl⟩
+
+-- Section 4. The diagonal products have equal radii and different labels.
+example : detRel paradoxA = {ray 0 2 (by norm_num)} := by
+  change diff (unit ⊗ₚ unit) (unit ⊗ₚ U 1) = _
+  rw [unit_times, unit_times]
+  unfold unit U
+  rw [diff_across _ _ (by decide)]
+  norm_num
+
+-- The two solutions of the opening equation give two preimages under a shear.
+example :
+    let x := ray 0 7 (by norm_num)
+    let y := ray 0 3 (by norm_num)
+    mult₂ shear (col (ray 1 4 (by norm_num)) x) = col y x ∧
+    mult₂ shear (col (ray 2 4 (by norm_num)) x) = col y x := by
+  constructor <;> funext i <;> rw [mult₂_apply] <;> cases i <;>
+    norm_num [shear, mat2, col, plus, show (2 : Sign) ≠ 0 by decide]
+
+-- The additive coordinate swap with multipliers B₂ and P₃.
+example : detR (mat2 O (ray 1 2 (by norm_num)) (ray 2 3 (by norm_num)) O) = -6 := by
+  norm_num [detR_formula, mat2, radius]
+
 -- A matrix with a two-sided inverse can still kill a nonzero column.
 example : mm paradoxA invA = eye ∧ mm invA paradoxA = eye ∧
     hasNull paradoxA ∧ O ∉ detRel paradoxA :=

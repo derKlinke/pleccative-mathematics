@@ -1,6 +1,13 @@
+\Needspace{10\baselineskip}
 \section{Determinants and null vectors}\label{sec:det}
+For a real square matrix, three questions have the same answer. Does the determinant vanish? Is some nonzero vector sent to zero? Do two distinct inputs have the same output? To see where the equivalence can break down, consider the familiar inference
+\[
+ Ax=Ay\quad\Longrightarrow\quad A(x-y)=0 .
+\]
+It uses a single-valued subtraction and the linearity of $A$. On the tripod we have to investigate the three questions separately.
+
 Consider a two-by-two matrix $A=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$.
-Put $P=a\g f$ and $Q=b\g c$. We consider the two quantities
+Put $P=a\g f$ and $Q=b\g c$. The real formula $af-bc$ suggests two calculations. We can subtract the products using Section~\ref{sec:subtract}, or take the radius of each entry first and compute an ordinary real determinant. Write these as
 \[
  \Delta(A)=P\subt Q,\qquad
  \delta(A)=
@@ -12,6 +19,8 @@ The set $\Delta(A)$ contains $o$ exactly when $P=Q$. For the identity, $\Delta(I
 Multiplying the first row by a nonzero $k$ sends $\Delta$ to $k\g\Delta$ by distributivity and unique division, and multiplies $\delta$ by $\rho(k)$. Swapping rows negates $\delta$.
 \lean{detRel_zero, detRel_size, detRel_radius, detRel_bound, detR_products}%
 \lean{detRel_identity, detR_identity, diff_scale, detRel_scale, detR_scale, detR_swap}%
+
+The distinction is already visible for $P=\uA1$ and $Q=\uB1$. To get from $\uB1$ to $\uA1$ by addition takes $\uA2$, so $\Delta=\{\uA2\}$. The radii of $P$ and $Q$ agree, so $\delta=0$. It is the equality of the lengths that lets two nonzero terms in a row cancel. The proof below finds lengths that balance both rows, then chooses labels so that both cancellations actually occur.
 
 \begin{thm}[Null-vector criterion]\label{thm:kernel}
 For the two-term matrix action, $Ax=0$ has a solution $x\ne0$ if and only if $\delta(A)=0$. In particular $o\in\Delta(A)$ implies the existence of such a vector.
@@ -42,7 +51,21 @@ The diagonal products of $A$ are $p$ and $q$. Thus $o\notin\Delta(A)$ even thoug
  Av=\begin{pmatrix}p\m r\\q\m r\end{pmatrix}=0,
  \qquad AB=BA=I.
 \]
-To check the matrix identities, use $q\g r=p$. Before scaling, each diagonal entry is $p\m p$ and every off-diagonal entry cancels. It follows that $B(Av)=0$ while $(BA)v=v$. Thus multiplication by $B$ fails to invert the map $v\mapsto Av$.
+Here is the multiplication in full. Remove the factor $[0,\tfrac12]$ from $B$ and call the remaining matrix $B_0$. Since $q\g r=r\g q=p$,
+\[
+ AB_0=\begin{pmatrix}p\m p&r\m p\\q\m p&p\m p\end{pmatrix},
+ \qquad
+ B_0 A=\begin{pmatrix}p\m p&p\m r\\p\m q&p\m p\end{pmatrix}.
+\]
+Each off-diagonal entry vanishes. Each diagonal entry is $\uA2$, so restoring the factor gives the identity in both products.
+
+\paragraph{Where does the usual proof fail?}
+Over the reals, $BA=I$ and $Av=0$ would give $v=(BA)v=B(Av)=0$. Here the two middle expressions evaluate differently,
+\[
+ \underbrace{(BA)v}_{\text{multiply the matrices first}}=Iv=v,\qquad
+ \underbrace{B(Av)}_{\text{apply the maps in succession}}=B(0)=0.
+\]
+The equation $BA=I$ checks that the composition fixes the coordinate vectors, one column at a time. A general tripod matrix can fail to preserve a sum of those vectors after scaling. In fact $A$ sends both $v$ and zero to zero, so no function can recover the input from the output of $A$.
 \lean{paradox_null, paradox_det, null_vector_explicit, opposite_units, inverse_paradox}%
 
 \begin{thm}[Obstruction to a multiplicative determinant]\label{thm:obstruction}
@@ -59,6 +82,20 @@ $q\in\Delta(J)$, so the set of pairwise products contains $q\g q=r$. Yet $\Delta
 The shear $S=\left(\begin{smallmatrix}p&p\\o&p\end{smallmatrix}\right)$ has $\delta(S)=1$. Given $(u,v)$, solve $S(x,y)=(u,v)$ by taking $y=v$ and any $x\in u\subt v$. Every target is attained. However, $(q,p)$ and $(r,p)$ both go to $(o,p)$. Thus a trivial null fibre can coexist with a two-valued fibre elsewhere. The usual deduction of injectivity from the null-vector criterion would require cancellation.
 \lean{shear_regular, shear_surjective, shear_not_injective}%
 
+The opening equation reappears as a pair of simultaneous equations. Both $(\uB4,\uA7)$ and $(\p4,\uA7)$ map to $(\uA3,\uA7)$ under $S$. At the target $(o,o)$, however, the second row forces $y=o$ and the first then forces $x=o$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Matrix & $\delta$ & Nonzero input sent to zero? & Injective as a map?\\
+\midrule
+Identity $I$ & $1$ & No & Yes\\
+Matrix $A$ of Section~\ref{sec:inverse} & $0$ & Yes & No\\
+Shear $S$ & $1$ & No & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \subsection{A multiplicative determinant for additive maps}\label{sec:additive-det}
 Theorem~\ref{thm:linear} identifies a class of matrices on which the real determinant regains its usual properties. It also allows us to treat additive maps involving conjugation. For a map $F:V_J\to V_I$ between finite products define its real matrix of radii and its set of active input coordinates by
 \[
@@ -66,6 +103,13 @@ Theorem~\ref{thm:linear} identifies a class of matrices on which the real determ
  U(F)=\{j\in J:R(F)_{ij}>0\text{ for some }i\in I\}.
 \]
 For a matrix action this simply takes the radii of all entries, by evaluation on coordinate vectors. Write $\rho(x)$ for the column of radii of the entries of a vector $x$.
+
+For the matrix $M$ in Section~\ref{sec:linear} the two output radii are $2\rho(y)$ and $3\rho(x)$. Hence
+\[
+ R(M)=\begin{pmatrix}0&2\\3&0\end{pmatrix},\qquad
+ U(M)=\{1,2\},\qquad \det R(M)=-6 .
+\]
+We can recover both inputs by dividing each output by its multiplier and reversing the swap. A zero column of $R(M)$ would mean an entire input was ignored.
 
 \begin{prop}[Fibres and distances]\label{prop:map-radii}
 If $F$ is additive then

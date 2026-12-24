@@ -1,9 +1,11 @@
 \section{Spectra of tripod matrix actions}\label{sec:spectrum}
+In a first linear algebra course one usually finds eigenvalues by solving $\det(A-zI)=0$. The argument starts with $Av=zv$ and collects both sides into one matrix. Collecting terms uses precisely the subtraction and regrouping that caused trouble in Section~\ref{sec:det}. The equation $Av=z\g v$ itself still makes sense. It asks for an input whose output is obtained by scaling every radius by the same factor and advancing every nonzero label by the same number of steps, or by sending the whole vector to zero.
+
 We define the spectrum of a map $F:\T^n\to\T^n$ by the equation
 \[
  \operatorname{Spec}_{\T}(F)=\{z\in\T:\exists v\ne 0,\ F(v)=z\g v\}.
 \]
-For a fixed order of the coordinates we abbreviate the spectrum of a matrix action to $\operatorname{Spec}_{\T}(A)$. Scalar multiples by nonzero points preserve the eigenvalue by homogeneity. In dimension two the origin is an eigenvalue exactly when $\delta(A)=0$. Cancelling a nonzero coordinate proves that the diagonal matrix with entries $a,f$ has spectrum $\{a,f\}$.
+For a fixed order of the coordinates we abbreviate the spectrum of a matrix action to $\operatorname{Spec}_{\T}(A)$. If $v$ is an eigenvector of a matrix action, so is $a\g v$ for any $a\ne o$, with the same eigenvalue, by homogeneity. In dimension two the origin is an eigenvalue exactly when $\delta(A)=0$. Cancelling a nonzero coordinate proves that the diagonal matrix with entries $a,f$ has spectrum $\{a,f\}$.
 \lean{specP, eigen_scale, zero_eigen_iff, eigen_two_iff, diag_spectrum}%
 
 \begin{prop}[Exchanging coordinates]
@@ -13,6 +15,8 @@ For $A=\left(\begin{smallmatrix}o&b\\c&o\end{smallmatrix}\right)$ the spectrum i
 Write the equations $b\g y=z\g x$ and $c\g x=z\g y$. Substitution and cancellation using either nonzero coordinate give $z^{[2]}=b\g c$. Conversely, when $b\ne o$, the vector $(b,z)$ works. If $b=o$, the root is $o$ and $(o,\mathbf1)$ works. The square-root rule completes the calculation.
 \end{proof}
 \lean{anti_spectrum, swap_unique}%
+
+Why is the second familiar eigenvalue of the swap missing? Over $\R$ the vector $(1,-1)$ changes by a factor of $-1$. On the tripod a second swap still restores the original vector, but $z^{[2]}=\mathbf1$ has only the root $\mathbf1$. More generally a cycle of $n$ coordinates returns each entry to its starting position after $n$ applications. If it picks up one factor of $w$ along the way, an eigenvalue must satisfy $z^{[n]}=w$.
 
 \begin{thm}[Weighted cyclic shift]\label{thm:shift}
 For $n\ge1$ let $C_w(x_0,\ldots,x_{n-1})=(x_1,\ldots,x_{n-1},w\g x_0)$. Then
@@ -29,6 +33,10 @@ For instance, in dimension three take $w=\uA8$. Three possible eigenvalues are $
 \lean{roots_single, roots_three, roots_none, spectrum_empty}%
 
 \subsection{Reduction to positive real eigenvectors}
+
+For a general two-by-two matrix we can still use real characteristic polynomials once we have chosen the labels. Suppose both coordinates of the eigenvector are nonzero. We can multiply it by the inverse of its first entry to obtain $(\mathbf1,[t,h])$ with $h>0$. The label $t$ is the difference between the two original labels, and $h$ is the ratio of their radii.
+
+If the proposed eigenvalue is $[k,u]$ with $u>0$, the outputs must have labels $k$ and $k+t$. Fold the first row at $k$ and the second at $k+t$. In the first row the factor $[t,h]$ advances the label of $b$ by $t$, so that term points in the desired direction exactly when $b$ has label $k-t$. This explains the index $k-t$ in the following real matrix. The second row uses the same reasoning.
 Fix $A=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$ and a nonzero candidate $z=[k,u]$. For $t\in C$ form the ordinary real matrix
 \[
  M_{k,t}=
@@ -65,7 +73,67 @@ They require $(u-p)(u-s)=qr$. If $q\ne0$, the remaining test is $(u-p)q>0$. If $
 This holds at $u=0$ for a zero eigenvalue by Theorem~\ref{thm:kernel}. There are two monic quadratics for each of three labels. Their real roots yield at most twelve candidate points. Only strictly positive roots enter Theorem~\ref{thm:block}, and zero is checked separately. The bound counts candidates before the positivity constraints are applied.
 \lean{eigen_root, six_quadratics, candidate_rule, candidates_bound, spectrum_subset, spectrum_bound}%
 
+\subsection{A two-dimensional example with three eigenvalues}\label{sec:three}
+Consider the matrix
+\[
+ A=\begin{pmatrix}\uA7&\uA1\\ \uB6&\uA2\end{pmatrix}.
+\]
+First try an eigenvalue on $\mathsf A$ and a second input on $\mathsf B$, so $k=0$ and $t=1$. Apply $A$ to $(\uA1,\uB h)$. In the first row $\uA7\m\uB h$ must be $\uA u$, so $7-h=u$. In the second row $\uB6\m\uB{2h}$ must be $\uB{uh}$, so $6+2h=uh$. In ordinary linear algebra notation,
+\[
+ \begin{pmatrix}7&-1\\6&2\end{pmatrix}\binom{1}{h}=u\binom{1}{h}.
+\]
+Substitution of $h=7-u$ gives $(u-2)(7-u)=6$, or $(u-4)(u-5)=0$. Both roots give $h>0$. We have already found two eigenvalues, even though we have tried just one pair of labels.
+
+\paragraph{Checking every label.}
+Both off-diagonal entries are nonzero, so every eigenvector must have two nonzero coordinates. We have $\delta(A)=14-6=8$, excluding zero. For $k=1,2$ the necessary equation is $(u+7)(u+2)=6$, impossible for $u>0$. For $k=0$ it reduces to
+\[
+ |(u-7)(u-2)|=6
+ \quad\Longleftrightarrow\quad
+ (u-1)(u-8)=0\quad\text{or}\quad (u-4)(u-5)=0.
+\]
+The three relative input labels give the following tests.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$t$ & $M_{0,t}$ & First equation & Admissible $(u,h)$\\
+\midrule
+$0$ & $\left(\begin{smallmatrix}7&1\\-6&2\end{smallmatrix}\right)$ & $u=7+h$ & none\\
+$1$ & $\left(\begin{smallmatrix}7&-1\\6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(4,3),(5,2)$\\
+$2$ & $\left(\begin{smallmatrix}7&-1\\-6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(1,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=2$ the second equation becomes $-6+2h=uh$. With $u=1$ it gives $h=6$, producing a third eigenvalue from a \emph{different} real matrix. No single two-by-two real matrix in the table needs three eigenvalues. The root $8$ would force the top row of the table, where the second equation would give $-6=6h$. It therefore fails the positivity test.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.92,>=stealth]
+\draw[->,ink] (-.2,0)--(10,0) node[right] {$u$};
+\foreach \v in {0,...,9} {
+  \draw[ink] (\v,.08)--(\v,-.08) node[below] {\small $\v$};
+}
+\foreach \v in {1,4,5} {
+  \fill[sea] (\v,0) circle(2.7pt);
+}
+\draw[sea] (1,.11)--(1,.64) node[above] {$(\uA1,\p6)$};
+\draw[sea] (4,.11)--(3.4,.64) node[above] {$(\uA1,\uB3)$};
+\draw[sea] (5,.11)--(5.7,.64) node[above] {$(\uA1,\uB2)$};
+\draw[red,thick] (7.9,.1)--(8.1,-.1) (7.9,-.1)--(8.1,.1);
+\node[red] at (8,.84) {\small rejected};
+\end{tikzpicture}
+\caption{Candidate radii for the matrix in Section~\ref{sec:three}. Each accepted radius has an eigenvector above it.}
+\label{fig:spectrum}
+\end{figure}
+The eigenvectors are displayed in Figure~\ref{fig:spectrum}. For example the second coordinate of $A(\uA1,\uB3)^{\mathsf T}$ is $\uB6\m\uB6=\uB{12}$, as required for the eigenvalue $\uA4$. The first coordinate is $\uA7\m\uB3=\uA4$. Hence the exact spectrum is
+\[
+ \boxed{\operatorname{Spec}_{\T}(A)=\{\uA1,\uA4,\uA5\}.}
+\]
+\lean{threeMatrix_vectors, threeMatrix_excludes_eight, threeMatrix_spectrum}%
+
 \subsection{A sharp bound in dimension two}\label{sec:bound}
+
+The six quadratics allow up to twelve candidates. The example gave only three eigenvalues. To show that three is the maximum, we sort the roots by where they sit relative to the two diagonal entries of the folded matrix. The key constraint is that a single choice of $t$ must make the signs work in \emph{both} rows. The calculation in Section~\ref{sec:three} can be read independently of the counting argument below.
 Write $\alpha,\beta,\gamma,\varphi$ for the labels of $a,b,c,f$, respectively, with label $0$ assigned to $o$. Put
 \[
  P=\rho(b)\rho(c),\qquad D=\delta(A)=\rho(a)\rho(f)-P,\qquad
@@ -76,6 +144,8 @@ When $P=0$, the product equation implies that every nonzero eigenvalue equals $a
 
 Suppose $P>0$. The gaps $u-x_k,u-y_k$ of a nonzero eigenvalue are both nonzero. Call the eigenvalue \emph{upper} if both gaps are positive, \emph{lower} if both are negative, and \emph{mixed} if they have opposite signs. Include $o$, when present, in the lower class.
 \lean{crossSize, leftGap, rightGap, upperSpectrum, lowerSpectrum, mixedSpectrum, spectral_partition}%
+
+In the worked example the relevant diagonal entries are $7$ and $2$. The root $1$ lies below both, $4$ and $5$ lie between them, and the rejected candidate $8$ lies above both. For this last candidate $2k=0$ while $\beta+\gamma=1$, so the first test below explains the rejection.
 
 \begin{lem}[Exact sign criterion]\label{lem:alignment}
 For $P>0$ and $u>0$, a candidate $[k,u]$ satisfying $|(u-x_k)(u-y_k)|=P$ is an eigenvalue precisely under the following sign conditions.
@@ -95,6 +165,8 @@ Positivity of the first gap means $k-t=\beta$, and positivity of the second mean
 For sufficiency choose $t$ to match the two signs. Two positive gaps require $t=k-\beta=\gamma-k$. For mixed signs choose the value giving the positive entry. The other entry is negative because the two values are distinct. For two negative gaps one can avoid both values since $C$ has three elements. In all cases $h=(u-x_k)/F_{k-t}(b)>0$. The product equation in absolute value, together with the chosen signs, gives $h(u-y_k)=F_{k+t}(c)$. This proves sufficiency.
 \end{proof}
 \lean{aligned, spectral_signs, upper_aligned, mixed_unaligned, gap_labels, match_gap, gap_sufficient, gap_criterion}%
+
+The proof has two counting steps. There is room for at most one upper root, one lower root and two mixed roots. That would allow four in all. The last step rules out simultaneous attainment of all three bounds. We also need to show there is always at least one eigenvalue, since the three-coordinate shift showed how a spectrum can be empty.
 
 \begin{thm}[Sharp spectral bound]\label{thm:sharp}
 The cardinalities of spectra of two-by-two tripod matrices are exactly $1,2,3$, counting the origin when present.
@@ -124,58 +196,14 @@ If $\alpha=\varphi$, the upper and mixed labels would have to agree, contradicti
 \lean{gap_equation_unique, upper_product, upper_bound, lower_nonzero, lower_bound, lower_det, upper_label}%
 \lean{mixed_product, mixed_label, mixed_trace_pos, mixed_single_label, mixed_unique, mixed_ray_bound, mixed_bound, mixed_outer_bound, spectrum_bound_three, spectrum_bound_sharp, spectrum_size, spectrum_all_sizes}%
 
-\subsection{A two-dimensional example with three eigenvalues}\label{sec:three}
-Consider the matrix
-\[
- A=\begin{pmatrix}\uA7&\uA1\\ \uB6&\uA2\end{pmatrix}.
-\]
-Both off-diagonal entries are nonzero, so every eigenvector must have two nonzero coordinates. We have $\delta(A)=14-6=8$, excluding zero. For $k=1,2$ the necessary equation is $(u+7)(u+2)=6$, impossible for $u>0$. For $k=0$ it reduces to
-\[
- |(u-7)(u-2)|=6
- \quad\Longleftrightarrow\quad
- (u-1)(u-8)=0\quad\text{or}\quad (u-4)(u-5)=0.
-\]
-The three relative input labels give the following tests.
-\begin{center}
-\renewcommand{\arraystretch}{1.45}
-\begin{tabular}{@{}cccl@{}}
-\toprule
-$t$ & $M_{0,t}$ & First equation & Admissible $(u,h)$\\
-\midrule
-$0$ & $\left(\begin{smallmatrix}7&1\\-6&2\end{smallmatrix}\right)$ & $u=7+h$ & none\\
-$1$ & $\left(\begin{smallmatrix}7&-1\\6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(4,3),(5,2)$\\
-$2$ & $\left(\begin{smallmatrix}7&-1\\-6&2\end{smallmatrix}\right)$ & $u=7-h$ & $(1,6)$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The root $8$ would force the top row of the table, where the second equation would give $-6=6h$. It therefore fails the positivity test.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=.92,>=stealth]
-\draw[->,ink] (-.2,0)--(10,0) node[right] {$u$};
-\foreach \v in {0,...,9} {
-  \draw[ink] (\v,.08)--(\v,-.08) node[below] {\small $\v$};
-}
-\foreach \v in {1,4,5} {
-  \fill[sea] (\v,0) circle(2.7pt);
-}
-\draw[sea] (1,.11)--(1,.64) node[above] {$(\uA1,\p6)$};
-\draw[sea] (4,.11)--(3.4,.64) node[above] {$(\uA1,\uB3)$};
-\draw[sea] (5,.11)--(5.7,.64) node[above] {$(\uA1,\uB2)$};
-\draw[red,thick] (7.9,.1)--(8.1,-.1) (7.9,-.1)--(8.1,.1);
-\node[red] at (8,.84) {\small rejected};
-\end{tikzpicture}
-\caption{Candidate radii for the matrix in Section~\ref{sec:three}. The labels indicate eigenvectors with first coordinate $\mathbf1$.}
-\label{fig:spectrum}
-\end{figure}
-The eigenvectors are displayed in Figure~\ref{fig:spectrum}. For example the second coordinate of $A(\uA1,\uB3)^{\mathsf T}$ is $\uB6\m\uB6=\uB{12}$, as required for the eigenvalue $\uA4$. The first coordinate is $\uA7\m\uB3=\uA4$. Hence the exact spectrum is
-\[
- \boxed{\operatorname{Spec}_{\T}(A)=\{\uA1,\uA4,\uA5\}.}
-\]
-\lean{threeMatrix_vectors, threeMatrix_excludes_eight, threeMatrix_spectrum}%
-
 \subsection{Finiteness in arbitrary dimension}\label{sec:signed}
+
+With three or more summands a row may switch rays several times. We can still express its final radius as a signed sum of the original lengths. For example,
+\[
+ \uA7\m(\uB4\m\p1)=\uA7\m\uB3=\uA4,\qquad
+ 4=7-(4-1)=7-4+1.
+\]
+The signs on the right describe the cancellations in this calculation. They may change when the input changes. Allowing all choices of signs gives a finite list of ordinary real eigenvalue problems, possibly with extra candidates.
 For a square matrix $A$ of size $n$ write $R_{ij}=\rho(A_{ij})$. We assume that each column occurs exactly once in the order of summation. For a sign matrix $\varepsilon\in\{1,-1\}^{n\times n}$ write $M_\varepsilon=(\varepsilon_{ij}R_{ij})$.
 
 \begin{thm}[Signed real matrices]\label{thm:signed}
@@ -191,6 +219,8 @@ For $n>0$ fix a column $k$. Let $J$ be diagonal with $J_{ii}=\varepsilon_{ik}$ a
 \end{proof}
 \lean{polarity, signed_radius_add, signed_radius_reduce, signedRadii, signed_action, signed_eigenvector, signed_charpoly, signed_null_test}%
 \lean{fillColumn, normalizeSigns, column_polarity, normalized_eigenvector, normalized_root, column_count, signed_test_bound, signed_candidates_cover, signed_candidates_bound, finite_spectrum}%
+
+For $n=3$ the bound gives $3\cdot3\cdot 2^6=576$. This is an upper bound on a search, and the implication from tripod eigenvalues to real ones goes only one way. The next example illustrates the loss of information.
 
 \begin{example}[Dependence on order and labels]\label{ex:order}
 Put $p=U_0$, $q=U_1$, $r=U_2$ and consider

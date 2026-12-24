@@ -1,5 +1,13 @@
 \section{Additive maps and matrix actions}\label{sec:products}
+
+In linear algebra, the row $(1,1)$ represents the map $(x,y)\mapsto x+y$. Its additivity rests on a small rearrangement,
+\[
+ (x+u)+(y+v)=(x+y)+(u+v).
+\]
+On the tripod the same rearrangement can change the result. We will find exactly which rows avoid this problem. First we need to know what a single entry can do to one input.
 \subsection{Associative images}\label{sec:collapse}
+Could we do all our calculations on one real number line by assigning a suitable number to each point? A fold is a natural candidate. Yet $F_0(U_1\m U_2)=F_0(o)=0$, while $F_0(U_1)+F_0(U_2)=-2$. The difficulty persists for every rule that tries to convert tripod addition into an operation with freely movable parentheses.
+
 The two evaluations of $U_0,U_1,U_2$ yield $(U_0\m U_1)\m U_2=U_2$ and $U_0\m(U_1\m U_2)=U_0$. The resulting obstruction applies to every associative target.
 \lean{witness}%
 
@@ -22,6 +30,11 @@ No continuity, inverse or identity in $B$ enters the proof.
 
 \subsection{Rigidity of additive maps}\label{sec:additive}
 Define conjugation by $\bar o=o$ and $\overline{[i,r]}=[-i,r]$. It preserves addition and multiplication, since it permutes the labels and is induced by a group automorphism of $C$.
+
+Conjugation fixes $\mathsf A$ and exchanges $\mathsf B$ with $\mathsf P$. In particular $\overline{\uB3}=\p3$. Both conjugation and multiplication by a fixed point preserve sums. Geometrically they let us permute the rays and stretch all three by a common factor. The next theorem says these examples exhaust the possibilities.
+
+\paragraph{The idea of the proof.}
+Start with the two solutions of $\uA7\m z=\uA3$. If an additive map keeps the solutions distinct, the image of $\uA3$ must still be between the junction and the image of $\uA7$. If it identifies the solutions, their images must cancel each other while being equal. Only $o$ can do that. Either way the order is preserved. This is why the proof can use a real monotonicity argument without assuming continuity.
 
 \begin{thm}[Additive maps of the tripod]\label{thm:additive}
 A function $f:\T\to\T$ preserves addition if and only if, with $p=f(\mathbf1)$, it has one of the forms
@@ -47,7 +60,11 @@ If $p=o$ the map is zero. Otherwise the three unit images have distinct labels, 
 \end{proof}
 \lean{additive_trivial, additive_nonzero, comparable_label, additive_direction, additive_sign_injective, sign_permutation, additive_on_ray, additive_classification, additive_surjective, additive_bijective, additive_unital}%
 
+In the estimate with $m=\lfloor nr\rfloor$, the two bounds for $g_i(r)$ are only $g_i(1)/n$ apart. They also enclose $r g_i(1)$, since $m/n\le r<(m+1)/n$. This is the usual squeeze argument that extends a linear formula from rational radii to real ones.
+
 \subsection{Determination of multiplication}\label{sec:forced}
+Write $\star$ for an unknown product and reserve $\otimes$ for the explicit rule in Section~\ref{sec:product}. Left distributivity lets us apply the classification to one row of the multiplication table at a time. The unit fixes the value at $\mathbf1$. The only possible ambiguity is a swap of the other two rays. Right distributivity constrains the columns as well and resolves the ambiguity.
+
 \begin{proof}[Proof of Theorem~\ref{thm:axioms}]
 The operations of Section~\ref{sec:scalars} satisfy all three conditions. Every pair of points lies on a union of two distinct closed rays, and signed distance is injective there. Thus the first condition determines every sum.
 \lean{covered_by_pair, addition_axiom, BiadditiveP, times_biadditive, times_unital}%
@@ -64,6 +81,8 @@ All three products have radius $a^2$, but their respective labels $2i,0,-2i$ are
 \end{proof}
 \lean{square_reflection, product_unique, product_axioms}%
 
+Dropping the unit requirement allows more products. For instance $(x,y)\mapsto\bar x\g y$ is additive in each variable when the other is held fixed. Setting $y=\mathbf1$ gives $\bar x$, so $\mathbf1$ fails as a right identity. The following statement lists all such choices.
+
 \begin{cor}[Separately additive operations]\label{cor:biadditive}
 A map $B:\T\times\T\to\T$ preserves addition in each variable if and only if
 \[
@@ -79,6 +98,8 @@ $B(x,\mathbf1)=p\g\alpha(x)$ and $B(\mathbf1,y)=p\g\beta(y)$. If $p=o$, every ma
 \lean{twist, twist_unit, twist_twice, twist_additive, additive_twist, biadditive_zero, biadditive_normalization, biadditive_classification}%
 
 \subsection{The product metric}\label{sec:coordinates}
+With two coordinates, a point is a pair such as $x=(\uA3,\p4)$. Each coordinate has its own tripod and can change rays independently of the other. For finitely many coordinates we use column vectors, sometimes written as tuples to save space. The same pointwise formulas also make sense for a function, with the argument of the function playing the role of a coordinate index.
+
 For an index set $I$ let $V_I$ be the functions $I\to\T$. Define $(x\m y)_i=x_i\m y_i$ and $(a\g x)_i=a\g x_i$. These operations also apply to functions with an infinite domain. The zero function is neutral. The scalar action has a unit, respects scalar products and distributes in both slots. If $I$ is nonempty, constant functions with values $U_0,U_1,U_2$ witness nonassociativity. Thus $V_I$ with these operations cannot be a vector space in the usual sense.
 \lean{sumV, act, vector_unit, vector_assoc, vector_distrib, scalar_distrib, vector_failure}%
 
@@ -87,6 +108,8 @@ For finite $I$ use the product distance of \cite{dot},
  D(x,y)=\sqrt{\sum_i d(x_i,y_i)^2},\qquad
  \|x\|=D(x,0)=\sqrt{\sum_i\rho(x_i)^2}.
 \]
+For instance $\|(\uA3,\p4)\|=5$ by the $3$--$4$--$5$ triangle. Changing the second coordinate to $\uB4$ leaves the length at five but moves the point a distance eight. The length records only radii, while the distance between two points must account for changes of ray.
+
 \begin{prop}
 $D$ is a metric. It satisfies $D(a\g x,a\g y)=\rho(a)D(x,y)$ and $\|x\m y\|\le\|x\|+\|y\|$.
 \end{prop}
@@ -99,13 +122,18 @@ Taking square roots proves the triangle inequality. Scalar multiplication scales
 \end{proof}
 \lean{D_zero, D_symm, D_nonneg, D_triangle, D_scale, D_length, length_scale, norm_triangle}%
 
-\subsection{Ordered products of coordinates}
+\subsection{An ordered analogue of the dot product}
+Over the complex numbers, $\bar z z$ is the square of the absolute value. Here $\overline{[i,r]}\g[i,r]=[0,r^2]$ because the labels add to zero. This suggests multiplying corresponding entries after conjugating the first vector. To add the products we need a convention for parentheses. In the recursion below $[]$ is the empty list and $i::L$ means the index $i$ followed by the indices of $L$.
 For a list $L$ of indices define the ordered sum and conjugate product \cite[Definition~3.4]{dot} by
 \[
  S_{[]}(f)=o,\qquad S_{i::L}(f)=f(i)\m S_L(f),\qquad
  H_L(x,y)=S_L(i\mapsto\overline{x_i}\g y_i).
 \]
-For instance three terms are added as $a\m(b\m c)$. Induction on $L$ gives
+Thus for $L=(1,2,3)$ we compute $f(2)\m f(3)$ first and then add $f(1)$. For the vector $x=(\uA3,\p4)$ and $L=(1,2)$ we get
+\[
+ H_L(x,x)=(\uA3\g\uA3)\m(\uB4\g\p4)=\uA9\m\uA{16}=\uA{25}.
+\]
+Induction on $L$ gives
 \[
  \overline{H_L(x,y)}=H_L(y,x),\qquad H_L(x,a\g y)=a\g H_L(x,y).
 \]
@@ -126,6 +154,8 @@ For a matrix $A:I\times J\to\T$, choose a list $L$ enumerating the inner index $
 \]
 Scalar multiplication distributes through the chosen sum by induction. Hence $A(a\g x)=a\g(Ax)$. For two coordinates, the usual diagonal identity matrix acts on either side by the zero and unit laws.
 \lean{applyM, product, reduce_scale, homogeneous, id_left, id_right}%
+
+There are two ways to apply two matrices to a vector. We can compute the intermediate vector and then apply the second map. We can also multiply the matrices first. Over a field the same terms occur in either expansion, so we usually pass freely between them. The following example isolates three terms whose parentheses change.
 
 \begin{thm}[Failure of associativity and additivity]
 Matrix multiplication need not be associative even when every inner sum has only two terms. A matrix acting on vectors need not preserve addition.
@@ -152,6 +182,14 @@ The equalities $A(Bv)=(AB)v$ and $A(x\m y)=Ax\m Ay$ cannot be used as general ru
 
 \subsection{Which matrix actions preserve addition?}\label{sec:linear}
 Let $e_j(a)$ denote the vector with entry $a$ at $j$ and $o$ elsewhere. We call $F:V_J\to V_I$ \emph{linear} if it preserves coordinatewise addition and satisfies $F(a\g x)=a\g F(x)$. These two equations make sense independently of associativity.
+
+For example, the matrix
+\[
+ M=\begin{pmatrix}o&\uB2\\ \p3&o\end{pmatrix}
+ \quad\text{acts by}\quad
+ M(x,y)^{\mathsf T}=(\uB2\g y,\p3\g x)^{\mathsf T}.
+\]
+Each output selects a single input and scales it. Distributivity proves additivity one coordinate at a time. The difficult direction below is necessity. If a row could use two independent coordinates, we could choose inputs that associate before the map but give the three different unit directions afterwards.
 
 \begin{thm}[Additive rows and linear maps]\label{thm:linear}
 Let $J$ be finite.
