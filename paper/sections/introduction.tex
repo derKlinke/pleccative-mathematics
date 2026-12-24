@@ -1,7 +1,41 @@
 \section{Introduction}\label{sec:intro}
-The \emph{pleccative numbers} meme proposes a third sign, denoted by a vertical stroke, alongside the positive and negative signs. Thus a magnitude such as $3$ has three signed forms, $+3$, $-3$ and $\mathord{\vert}3$. The related \emph{pord} meme adds a third temperature category to the pair hot and cold.\footnote{For the drawings and the history of the posts see P.~Hamilton, \href{https://knowyourmeme.com/memes/pleccative-numbers}{\emph{Pleccative Numbers}}, and K.~J.~Genualdo, \href{https://knowyourmeme.com/memes/pord}{\emph{Pord}}, \emph{Know Your Meme}, December 2026.} The mathematical question suggested by these drawings is how to extend the real line by one further direction from zero while retaining ordinary signed addition on every pair of directions.
+The \emph{pleccative numbers} meme proposes a third sign, denoted by a vertical stroke, alongside the positive and negative signs. Thus a magnitude such as $3$ has three signed forms, $+3$, $-3$ and $\mathord{\vert}3$. The related \emph{pord} meme adds a third temperature category to the pair hot and cold.\footnote{For the drawings and the history of the posts see P.~Hamilton, \href{https://knowyourmeme.com/memes/pleccative-numbers}{\emph{Pleccative Numbers}}, and K.~J.~Genualdo, \href{https://knowyourmeme.com/memes/pord}{\emph{Pord}}, \emph{Know Your Meme}, December 2026.}
+What should $+7$ plus $\mathord{\vert}4$ be?
 
-Take three copies of the half-line $[0,\infty)$ and identify their origins to a point $o$. The resulting metric tree is the real tripod $\T$ (Figure~\ref{fig:tripod}). Label its rays by $C=\Z/3\Z$ and write $[i,r]$ for the point at distance $r$ on ray $i$, with $[i,0]=o$. Designate $\mathbf1=[0,1]$ as the positive unit. Any two distinct closed rays form a real line through $o$. Choosing which half is positive has no effect on the induced addition.
+Join three copies of the half-line $[0,\infty)$ at their origins. Call the junction $o$ and the resulting Y-shaped space the \emph{real tripod} $\T$. We write $\uA r,\uB r,\p r$ for the three points at distance $r$ from $o$, in the order $+r,-r,\mathord{\vert}r$. At distance zero all three names refer to $o$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,thick,yscale=.81]
+\draw[<->,ink] (-2.6,0)--(2.6,0);
+\fill (0,0) circle(2pt) node[above] {$o$};
+\fill[sea] (1.55,0) circle(2.5pt) node[above] {$\uA r$};
+\fill[ink] (-1.55,0) circle(2.5pt) node[above] {$\uB r$};
+\begin{scope}[xshift=6.7cm,yshift=0.26cm]
+\foreach \a/\lab/\col in {25/{\uA r\,(+r)}/sea,155/{\uB r\,(-r)}/ink,270/{\p r\,(\vert r)}/red}{
+\draw[->,\col] (0,0)--(\a:1.42);
+\fill[\col] (\a:1) circle(2pt);
+\node[\col] at (\a:2.28) {$\lab$};}
+\fill (0,0) circle(2pt) node[left=4pt] {$o$};
+\end{scope}
+\end{tikzpicture}
+\caption{Any two marked points on the tripod are $2r$ apart. The path between them goes through $o$.}
+\label{fig:tripod}
+\end{figure}
+
+\paragraph{One equation with two answers.}
+Cover the $\mathsf P$ ray in Figure~\ref{fig:tripod}. The other two rays straighten into the usual number line, so $\uA7\m\uB4=\uA3$. Now cover $\mathsf B$ instead. If every pair of rays is to work like a number line, $\mathsf P$ plays the same role opposite $\mathsf A$. This forces
+\[
+ \uA7\m\p4=\uA3,\qquad
+ \uA7\m z=\uA3\quad\Longleftrightarrow\quad z\in\{\uB4,\p4\}.
+\]
+The equation fixes the missing length but leaves a choice of ray. Subtraction will keep both answers.
+
+\clearpage
+\subsection{What determines the arithmetic?}\label{sec:question}
+Number the rays $\mathsf A,\mathsf B,\mathsf P$ by $0,1,2$ respectively. Write $[i,r]$ for the point at distance $r$ on ray $i$. Labels are read modulo three, so $2+1=0$ and $2+2=1$ in the label set $C=\Z/3\Z$. Radii are ordinary nonnegative real numbers. We choose $\mathbf1=[0,1]$ as the multiplicative unit.
+
+The rule for pairs of rays already specifies every sum. Does it leave us any choice about how to multiply? The familiar way to connect the two operations is distributivity, for example $x\g(y\m z)=(x\g y)\m(x\g z)$.
 
 \begin{thm}[Characterization of tripod arithmetic]\label{thm:axioms}
 There is exactly one pair of binary operations $\oplus,\otimes$ on $\T$ satisfying the following conditions.
@@ -17,17 +51,64 @@ Addition on a single ray adds magnitudes. Between distinct rays it cancels equal
 \end{thm}
 \lean{PairwiseAddition, HasUnitP, ScalarAxioms, scalar_characterization}%
 
-In particular, commutativity and associativity of multiplication, the multiplicativity of the radius and the cyclic law of signs all follow from these conditions. The proof in Section~\ref{sec:forced} uses the ambiguity of subtraction. For $y\ne o$, the equation $y\m z=x$ has two solutions precisely when $x$ lies on the half-open segment $[o,y)$. An additive map must respect the resulting order. This forces it to be a similarity or the zero map, without any regularity assumption (Theorem~\ref{thm:additive}).
+For example $\uB2\g\uB3=[1+1,2\cdot3]=\p6$. Two negatives thus have a pleccative product. The cyclic rule for signs, multiplication of the radii, commutativity and associativity of multiplication all follow from the three conditions.
 
-\paragraph{Consequences for matrices.}
-Addition fails to be associative on three rays. This affects both the interpretation of a matrix as a map and the relation between its determinant and its spectrum. A matrix preserves addition exactly when each row has at most one nonzero entry. For these maps the determinant of the entrywise radii is multiplicative and detects bijectivity. For arbitrary two-by-two matrices the same determinant detects a nonzero null vector, which can coexist with a two-sided matrix inverse. We obtain exactly three possible spectral cardinalities in dimension two, namely $1,2,3$. In any finite dimension a reduction to signed real matrices gives a finite bound.
-
-\paragraph{Consequences for analysis.}
-No nonconstant function takes sums in $\T$ to products in an associative target. Nevertheless the Taylor series of the exponential converges when summed successively in order of degree. On each of the two rays other than the positive ray, its zeros at radii in $(0,1)$ form a Cantor set of Hausdorff dimension zero. A binary coding of the successive cancellations gives the exact zero $\pi/4$. By allowing all possible signs in an auxiliary real series, we extend the dimension bound to every fibre of the exponential on the entire tripod (Corollary~\ref{cor:global}). We also study the unit circle in $\T^2$, a metric realization of $K_{3,3}$, and use real coordinates on the rays to treat differential equations, integration and Fréchet means. For the empirical mean of $n$ pairwise independent observations with a common law of variance $V$, we prove a sharp mean squared error bound of $V/n$.
+\paragraph{Why subtraction appears in the proof.}
+The opening equation has two answers because the target lies strictly closer to the junction on the starting ray. Section~\ref{sec:subtract} proves that this observation works in both directions. It lets us recognize the order of points on a ray using addition alone. A map preserving addition must respect that order. We will show that such a map either collapses the tripod to $o$ or permutes its rays and scales all distances by the same factor (Theorem~\ref{thm:additive}). We apply this result to multiplication by a fixed point in Section~\ref{sec:forced}.
 
 \paragraph{Related work.}
-The tripod is the three-ray case of the metric spiders of Sturm \cite[Example~3.2]{sturm}. The addition used here occurs in Basrak's study of inductive means on trees \cite[p.~1139, Eq.~(4)]{basrak}. The folding maps are the one-dimensional specialization of the open-book construction of Hotz et al.\ \cite[Definition~2.4]{hotz}. Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta \cite{multi} develop multisign arithmetic with general magnitude monoids and arbitrary finite sign counts. Their translation, division and root formulas specialize to the scalar identities in Section~\ref{sec:scalars}. We use additive residues $0,1,2$ for their nonzero sign labels $1,2,3$.
+The tripod is a three-ray metric spider \cite[Example~3.2]{sturm}. Our addition occurs in Basrak's study of inductive means on trees \cite[p.~1139, Eq.~(4)]{basrak}. The folding maps are the one-dimensional specialization of the open-book construction of Hotz et al.\ \cite[Definition~2.4]{hotz}. Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta \cite{multi} develop multisign arithmetic with general magnitude monoids and arbitrary finite sign counts. Their translation, division and root formulas specialize to the scalar identities in Section~\ref{sec:scalars}. We use additive residues $0,1,2$ for their nonzero sign labels $1,2,3$.
 
-Our product distance and oriented coordinate products follow Aliaga-Rojas and Inostroza-Ponta \cite[Definitions~3.2--3.4]{dot}. We specify a parenthesization for every reduction. Kim \cite{kim} studies a related system with a multivalued addition. Here addition is single-valued, and subtraction is the full inverse image of a point under a translation.
+We use the product distance and oriented coordinate products of \cite[Definitions~3.2--3.4]{dot} with explicit parentheses. Kim \cite{kim} studies multivalued addition. Here only the inverse problem of finding a missing summand can have several answers.
 
-Several recent accounts start from the meme itself. Regmi \cite{regmi} considers cyclic systems with more signs, and Fouchane \cite{fouchane} compares multiplication rules and obstructions to the ring axioms. An online note \cite[Theorem~2]{plec-note} obtains the cyclic table among the $81$ unital sign tables, assuming that signs multiply independently of magnitudes and that magnitudes multiply as real numbers. Theorem~\ref{thm:axioms} derives both assumptions for an arbitrary binary operation. The Pleccation Hub community \cite{triaxial} gives a Lean formalization of the three-sign arithmetic, including the obstruction to group-valued exponentials. Its flat exponential first collects all terms on each ray. The ordered exponential studied here performs each cancellation before adding the next term.
+Among studies motivated by the meme, Regmi \cite{regmi} considers cyclic systems with more signs, and Fouchane \cite{fouchane} compares multiplication rules and obstructions to the ring axioms. An online note \cite[Theorem~2]{plec-note} obtains the cyclic table among the $81$ unital sign tables, assuming that signs multiply independently of magnitudes and that magnitudes multiply as real numbers. Theorem~\ref{thm:axioms} derives both assumptions for an arbitrary binary operation. The Pleccation Hub community \cite{triaxial} gives a Lean formalization of the three-sign arithmetic, including the obstruction to group-valued exponentials. Its flat exponential first collects all terms on each ray. The ordered exponential studied here performs each cancellation before adding the next term.
+
+\clearpage
+\pdfbookmark[2]{Reading guide}{reading-guide}
+\subsection*{Reading guide}
+The calculations use linear algebra, single-variable analysis and multivariable calculus. Two ideas recur throughout. On any \emph{two} rays we may add using signed real numbers. When all \emph{three} rays occur, we must keep track of which pair we used and when we used it.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.31}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+\textbf{Section} & \textbf{Question} & \textbf{Page}\\
+\midrule
+\guideentry{sec:scalars}{How do we subtract, divide and take roots?}
+\guideentry{sec:products}{Which matrices act like linear maps?}
+\guideentry{sec:det}{How can a matrix with an inverse kill a nonzero vector?}
+\guideentry{sec:spectrum}{How can a two-by-two matrix have three eigenvalues?}
+\guideentry{sec:deriv}{What does a derivative mean at a junction?}
+\guideentry{sec:series}{What does the Taylor series for the exponential compute?}
+\guideentry{sec:zeros}{How can uncountably many zeros fit in a set of length zero?}
+\guideentry{sec:circle}{Where do sine and cosine go after a quarter turn?}
+\guideentry{waves}{How does a wave split at the junction?}
+\guideentry{sec:length}{How do we integrate along three rays and find standing waves?}
+\guideentry{sec:area}{How much area does the unit circle enclose?}
+\guideentry{sec:prob}{How do we average observations without choosing an order?}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A first reading.}
+After Section~\ref{sec:scalars} the subjects can be read largely independently. For linear algebra, try multiplying out the inverse in Section~\ref{sec:inverse} and checking one eigenvector in Section~\ref{sec:three} before reading the general bounds. For analysis, follow the partial sums in Section~\ref{sec:series} through the exact zero in Corollary~\ref{cor:pi}. For geometry, the product distance in Section~\ref{sec:coordinates} leads directly to the unit circle and its nine arcs. The probability argument starts with the same three real coordinates used to measure distances in Section~\ref{sec:folds}.
+
+\paragraph{Notation to keep at hand.}
+The subscript in $\uA r,\uB r,\p r$ is a \emph{radius}. The subscript of $U$ picks a \emph{ray}. Thus $\p2$ and $U_2$ lie on the same ray at distances two and one respectively.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Example}\\
+\midrule
+$[i,r]$ & Point on ray $i$ with radius $r$ & $[2,4]=\p4$\\
+$o,\ U_i$ & Junction and unit points & $[2,0]=o,\ U_2=\p1$\\
+$\rho,\ d$ & Radius and path distance & $\rho(\p4)=4,\ d(\uA7,\p4)=11$\\
+$F_i$ & Signed distance, positive on ray $i$ & $F_0(\p4)=-4,\ F_2(\p4)=4$\\
+$\oplus,\ \ominus$ & Sum and set of missing summands & $\uA3\subt\uA7=\{\uB4,\p4\}$\\
+$\otimes,\ \oslash$ & Product and quotient & $\p6\dv\uB3=\uB2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We use $+$ and ordinary juxtaposition for real arithmetic. In a tripod matrix product, each row uses $\oplus$ and $\otimes$. The placement of parentheses is part of the definition.
+\clearpage

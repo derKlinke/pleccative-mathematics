@@ -3,6 +3,23 @@ import Tripod
 
 open Tripod Tripod.Point
 
+-- Section 2. Reading two distances on three rulers.
+example :
+    let a := ray 0 7 (by norm_num)
+    let p := ray 2 3 (by norm_num)
+    |fold 0 a - fold 0 p| = 10 ∧ |fold 1 a - fold 1 p| = 4 ∧
+      |fold 2 a - fold 2 p| = 10 ∧ d a p = 10 := by
+  norm_num [fold, d, show (0 : Sign) ≠ 2 by decide,
+    show (2 : Sign) ≠ 0 by decide, show (1 : Sign) ≠ 2 by decide]
+
+-- Section 2. Solving (z times B₂) plus A₇ = A₃, including exhaustiveness.
+example :
+    {z : Point | (z ⊗ₚ ray 1 2 (by norm_num)) ⊕ₚ ray 0 7 (by norm_num) =
+      ray 0 3 (by norm_num)} = {ray 0 2 (by norm_num), ray 1 2 (by norm_num)} := by
+  rw [mixed (by simp), diff_in _ _ _ (by norm_num), (others_two _ _).1,
+      Set.image_insert_eq, Set.image_singleton, division_formula, division_formula]
+  norm_num [show (2 : Sign) - 1 = 1 by decide]
+
 example : diff (ray 0 3 (by norm_num)) (ray 0 7 (by norm_num)) =
     {ray 1 4 (by norm_num), ray 2 4 (by norm_num)} := by
   rw [diff_in _ _ _ (by norm_num), (others_two _ _).1]

@@ -70,26 +70,26 @@ The library has **917 named theorems**. The paper points to 962 distinct declara
 
 [LaTeX source](../paper/sections/introduction.tex)
 
-- [Line 18](../paper/sections/introduction.tex#L18) · [`PairwiseAddition`](../Tripod/Algebra/DistributiveProducts.lean#L122), [`HasUnitP`](../Tripod/Algebra/DistributiveProducts.lean#L16), [`ScalarAxioms`](../Tripod/Algebra/DistributiveProducts.lean#L146), [`scalar_characterization`](../Tripod/Algebra/DistributiveProducts.lean#L151)
+- [Line 52](../paper/sections/introduction.tex#L52) · [`PairwiseAddition`](../Tripod/Algebra/DistributiveProducts.lean#L122), [`HasUnitP`](../Tripod/Algebra/DistributiveProducts.lean#L16), [`ScalarAxioms`](../Tripod/Algebra/DistributiveProducts.lean#L146), [`scalar_characterization`](../Tripod/Algebra/DistributiveProducts.lean#L151)
 
 ## 2. Scalar operations on the real tripod
 
 [LaTeX source](../paper/sections/scalars.tex)
 
-- [Line 26](../paper/sections/scalars.tex#L26) · [`fold_short`](../Tripod/Algebra/Scalar.lean#L354), [`fold_exact`](../Tripod/Algebra/Scalar.lean#L359), [`d_nonneg`](../Tripod/Algebra/Scalar.lean#L372), [`d_zero`](../Tripod/Algebra/Scalar.lean#L47), [`d_symm`](../Tripod/Algebra/Scalar.lean#L44), [`d_triangle`](../Tripod/Algebra/Scalar.lean#L403)
-- [Line 38](../paper/sections/scalars.tex#L38) · [`before_refl`](../Tripod/Algebra/Scalar.lean#L390), [`before_antisymm`](../Tripod/Algebra/Scalar.lean#L391), [`before_trans`](../Tripod/Algebra/Scalar.lean#L394), [`before_path`](../Tripod/Algebra/Scalar.lean#L396)
-- [Line 52](../paper/sections/scalars.tex#L52) · [`plus`](../Tripod/Algebra/Scalar.lean#L52), [`plus_O`](../Tripod/Algebra/Scalar.lean#L62), [`O_plus`](../Tripod/Algebra/Scalar.lean#L63), [`plus_comm`](../Tripod/Algebra/Scalar.lean#L65), [`cancel`](../Tripod/Algebra/Scalar.lean#L69)
-- [Line 66](../paper/sections/scalars.tex#L66) · [`pair_closed`](../Tripod/Algebra/Scalar.lean#L458), [`fold_linear`](../Tripod/Algebra/Scalar.lean#L463), [`fold_faithful`](../Tripod/Algebra/Scalar.lean#L468), [`pair_assoc`](../Tripod/Algebra/Scalar.lean#L472)
-- [Line 67](../paper/sections/scalars.tex#L67) · [`fails_assoc`](../Tripod/Algebra/Scalar.lean#L72), [`fails_cancel`](../Tripod/Algebra/Scalar.lean#L78)
-- [Line 114](../paper/sections/scalars.tex#L114) · [`diff_O`](../Tripod/Algebra/Scalar.lean#L85), [`diff_to_O`](../Tripod/Algebra/Scalar.lean#L100), [`diff_out`](../Tripod/Algebra/Scalar.lean#L116), [`diff_equal`](../Tripod/Algebra/Scalar.lean#L108), [`diff_in`](../Tripod/Algebra/Scalar.lean#L127), [`diff_across`](../Tripod/Algebra/Scalar.lean#L138)
-- [Line 122](../paper/sections/scalars.tex#L122) · [`diff_radius`](../Tripod/Algebra/Scalar.lean#L151), [`others_two`](../Tripod/Algebra/Scalar.lean#L93), [`one_or_two`](../Tripod/Algebra/Scalar.lean#L436), [`two_iff`](../Tripod/Algebra/Scalar.lean#L420)
-- [Line 159](../paper/sections/scalars.tex#L159) · [`times_comm`](../Tripod/Algebra/Scalar.lean#L172), [`times_assoc`](../Tripod/Algebra/Scalar.lean#L175), [`recip_right`](../Tripod/Algebra/Scalar.lean#L195), [`recip_left`](../Tripod/Algebra/Scalar.lean#L200), [`nonzero_product`](../Tripod/Algebra/Scalar.lean#L478)
-- [Line 160](../paper/sections/scalars.tex#L160) · [`distribute`](../Tripod/Algebra/Scalar.lean#L178), [`distribute_right`](../Tripod/Algebra/Scalar.lean#L186), [`similarity`](../Tripod/Algebra/Scalar.lean#L376)
-- [Line 173](../paper/sections/scalars.tex#L173) · [`division_formula`](../Tripod/Algebra/Scalar.lean#L213), [`division_iff`](../Tripod/Algebra/Scalar.lean#L205), [`unique_division`](../Tripod/Algebra/Scalar.lean#L481), [`mixed`](../Tripod/Algebra/Scalar.lean#L217)
-- [Line 180](../paper/sections/scalars.tex#L180) · [`power`](../Tripod/Algebra/Scalar.lean#L230), [`power_add`](../Tripod/Algebra/Scalar.lean#L243), [`power_ray`](../Tripod/Algebra/Scalar.lean#L234), [`power_O`](../Tripod/Algebra/Scalar.lean#L240), [`cube`](../Tripod/Algebra/Scalar.lean#L305)
-- [Line 196](../paper/sections/scalars.tex#L196) · [`root_iff`](../Tripod/Algebra/Scalar.lean#L261), [`roots_O`](../Tripod/Algebra/Scalar.lean#L251), [`sign_solve`](../Tripod/Algebra/Scalar.lean#L271), [`roots_single`](../Tripod/Algebra/Scalar.lean#L274), [`roots_three`](../Tripod/Algebra/Scalar.lean#L283), [`roots_none`](../Tripod/Algebra/Scalar.lean#L291)
-- [Line 197](../paper/sections/scalars.tex#L197) · [`rootAt_inj`](../Tripod/Algebra/Scalar.lean#L258), [`sign_count`](../Tripod/Algebra/Scalar.lean#L484), [`square_roots`](../Tripod/Algebra/Scalar.lean#L299)
-- [Line 212](../paper/sections/scalars.tex#L212) · [`quadratic`](../Tripod/Algebra/Scalar.lean#L486)
+- [Line 43](../paper/sections/scalars.tex#L43) · [`fold_short`](../Tripod/Algebra/Scalar.lean#L354), [`fold_exact`](../Tripod/Algebra/Scalar.lean#L359), [`d_nonneg`](../Tripod/Algebra/Scalar.lean#L372), [`d_zero`](../Tripod/Algebra/Scalar.lean#L47), [`d_symm`](../Tripod/Algebra/Scalar.lean#L44), [`d_triangle`](../Tripod/Algebra/Scalar.lean#L403)
+- [Line 57](../paper/sections/scalars.tex#L57) · [`before_refl`](../Tripod/Algebra/Scalar.lean#L390), [`before_antisymm`](../Tripod/Algebra/Scalar.lean#L391), [`before_trans`](../Tripod/Algebra/Scalar.lean#L394), [`before_path`](../Tripod/Algebra/Scalar.lean#L396)
+- [Line 71](../paper/sections/scalars.tex#L71) · [`plus`](../Tripod/Algebra/Scalar.lean#L52), [`plus_O`](../Tripod/Algebra/Scalar.lean#L62), [`O_plus`](../Tripod/Algebra/Scalar.lean#L63), [`plus_comm`](../Tripod/Algebra/Scalar.lean#L65), [`cancel`](../Tripod/Algebra/Scalar.lean#L69)
+- [Line 87](../paper/sections/scalars.tex#L87) · [`pair_closed`](../Tripod/Algebra/Scalar.lean#L458), [`fold_linear`](../Tripod/Algebra/Scalar.lean#L463), [`fold_faithful`](../Tripod/Algebra/Scalar.lean#L468), [`pair_assoc`](../Tripod/Algebra/Scalar.lean#L472)
+- [Line 88](../paper/sections/scalars.tex#L88) · [`fails_assoc`](../Tripod/Algebra/Scalar.lean#L72), [`fails_cancel`](../Tripod/Algebra/Scalar.lean#L78)
+- [Line 120](../paper/sections/scalars.tex#L120) · [`diff_O`](../Tripod/Algebra/Scalar.lean#L85), [`diff_to_O`](../Tripod/Algebra/Scalar.lean#L100), [`diff_out`](../Tripod/Algebra/Scalar.lean#L116), [`diff_equal`](../Tripod/Algebra/Scalar.lean#L108), [`diff_in`](../Tripod/Algebra/Scalar.lean#L127), [`diff_across`](../Tripod/Algebra/Scalar.lean#L138)
+- [Line 128](../paper/sections/scalars.tex#L128) · [`diff_radius`](../Tripod/Algebra/Scalar.lean#L151), [`others_two`](../Tripod/Algebra/Scalar.lean#L93), [`one_or_two`](../Tripod/Algebra/Scalar.lean#L436), [`two_iff`](../Tripod/Algebra/Scalar.lean#L420)
+- [Line 169](../paper/sections/scalars.tex#L169) · [`times_comm`](../Tripod/Algebra/Scalar.lean#L172), [`times_assoc`](../Tripod/Algebra/Scalar.lean#L175), [`recip_right`](../Tripod/Algebra/Scalar.lean#L195), [`recip_left`](../Tripod/Algebra/Scalar.lean#L200), [`nonzero_product`](../Tripod/Algebra/Scalar.lean#L478)
+- [Line 170](../paper/sections/scalars.tex#L170) · [`distribute`](../Tripod/Algebra/Scalar.lean#L178), [`distribute_right`](../Tripod/Algebra/Scalar.lean#L186), [`similarity`](../Tripod/Algebra/Scalar.lean#L376)
+- [Line 183](../paper/sections/scalars.tex#L183) · [`division_formula`](../Tripod/Algebra/Scalar.lean#L213), [`division_iff`](../Tripod/Algebra/Scalar.lean#L205), [`unique_division`](../Tripod/Algebra/Scalar.lean#L481), [`mixed`](../Tripod/Algebra/Scalar.lean#L217)
+- [Line 198](../paper/sections/scalars.tex#L198) · [`power`](../Tripod/Algebra/Scalar.lean#L230), [`power_add`](../Tripod/Algebra/Scalar.lean#L243), [`power_ray`](../Tripod/Algebra/Scalar.lean#L234), [`power_O`](../Tripod/Algebra/Scalar.lean#L240), [`cube`](../Tripod/Algebra/Scalar.lean#L305)
+- [Line 216](../paper/sections/scalars.tex#L216) · [`root_iff`](../Tripod/Algebra/Scalar.lean#L261), [`roots_O`](../Tripod/Algebra/Scalar.lean#L251), [`sign_solve`](../Tripod/Algebra/Scalar.lean#L271), [`roots_single`](../Tripod/Algebra/Scalar.lean#L274), [`roots_three`](../Tripod/Algebra/Scalar.lean#L283), [`roots_none`](../Tripod/Algebra/Scalar.lean#L291)
+- [Line 217](../paper/sections/scalars.tex#L217) · [`rootAt_inj`](../Tripod/Algebra/Scalar.lean#L258), [`sign_count`](../Tripod/Algebra/Scalar.lean#L484), [`square_roots`](../Tripod/Algebra/Scalar.lean#L299)
+- [Line 232](../paper/sections/scalars.tex#L232) · [`quadratic`](../Tripod/Algebra/Scalar.lean#L486)
 
 ## 3. Additive maps and matrix actions
 

@@ -9,7 +9,7 @@ author byline and a date. It has not been submitted to a journal or arXiv.
 ## Rebuild from the repository root
 
 Use Python 3.10+, GNU Make and a TeX Live installation with pdfLaTeX, Latin
-Modern, Times, AMS, TikZ, microtype, booktabs and hyperref. Run
+Modern, Times, AMS, TikZ, microtype, booktabs, needspace and hyperref. Run
 
 ```sh
 make paper

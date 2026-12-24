@@ -5,7 +5,18 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{arxiv}
-\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype,needspace}
+% Retain the arXiv-style layout but restore the article's 11-point body type.
+\makeatletter
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{10.95}{13.6}%
+  \abovedisplayskip 8pt plus 2pt minus 4pt
+  \abovedisplayshortskip 1pt plus 2pt
+  \belowdisplayshortskip 5pt plus 2pt minus 2pt
+  \belowdisplayskip \abovedisplayskip}
+\renewcommand{\small}{\@setfontsize\small{10}{12}}
+\makeatother
+\normalsize
 \definecolor{sea}{HTML}{006963}
 \definecolor{ink}{HTML}{183653}
 \definecolor{red}{HTML}{A23B56}
@@ -20,7 +31,7 @@
 \renewcommand{\headeright}{}
 \author{}
 \date{}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{lem}[thm]{Lemma}
@@ -48,16 +59,21 @@
 
 \setlength{\parindent}{1.3em}
 \setlength{\parskip}{.25em plus .1em minus .1em}
-\linespread{1.06}
+\linespread{1.02}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\newcommand{\guideentry}[2]{%
+  \hyperref[#1]{\textbf{\ref*{#1}}} & \hyperref[#1]{#2} & \pageref{#1}\\}
 \widowpenalty=8000
 \clubpenalty=8000
 \begin{document}
 \raggedbottom
 \maketitle
 % The anonymous manuscript has no author or date block.
-\vspace{-3.4em}
+\vspace{-5.6em}
 \begin{abstract}
-Motivated by the pleccative numbers meme, we characterize arithmetic on a metric tripod with real magnitudes. Ordinary addition on each pair of rays, a specified multiplicative unit and the two distributive laws determine both operations. We classify all separately additive products and show that a matrix action preserves addition precisely when each row has at most one nonzero entry. On additive maps the real determinant of the radii is multiplicative and detects bijectivity. For arbitrary two-by-two matrices it detects a nonzero null vector, even in the presence of a two-sided matrix inverse. The possible spectral cardinalities in dimension two are exactly $1,2,3$. In dimension $n$ we bound the spectrum by $3n\,2^{n(n-1)}$ points. Every level set of the radius of the ordered Taylor exponential has Hausdorff dimension zero. On either nonidentity ray its zeros at radii in $(0,1)$ form a Cantor set. A binary coding identifies the alternating sequence with the zero at $\pi/4$. We also obtain a sharp mean squared error bound of $V/n$ for the Fréchet mean of $n$ pairwise independent, identically distributed observations of variance $V$. The main results are formalized in Lean~4.
+The pleccative numbers meme proposes a third sign. We show that ordinary addition on every pair of rays, a multiplicative unit and distributivity determine arithmetic on the resulting tripod. Sums depend on parentheses. A two-by-two matrix can have three eigenvalues or send a nonzero vector to zero despite having a two-sided inverse. We characterize the matrices that preserve addition. The exponential series, summed in order of degree, has uncountably many zeros, including one at radius $\pi/4$. Every level set of its radius has Hausdorff dimension zero. We also obtain a sharp error bound for sample means. The main results are formalized in Lean~4.
 \end{abstract}
 
 \input{sections/introduction}

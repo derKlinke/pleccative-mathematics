@@ -1,6 +1,6 @@
 \section{Scalar operations on the real tripod}\label{sec:scalars}
 \subsection{Metric and folds}\label{sec:folds}
-Let $C=\Z/3\Z$. Define the pointed set
+A point on a number line can be specified by a sign and a distance from zero. The same description works here, with a choice of three signs. We use $C=\Z/3\Z$ for their labels. The disjoint union below keeps a single copy of zero, denoted by $o$, separate from all the points of positive radius.
 \[
  \T=\{o\}\sqcup(C\times\R_{>0}),\qquad
  [0,r]=\uA r,\quad [1,r]=\uB r,\quad [2,r]=\p r .
@@ -11,7 +11,24 @@ We adopt the convention $[i,0]=o$ for every label. We write $\rho(o)=0$, $\rho([
  d([i,a],[j,b])=
  \begin{cases}|a-b|&i=j,\\ a+b&i\ne j.\end{cases}
 \]
-For real parameters we use $B_i(t)=[i,\max(t,0)]$. Each restriction $B_i|_{[0,\infty)}$ is an isometry onto a closed ray.
+For example, travelling from $\uA7$ to $\uA3$ costs four units of length. Travelling from $\uA7$ to $\p3$ costs ten, since the path must pass through $o$. The angles in Figure~\ref{fig:tripod} play no role. To trace ray $i$ with a real parameter we use $B_i(t)=[i,\max(t,0)]$. Negative inputs stay at the junction. On $[0,\infty)$ the map is an \emph{isometry}, meaning that it preserves distances.
+
+\paragraph{Three ways to measure with a ruler.}
+To fold the tripod at ray $i$, lay that ray along the positive half of a ruler and both other rays along its negative half. Call the reading $F_i$. For the trip from $\uA7$ to $\p3$ the three rulers give
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $F_0$ & $F_1$ & $F_2$\\
+\midrule
+$\uA7$ & $7$ & $-7$ & $-7$\\
+$\p3$ & $-3$ & $-3$ & $3$\\
+\midrule
+Absolute difference & $10$ & $4$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle ruler puts the two points on the same side. It loses the information that the path goes through zero. The largest reading of the distance is correct. This observation gives a way to use ordinary real inequalities throughout the paper.
 
 \begin{thm}[Recovery by folding]\label{thm:folding}
 For each $k\in C$, let $F_k(o)=0$ and set $F_k([i,a])=a$ if $i=k$, and $-a$ otherwise. Then
@@ -24,6 +41,8 @@ In particular $d$ is a metric.
 On a common branch every fold gives the correct distance. Across branches a fold either gives $a+b$ or $|a-b|\le a+b$. Folding at the branch of the first point attains equality. For a pair involving the origin every fold works. This proves the maximum formula. To bound $d(x,z)$ choose a fold attaining it, apply the real triangle inequality through $F_k(y)$, and bound the two terms by $d(x,y)$ and $d(y,z)$. Symmetry, nonnegativity and separation follow from the distance formula.
 \end{proof}
 \lean{fold_short, fold_exact, d_nonneg, d_zero, d_symm, d_triangle}%
+
+The set of points encountered on the path from $o$ to $y$ gives a useful notion of order. Write $x\preceq y$ when that path passes through $x$. Equivalently, a detour via $x$ costs no extra length.
 
 \begin{prop}[Rooted order]
 Define $x\preceq y$ if $x=o$ or if both lie on the same ray with $\rho(x)\le\rho(y)$. This partial order satisfies
@@ -51,6 +70,8 @@ Let $o$ be the additive identity. For $a,b>0$ set
 This is the three-ray instance of spider addition \cite{basrak}. The operation is commutative. For example $\p7\m\uA3=\p4$ and $\uB3\m\p3=o$.
 \lean{plus, plus_O, O_plus, plus_comm, cancel}%
 
+There are two different uses of the word \emph{cancellation}. Two equal lengths on different rays cancel to zero. The algebraic \emph{cancellation law} would let us infer $y=z$ from $x\m y=x\m z$. The opening example already shows why we cannot do this. A second issue arises with three summands. Pairing two of the three unit points leaves the third one, so changing the parentheses can change the answer.
+
 \begin{thm}[Restriction to two rays]
 Any two branches together with $o$ are closed under $\oplus$, and addition there is associative. On the full tripod, both associativity and cancellation fail.
 \end{thm}
@@ -66,30 +87,15 @@ Moreover $x\m y=o=x\m z$ although $y\ne z$. Consequently, a translation by a non
 \lean{pair_closed, fold_linear, fold_faithful, pair_assoc}%
 \lean{fails_assoc, fails_cancel}%
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=stealth,thick]
-\draw[<->,ink] (-2.6,0)--(2.6,0);
-\fill (0,0) circle(2pt) node[above] {$o$};
-\fill[sea] (1.55,0) circle(2.5pt) node[above] {$\uA r$};
-\fill[ink] (-1.55,0) circle(2.5pt) node[above] {$\uB r$};
-\begin{scope}[xshift=6.7cm,yshift=0.26cm]
-\foreach \a/\lab/\col in {25/{\uA r\,(+r)}/sea,155/{\uB r\,(-r)}/ink,270/{\p r\,(\vert r)}/red}{
-\draw[->,\col] (0,0)--(\a:1.42);
-\fill[\col] (\a:1) circle(2pt);
-\node[\col] at (\a:2.28) {$\lab$};}
-\fill (0,0) circle(2pt) node[left=4pt] {$o$};
-\end{scope}
-\end{tikzpicture}
-\caption{A two-ray subspace and the full tripod. On the right any two marked points are distance $2r$ apart. The angles in the drawing have no metric significance.}
-\label{fig:tripod}
-\end{figure}
-\subsection{Translation fibres}\label{sec:subtract}
-For $x,y\in\T$, subtraction is defined by the inverse image of $y$ under translation by $x$,
+\subsection{Subtraction as an equation}\label{sec:subtract}
+On the real line, solving $7+z=3$ and computing $3-7$ are the same task. We retain this connection. For fixed $x$, the map $z\mapsto x\m z$ is called a \emph{translation}. Its \emph{fibre} over $y$ is the set of inputs that give the output $y$. Thus even when there is just one answer, the difference is a set.
+For $x,y\in\T$ we define
 \[
  \boxed{\quad y\subt x=\{z\in\T:x\m z=y\}.\quad}
 \]
 In the notation of \cite[Prop.~3.39]{multi} this is $E(x,y)$. For $r>0$ let $D_i(r)=\{[i+1,r],[i+2,r]\}$, with indices read modulo three.
+
+To read the table, first find the distance to the target. Moving outward on the starting ray fixes the label of the missing summand. Crossing the junction fixes it too, because only the target ray can survive. Moving inward as far as the junction or stopping short of it leaves two choices, recorded by $D_i$.
 
 \begin{thm}[Complete translation fibres]
 For $a,b>0$ the translation fibres are as follows.
@@ -130,7 +136,11 @@ For the existence part of Theorem~\ref{thm:axioms}, take the product induced by 
 \[
  [i,a]\g[j,b]=[i+j,ab],\qquad o\g x=x\g o=o .
 \]
-The first coordinate uses addition modulo three. Multiplication by $\uB1$ cycles $\mathsf A\to\mathsf B\to\mathsf P\to\mathsf A$. For nonzero operands the tables of labels for multiplication and division are given below, with the first operand indexing the rows.
+The first coordinate uses addition modulo three. Multiplication by $\uB1$ cycles $\mathsf A\to\mathsf B\to\mathsf P\to\mathsf A$.
+
+Think of multiplication by $\uB2$ as advancing the label one step in this cycle and doubling the distance from $o$. To undo it, go back one step and halve the distance. For instance $\uB2\g\p3=\uA6$, and $\uA6\dv\uB2=\p3$.
+
+For nonzero operands the tables of labels for multiplication and division are given below, with the first operand indexing the rows.
 \begin{center}
 \begin{tabular}{c|ccc}
 $\otimes$&$\mathsf A$&$\mathsf B$&$\mathsf P$\\\hline
@@ -171,6 +181,14 @@ At denominator $o$ the output of multiplication is constant, so there is no uniq
 \]
 Indeed $q=z\g x$ converts the original equation into the defining condition for the difference, by commutativity. Division recovers $z$.
 \lean{division_formula, division_iff, unique_division, mixed}%
+\paragraph{Solving an equation in two steps.}
+To solve $(z\g\uB2)\m\uA7=\uA3$, put $q=z\g\uB2$. The opening calculation gives $q\in\{\uB4,\p4\}$. Divide each possibility by $\uB2$ to get
+\[
+ \uB4\dv\uB2=[1-1,4/2]=\uA2,\qquad
+ \p4\dv\uB2=[2-1,4/2]=\uB2 .
+\]
+Substituting either value of $z$ gives $\uA3$. There are exactly two solutions because the first step has two answers and the second step is reversible.
+
 \subsection{Powers and roots}
 Write $x^{[0]}=\mathbf1$ and $x^{[n+1]}=x^{[n]}\g x$. This convention includes $o^{[0]}=\mathbf1$. Induction and associativity give the exponent law $x^{[m+n]}=x^{[m]}\g x^{[n]}$ and the coordinate formula
 \[
@@ -178,6 +196,8 @@ Write $x^{[0]}=\mathbf1$ and $x^{[n+1]}=x^{[n]}\g x$. This convention includes $
 \]
 In particular $\uB2^{[2]}=\p4$ and $\uB2^{[3]}=\uA8$. Every nonzero cube lies on ray zero.
 \lean{power, power_add, power_ray, power_O, cube}%
+
+Finding a root now splits into a familiar real problem and a three-entry lookup. Squaring takes the labels $0,1,2$ to $0,2,1$, respectively, so each target label occurs once. Cubing takes them to $0,0,0$. This explains why the number of roots depends on divisibility by three.
 
 \begin{thm}[All positive-degree roots]
 For $n\ge1$ let $R_n(y)=\{x:x^{[n]}=y\}$. Then $R_n(o)=\{o\}$. For $a>0$ put $r=a^{1/n}$, the positive real root. Then
