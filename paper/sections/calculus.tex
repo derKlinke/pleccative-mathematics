@@ -1,4 +1,8 @@
 \section{Differential calculus on products of tripods}\label{sec:deriv}
+Start with two coordinates. Choosing a ray for each coordinate leaves two nonnegative radii, so we can draw an ordinary first quadrant. There are $3\cdot3=9$ choices. At $(\uA2,\p4)$ the two labels are unambiguous. At $(\uA2,o)$ the second radius is zero, so the three quadrants with first label $0$ share this point. At $(o,o)$ all nine meet.
+
+An \emph{orthant} is the higher-dimensional version of a quadrant. A \emph{chart} here simply places a tuple of radii on a chosen tuple of rays. Calculus on one chart is ordinary calculus with the constraint that radii stay nonnegative. We then ask which derivatives on neighbouring charts must agree.
+
 Let $I$ be finite, $K=\R_{\ge0}^I$, and $\sigma\in C^I$. The closed orthant with labels $\sigma$ is parametrized by
 \[
  \Phi_\sigma(r)_i=[\sigma_i,r_i],\qquad r\in K .
@@ -13,6 +17,8 @@ Write $R(x)_i=\rho(x_i)$. The identity $R\Phi_\sigma(r)=r$ on $K$ gives injectiv
 \end{proof}
 \lean{radii_chart, chart_covers, chart_gluing, chart_distance_sq, charts_continuous_iff}%
 
+At $(2,0)$ in one quadrant we can take a step $h=(h_1,h_2)$ only if $2+h_1\ge0$ and $h_2\ge0$. We still seek a linear approximation $Lh$ and measure its error along these permitted steps. In the next display $o(\|h\|_2)$ is the usual little-$o$ notation. The error divided by $\|h\|_2$ tends to zero.
+
 \begin{defn}[Differential in a closed orthant]
 Let $E$ be a real normed space and $f:\T^I\to E$. Write $f_\sigma=f\circ\Phi_\sigma$. We write $D_\sigma f(r)=L$ if $L:\R^I\to E$ is linear and
 \[
@@ -24,6 +30,8 @@ The differential is unique since $K$ is convex with nonempty interior. On the in
 \lean{orthant_unique, HasChartDeriv.unique, HasChartDeriv.interior, HasChartDeriv.add}%
 \lean{HasChartDeriv.mul, HasChartDeriv.post, HasChartDeriv.pullback}%
 
+Moving along a common edge, for example $t\mapsto(\uA{2+t},o)$ near $t=0$, traces the same path in every quadrant that contains the edge. Moving away from it requires a choice of second ray. The first calculation must give the same derivative in each description. The second may give different answers.
+
 \begin{prop}[Compatibility on a face]
 Suppose $\Phi_\sigma(r)=\Phi_\tau(r)$ and both differentials exist. If $v\in K$ vanishes on every coordinate where the labels differ, then $D_\sigma f(r)v=D_\tau f(r)v$.
 At a local minimum of a real profile $f_\sigma$ on $K$, $D_\sigma f(r)v\ge0$ for every $v\in K$. At an interior minimum $D_\sigma f(r)=0$.
@@ -34,6 +42,8 @@ The paths $t\mapsto\Phi_\sigma(r+tv)$ and $t\mapsto\Phi_\tau(r+tv)$ agree for $t
 \lean{HasChartDeriv.outgoing, HasChartDeriv.face, HasChartDeriv.min_nonneg, HasChartDeriv.interior_min}%
 
 \subsection{The squared-distance function and projection}\label{sec:projection}
+
+The function $y\mapsto\|y-x\|_2^2$ is the basic example in least squares. We can work with the squared path distance in exactly the same way, once we know which real coordinates to use for the fixed point $x$. Fold each copy of the tripod onto the ray selected by the chart.
 For $x\in\T^I$ fixed, write $q_x(y)=D(x,y)^2$ and $c_i=F_{\sigma_i}(x_i)$. The scalar identity
 \[
  d(x_i,[\sigma_i,t])^2=(t-F_{\sigma_i}(x_i))^2,\qquad t\ge0,
@@ -52,6 +62,23 @@ These formulas follow by differentiating the real coordinate squares and expandi
 \lean{square_fold, chart_distance_to, pairing_apply, pairing_basis, square_differential}%
 \lean{square_hessian, hessian_form, hessian_pos, square_taylor}%
 
+\paragraph{One point, three gradients.}
+Return to $x=(\uA3,\p4)$ and vary $y=(\uA r,[j,s])$ near $(\uA2,o)$. The first coordinate contributes $(r-3)^2$ in every chart. In the second coordinate a move along $\mathsf P$ heads towards $x_2$, while a move along either other ray heads away. Differentiating in the two radius coordinates gives
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Second ray & Squared distance to $x$ & Gradient at $(2,0)$\\
+\midrule
+$\mathsf A$ or $\mathsf B$ & $(r-3)^2+(s+4)^2$ & $(-2,8)$\\
+$\mathsf P$ & $(r-3)^2+(s-4)^2$ & $(-2,-8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three values at the edge are $17$. The derivative along the edge is $-2$ in all three quadrants. The outward derivative in the second variable changes sign.
+
+Now minimize the first formula over $r,s\ge0$. Its unconstrained minimizer $(3,-4)$ is outside the quadrant. The best permitted choice is $(3,0)$, corresponding to $(\uA3,o)$. The next theorem generalizes this computation by replacing each negative coordinate by zero. Its final assertion, that projection is $1$-Lipschitz, means that projecting two points can never increase the distance between them.
+
 \begin{thm}[Metric projection]\label{thm:projection}
 Let $P_\sigma x=\Phi_\sigma(c_+)$ with $(c_+)_i=\max(c_i,0)$. For all $y\in\Phi_\sigma(K)$,
 \[
@@ -69,6 +96,8 @@ For $a\ge0$ equality holds. For $a<0$ the difference between the right and left 
 \lean{project_fixed, projection_bound, projection_optimal, project_short}%
 
 \subsection{Jacobian matrices and cancellation}\label{sec:jac}
+
+A matrix action can switch output rays as its inputs vary. Fixing both the input and output rays turns each row into a signed real sum, just as in the eigenvalue calculation. The inequalities below specify the region where those labels are valid. In this region the real matrix giving the output radii is also the Jacobian.
 Let $A$ be a two-by-two tripod matrix. For prescribed input and output labels $\sigma,\tau\in C^2$ define a real matrix $J=J_{\tau,\sigma}(A)$ and an open region $\Omega(J)$ by
 \[
  J_{ij}=F_{\tau_i-\sigma_j}(A_{ij}),\qquad
@@ -96,7 +125,42 @@ The matrix $A=\left(\begin{smallmatrix}U_0&U_0\\U_1&U_0\end{smallmatrix}\right)$
  J=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad
  \Omega(J)=\{0<r_1<r_2\},\qquad \det J=2 .
 \]
-Here $\delta$ tests the global zero fibre, whereas $\det J$ describes the local action in the specified orthants.
+For example, $(\uA1,\uA2)$ goes to $(\uA3,\uA1)$. The second row adds $\uB1$ to $\uA2$, explaining the minus sign in $J$. In general the output radii in this region are $(r_1+r_2,r_2-r_1)$. Knowing them as $(s_1,s_2)$ gives back $r_1=(s_1-s_2)/2$ and $r_2=(s_1+s_2)/2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.87cm,y=.87cm,>=stealth,font=\small]
+\fill[ink!5] (0,0)--(0,4.55)--(4.55,4.55)--cycle;
+\draw[ink,->] (0,0)--(4.95,0) node[right] {$r_1$};
+\draw[ink,->] (0,0)--(0,4.8) node[above] {$r_2$};
+\draw[ink!70,dashed] (0,0)--(4.55,4.55)
+ node[pos=.72,sloped,below,ink] {$r_2=r_1$};
+\foreach \i in {1,2,3,4}{
+  \draw[ink] (\i,0)--(\i,-.12) node[below] {$\i$};
+  \draw[ink] (0,\i)--(-.12,\i) node[left] {$\i$};}
+\draw[ink!45,densely dotted] (0,4)--(1,4)--(1,0) (0,3)--(2,3)--(2,0);
+\draw[sea,very thick,fill=sea!12] (1,3) rectangle (2,4);
+\node[sea] at (1.5,3.5) {$E$};
+\fill[red] (1,3) circle(2pt);
+\draw[ink,->,thick] (5.05,2.4)--(6.6,2.4) node[midway,above] {$J$};
+\begin{scope}[shift={(7.5,0)}]
+\draw[ink,->] (0,0)--(6.75,0) node[right] {$s_1$};
+\draw[ink,->] (0,0)--(0,4.8) node[above] {$s_2$};
+\foreach \i in {1,...,6}{\draw[ink] (\i,0)--(\i,-.12) node[below] {$\i$};}
+\foreach \i in {1,...,4}{\draw[ink] (0,\i)--(-.12,\i) node[left] {$\i$};}
+\draw[ink!45,densely dotted] (0,2)--(4,2)--(4,0) (0,1)--(5,1)--(5,0)
+ (0,3)--(5,3) (6,2)--(6,0);
+\draw[sea,very thick,fill=sea!12] (4,2)--(5,1)--(6,2)--(5,3)--cycle;
+\node[sea] at (5,2) {$JE$};
+\fill[red] (4,2) circle(2pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Local action of the matrix from Section~\ref{sec:inverse}. The square $E=[1,2]\times[3,4]$ lies above the cancellation line. Its corner $(1,3)$ maps to $(4,2)$. The image has diagonals of length two, hence area two.}\label{fig:jacobian}
+\end{figure}
+
+The two determinants answer different questions. The value $\delta(A)=0$ detects a nonzero null vector somewhere in the full space. The value $\det J=2$ measures the local change of area in Figure~\ref{fig:jacobian}. The null vector in Section~\ref{sec:inverse} has second label $2$, outside this choice of inputs.
 
 Finally consider the shear $S$ of Section~\ref{sec:det}, with $\sigma=(0,1)$. For $t>-1$ the first coordinate of its radius profile at $(1+t,1)$ is $|t|$. Differentiability at $(1,1)$ would imply differentiability of $|t|$ at zero by composition with an affine line and a coordinate projection. Thus cancellation can prevent differentiability even at an interior point of the input orthant.
 \lean{paradox_block, paradox_jacobian, shear_abs, shear_cusp}%
+
+The first output of that shear is $\uA t$ for $t>0$ and $\uB{-t}$ for $-1<t<0$. Tracking only the radius puts both halves above the horizontal axis. The two one-sided slopes of this real profile are $-1$ and $1$.

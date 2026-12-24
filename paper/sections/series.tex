@@ -1,5 +1,9 @@
 \section{Ordered series and exponential maps}\label{sec:series}
+
+On the real line two familiar descriptions of the exponential agree. The function given by the series $1+x+x^2/2!+\cdots$ satisfies $\exp(x+y)=\exp(x)\exp(y)$. Section~\ref{sec:collapse} shows that imposing this last equation everywhere on the tripod forces a constant function. We can still ask two useful questions. Can we recover the addition law on a chosen number line? What happens if we add the Taylor terms one at a time on the tripod itself? The answers give functions with different values and even different codomains.
 \subsection{Completeness and ordered sums}
+Before summing infinitely many terms we need to know that approximations which become arbitrarily close to one another have a limit in $\T$. This is completeness. In particular, a Cauchy sequence that keeps changing between open rays must approach $o$, since the distance between points on different rays is the sum of their radii.
+
 By Theorem~\ref{thm:folding} the functions $F_i$ are $1$-Lipschitz. The radius $\rho(x)=d(x,o)$ is continuous as well.
 
 \begin{prop}[Completeness and continuity]
@@ -22,7 +26,9 @@ For terms $a_0,a_1,\ldots\in\T$, fix the recurrence
 \[
  P_0=o,\qquad P_{n+1}=P_n\m a_n.
 \]
-This convention appends a new term to an already computed prefix. The coordinate reductions of Section~\ref{sec:products} nest to the right. These evaluation conventions need to be distinguished.
+Here $P_n$ contains the first $n$ terms, ending with $a_{n-1}$ when $n>0$. Thus $P_3=(a_0\m a_1)\m a_2$. This left-to-right calculation allows us to keep a running total. The coordinate sums of Section~\ref{sec:products} use $a_0\m(a_1\m a_2)$.
+
+Adding $a_n$ moves the total a distance $\rho(a_n)$, even when the move goes through the junction. So the sum of the remaining lengths bounds how far the answer can still move. This is the tripod version of the real series tail estimate.
 
 \begin{thm}[Absolute convergence for ordered sums]
 If $\sum_{n\ge0}\rho(a_n)<\infty$, then $P_n$ converges to a unique point. For $m\le n$,
@@ -42,6 +48,8 @@ Section~\ref{sec:collapse} precludes a nonconstant exponential satisfying the gl
 For $i\in C$ define $G_i(x)=\exp F_i(x)$. Each $G_i$ is continuous and positive. It satisfies $G_i(x\m y)=G_i(x)G_i(y)$ whenever both inputs lie on the pair of rays $i,j$ for a fixed $j$. Indeed $F_i$ converts addition on that pair to real addition. The functions together determine $x$, since $\log G_i(x)=F_i(x)$ and the folds recover the metric. For nonzero $x,y$, the distinct scalar function $\log\rho$ satisfies $\log\rho(x\g y)=\log\rho(x)+\log\rho(y)$.
 \lean{growth_cont, growth_pos, growth_pair, growth_log, growth_separates, radial_log}%
 
+For example, $G_0$ gives $e$ on $\uA1$ and $e^{-1}$ on both $\uB1$ and $\p1$. On the $\mathsf A,\mathsf B$ line, the two units cancel and $e\cdot e^{-1}=1=G_0(o)$. On the $\mathsf B,\mathsf P$ line the two units also cancel, but their $G_0$ values multiply to $e^{-2}$. This is exactly where the choice of fold matters.
+
 Set $\sigma_{ij}=1$ for $i=j$, $-1$ otherwise. For $t\ge0$ we have $G_i(B_j(t))=\exp(\sigma_{ij}t)$. In particular
 \[
  G_i(U_j)=\begin{cases}e&i=j,\\1/e&i\ne j,\end{cases}\qquad
@@ -56,6 +64,8 @@ For the powers defined in Section~\ref{sec:scalars}, write $P_m(x)$ for the orde
 \[
  a_n(x)=[0,1/n!]\g x^{[n]},\qquad \EP(x)=\lim_{m\to\infty}P_m(x).
 \]
+For $x=[i,t]$ with $t>0$, the degree-$n$ term has ordinary length $t^n/n!$ and label $ni$ modulo three. In particular, none of the factorials or convergence tests need new definitions. The new calculation is the addition of these lengths on changing rays.
+
 \begin{thm}[Existence and error control]
 The function $\EP:\T\to\T$ exists everywhere and is continuous. For every $m$,
 \[
@@ -76,6 +86,29 @@ On the positive ray all Taylor terms have sign zero. The ordinary exponential th
 \end{gather*}
 Indeed the radius of each positive prefix equals the corresponding real sum, by induction. Continuity of $B_0$ identifies its limit. At $o$ the constant term is the only nonzero term. The limit and numerical bounds concern the ordinary real constant $e$.
 \lean{origin_exp, pos_exp, e_value, e_limit, e_bounds}%
+
+\Needspace{15\baselineskip}
+\paragraph{Six terms at the negative unit.}
+At $x=U_1$ the incoming labels repeat $\mathsf A,\mathsf B,\mathsf P$. Each row in the table adds one term to the total in the previous row.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}rcll@{}}
+\toprule
+Degree $n$ & Term $a_n$ & Radius calculation & Total $P_{n+1}$\\
+\midrule
+$0$ & $\uA1$ & $0+1=1$ & $\uA1$\\
+$1$ & $\uB1$ & $1-1=0$ & $o$\\
+$2$ & $\p{1/2}$ & $0+1/2=1/2$ & $\p{1/2}$\\
+$3$ & $\uA{1/6}$ & $1/2-1/6=1/3$ & $\p{1/3}$\\
+$4$ & $\uB{1/24}$ & $1/3-1/24=7/24$ & $\p{7/24}$\\
+$5$ & $\p{1/120}$ & $7/24+1/120=3/10$ & $\p{3/10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+After only three terms we can predict the final ray. The total is half a unit from $o$, and the sum of all remaining lengths is $e-5/2<0.22$. Even moving directly towards $o$ at every step would fall short. After six terms the remaining distance is bounded by $e-163/60<0.00162$. This already gives the final radius to within $0.00162$ of $0.3$.
+
+\paragraph{Why complex numbers appear in the calculation.}
+Once the total stays on $\mathsf P$, incoming terms contribute with repeating signs $-,-,+$. A complex cube root of unity $\omega$ has powers $1,\omega,\omega^2,1,\ldots$ with real parts $1,-1/2,-1/2,1,\ldots$. Shifting this pattern by one position and applying $v\mapsto(4v-1)/3$ gives exactly $-1,-1,1$. We use this identity to evaluate an ordinary real series in the proof. The label of the answer has already been determined by the tripod calculation.
 
 \begin{thm}[Evaluation at the remaining units]\label{thm:unit-exp}
 One has $\EP(U_1)=\p r$ and $\EP(U_2)=\uB r$, where

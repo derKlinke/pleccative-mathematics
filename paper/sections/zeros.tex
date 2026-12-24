@@ -1,7 +1,11 @@
 \section{Zeros and level sets of the ordered exponential}\label{sec:zeros}
-The values $\EP(o)=U_0$ and $\EP(U_1)=\p r$ force a zero between the two inputs, since the image of a connected path joining different open rays contains the vertex. In fact there are continuum many such zeros. We identify them by recording which summand determines the surviving sign at each step.
+Follow the input $[1,t]$ from $t=0$ to $t=1$. The output starts at $\EP(o)=U_0$ on $\mathsf A$ and ends at $\EP(U_1)=\p r$ on $\mathsf P$. A continuous path between these rays has to pass through $o$. This is the intermediate value argument on the tripod. For example, the real function $t\mapsto F_0(\EP([1,t]))$ changes sign, and the fold vanishes only at the junction.
+
+How many times does the output pass through $o$? There are as many zero-producing inputs on this short segment as there are points on the entire real line. Yet they can all be covered by intervals of arbitrarily small total length. We establish the first assertion by describing each zero with a sequence of binary choices. Estimates on the lengths of the remaining Taylor terms then give the second assertion.
 
 \subsection{From partial sums to binary sequences}
+
+For $0<t<1$, the first two terms leave $\uA{1-t}$. The third term is $\p{t^2/2}$. If $t^2/2$ is larger than $1-t$, the running total crosses the junction and switches to $\mathsf P$. If it is smaller, the total stays on $\mathsf A$. Record a switch as $0$ and retention of the old ray as $1$. An infinite record is called an \emph{itinerary}. We shall see that at a zero each step after the first two terms compares two unequal lengths on different rays, so the record is unambiguous.
 \begin{defn}[Itineraries]
 For $0<t<1$ let $a_n(t)=t^n/n!$ and put $Q_k(t)=P_{k+2}([1,t])$. Thus $Q_0(t)=[0,1-t]$, and the next term added to $Q_k(t)$ has radius $a_{k+2}(t)$ and label $k+2$ modulo three. Write $c_k=1$ for \emph{retention} when $\rho(Q_k)>a_{k+2}$ and $c_k=0$ for a \emph{switch} when $\rho(Q_k)<a_{k+2}$. At the zeros considered below equality cannot occur. Let
 \[
@@ -10,6 +14,45 @@ For $0<t<1$ let $a_n(t)=t^n/n!$ and put $Q_k(t)=P_{k+2}([1,t])$. Thus $Q_0(t)=[0
 For any binary sequence $c$, set $\varepsilon_k=2c_k-1$, $\sigma_0=1$ and $\sigma_{k+1}=\sigma_k\varepsilon_k$.
 \end{defn}
 \lean{Itinerary, incoming, orderedPrefix, retains, initial_prefix, incoming_term, prefix_step, admissible, stepSign, codeSign}%
+
+\Needspace{13\baselineskip}
+\paragraph{Four comparisons at $t=\pi/4$.}
+Start with $Q_0=\uA{1-\pi/4}$. For the first comparison the incoming length exceeds the current length, so the new total lies on $\mathsf P$. For the second, the current length is larger and the total stays there. The table lists each point as a ray and a radius. Each radius is rounded independently to five decimal places.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rc@{\ }rc@{\ }rc@{\ }rl@{}}
+\toprule
+$k$ & \multicolumn{2}{c}{Current $Q_k$} & \multicolumn{2}{c}{Incoming term}
+    & \multicolumn{2}{c}{Next $Q_{k+1}$} & Bit $c_k$\\
+\midrule
+$0$ & $\mathsf A$ & $0.21460$ & $\mathsf P$ & $0.30843$ & $\mathsf P$ & $0.09382$ & $0$ (switch)\\
+$1$ & $\mathsf P$ & $0.09382$ & $\mathsf A$ & $0.08075$ & $\mathsf P$ & $0.01308$ & $1$ (retain)\\
+$2$ & $\mathsf P$ & $0.01308$ & $\mathsf B$ & $0.01585$ & $\mathsf B$ & $0.00278$ & $0$ (switch)\\
+$3$ & $\mathsf B$ & $0.00278$ & $\mathsf P$ & $0.00249$ & $\mathsf B$ & $0.00029$ & $1$ (retain)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four steps suggest a pattern. Corollary~\ref{cor:pi} will prove that it continues forever and that the limit really is $o$.
+
+\paragraph{Turning a record back into an equation.}
+Write $r_k=\rho(Q_k)$ and suppose the two rays differ at each comparison. The new radius is $|r_k-a_{k+2}|$. Solving for the old radius removes the absolute value,
+\[
+ r_k=
+ \begin{cases}
+ a_{k+2}-r_{k+1} & \text{on a switch},\\
+ a_{k+2}+r_{k+1} & \text{on a retention}.
+ \end{cases}
+\]
+Substitute this formula twice to see why the signs in the definition multiply,
+\[
+ 1-t=r_0=a_2+\varepsilon_0 a_3+\varepsilon_0\varepsilon_1 r_2 .
+\]
+At a zero the remaining radius tends to zero. Repeated substitution therefore leaves a signed \emph{real} series. The hard part is the converse. A solution of the real equation must reproduce the prescribed switches when we add the original tripod terms.
+
+\paragraph{The two restrictions on the bits.}
+For $n\ge2$ the entire tail after degree $n$ has length at most half the length of that term. Two terms meeting on the same ray would put the total too far from $o$ for this tail to bring it back. Keeping $\mathsf A$ at the first comparison would cause just such a meeting at degree three. And two consecutive retentions would leave the same ray facing three successive incoming labels, one of which must match it. This explains $c_0=0$ and the exclusion of $11$ in $\Sigma$.
+
+The proof below first controls the tail, then solves the real equation by monotonicity. The realization step constructs a zero from each allowed record. The exhaustion step proves that these are all the zeros in the interval.
 
 \begin{thm}[Coding the zeros]\label{thm:zeros}
 For each $c\in\Sigma$ the scalar equation
@@ -59,6 +102,10 @@ Conjugation exchanges rays $1$ and $2$ and commutes with $\EP$. Finally $\Sigma$
 \lean{unitZeros, unitZeros_symmetry, unitZeros_positive, spacedCode, spaced_admissible, spaced_injective, zeroEmbedding_injective, unitZeros_uncountable, zero_cardinality}%
 
 \subsection{Geometry of the zero set}
+
+Theorem~\ref{thm:zeros} answers the counting question. Even fixing every other bit to $0$ leaves an infinite sequence of free binary choices. We now ask a different question. How close must two zeros be if their records agree for many steps?
+
+Recall the middle-thirds Cantor set. Starting with $[0,1]$, remove the open middle third of each remaining interval at every stage. A point that survives is specified by an infinite sequence of left and right choices. Two sequences are close when they agree for a long initial segment. This describes the \emph{product topology} on binary sequences. Two sets are \emph{homeomorphic} if there is a continuous bijection between them with a continuous inverse. Such a correspondence preserves the way points cluster, while allowing the lengths of gaps to change.
 For a fixed $t>0$ in the unit interval, each $a_n(t)$ with $n\ge2$ exceeds the sum of all later terms. This is the separation condition in Kakeya's theorem on sets of subsums \cite[Theorem~1.1]{kakeya}. Here the signs satisfy a constraint, and the variable of interest is the parameter $t$ at which a prescribed sum is attained. The slope estimate \eqref{eq:code-slope} transfers tail bounds to this parameter. Related questions about zeros of ordinary power series with coefficients in $\{-1,0,1\}$ occur in the study of self-affine sets \cite{solomyak}. The factorial weights in \eqref{eq:itinerary} give a particularly rapid decrease of diameters.
 
 \begin{thm}[Topology of the zero set]\label{thm:cantor}
@@ -79,6 +126,15 @@ Every sequence in $\Sigma$ has a unique decomposition into the two words $0$ and
 \end{proof}
 \lean{shiftBits, expandBits, nextWord, parseBits, expand_admissible, nextWord_admissible, nextWord_expand, parse_expand, expand_parse, expandBits_continuous, binaryZeros, binaryZeroHomeo, cantorZeroHomeo, zero_cantor, zero_compact}%
 
+\paragraph{How small is the set?}
+Take $k=10$. There are at most $2^{10}$ initial records, counting even the forbidden ones. Each nonempty group of zeros fits into an interval of length at most $12/12!$ by \eqref{eq:prefixwidth}. The total length of all these intervals is therefore at most
+\[
+ 2^{10}\frac{12}{12!}<0.000026 .
+\]
+Increasing $k$ doubles the upper bound on the number of groups each time, but divides the bound on their widths by $k+3$. The total tends to zero.
+
+Hausdorff dimension refines this test. For $s>0$ charge an interval of length $d$ a cost $d^s$, and add the costs of all intervals in a cover. On the line, $\mathcal H^s(Z)=0$ means that we can make both the total cost and the largest interval length arbitrarily small. For $s=1$ this is the usual length-zero criterion. For $s=1/2$ a short interval costs its square root, which is larger than its length. The next result says the test succeeds for \emph{every} $s>0$. This is the meaning of dimension zero here.
+
 \begin{cor}[Hausdorff dimension]\label{cor:dimension}
 For every $s>0$, $\mathcal H^s(Z)=0$. In particular $Z$ has Hausdorff dimension zero and Lebesgue measure zero.
 \end{cor}
@@ -93,6 +149,8 @@ The largest diameter also tends to zero, so the definition of Hausdorff measure 
 \lean{zeroCylinder, zero_cover, cylinder_width, prefix_cost_limit, binary_cover_zero, dimension_zero_of_null, hausdorff_zero, zero_dimension, unitZeros_null}%
 
 \subsection{Extremal zeros on the unit interval}
+
+To find the smallest zero we want $G_c$ to reach $1$ as early as possible. When two records first disagree, the first signed term that differs outweighs everything that follows it. We can therefore decide which root comes first by inspecting just that term. The extreme records turn out to repeat every three steps, so the same cube root of unity used to evaluate $\EP(U_1)$ will sum the corresponding series.
 Write $\overline{w}$ for the infinite repetition of a finite word $w$. With $\omega=(-1+\mathrm i\sqrt3)/2$ as in Theorem~\ref{thm:unit-exp}, define the real functions
 \[
  \Phi_z(t)=\frac{4\operatorname{Re}(z e^{\omega t})-e^t}{3}
@@ -134,6 +192,8 @@ The error estimate \eqref{eq:small-tail} and monotonicity give the stated interv
 \end{proof}
 \lean{codePolynomial, polynomial_error, bracket_root, first_zero_bounds, switch_zero_bounds, last_zero_bounds, zero_interval}%
 
+The alternating record in the four-step example has a different period. A switch flips the sign of the next coefficient and a retention keeps it. The successive signs are therefore $+,-,-,+$ repeated. Collect the even powers and the odd powers in this absolutely convergent real series. They are the familiar series for $1-\cos t$ and $\sin t$, respectively. This gives a zero whose radius needs no numerical approximation.
+
 \begin{cor}[An exact zero]\label{cor:pi}
 The alternating itinerary $\overline{01}$ has radius $\pi/4$. In particular
 \[
@@ -152,6 +212,8 @@ At $\pi/4\in(0,1)$ the sine and cosine agree. Theorem~\ref{thm:zeros} identifies
 
 \subsection{Locating the gaps}
 For an admissible finite prefix $w$ let $Z_w$ be the set of zeros whose itineraries start with $w$. Let $I_w$ be the smallest closed interval containing $Z_w$.
+For instance, all records start with $0$. At the next step the two possibilities are $00$ and $01$. Knowing the rightmost zero in the first group and the leftmost zero in the second identifies an entire interval free of zeros. This is how to read the top row of Figure~\ref{fig:zero-gaps}.
+
 \begin{cor}[Extremes of a prefix]\label{cor:prefix}
 The endpoints of $I_w$ can be computed by completing $w$ one bit at a time. At a forced position take zero. At every free position $k$ choose the bit giving $\sigma_{k+1}=1$ for the left endpoint, or $\sigma_{k+1}=-1$ for the right endpoint. In particular,
 \[
@@ -197,7 +259,7 @@ The two rules give admissible infinite words. At the first difference from any o
 \end{figure}
 
 \subsection{Level sets at arbitrary radii}\label{sec:global-levels}
-For large inputs the Taylor terms may grow before they decrease, so the early comparisons in an itinerary need not satisfy the rules of $\Sigma$. A different argument applies to every level of the exponential on the whole tripod.
+For large inputs the Taylor terms may grow before they decrease, so the early comparisons in an itinerary need not satisfy the rules of $\Sigma$. A different argument applies to every level of the exponential on the whole tripod. A \emph{level} fixes only the output radius, while a \emph{fibre} fixes the entire output point. For example, the two nonidentity unit inputs have outputs at the same level on different rays. At level zero the two questions agree.
 
 For a sequence $\epsilon\in\{-1,1\}^{\N}$ put
 \[
@@ -206,6 +268,13 @@ For a sequence $\epsilon\in\{-1,1\}^{\N}$ put
 \]
 All signs are now free. For $z\in\R$ let $L_z=\{t\in\R:f_\epsilon(t)=z\text{ for some }\epsilon\}$. This set is a union over uncountably many functions. Discreteness of the zeros of each individual function would give no dimension bound for the union.
 \lean{signedSeries, skipSigns, signedLevel, simpleLevel, taylor_abs, signed_summable, signed_at_zero, signed_bound}%
+
+\paragraph{How to read the proof.}
+For the zero set on $(0,1)$ we had the global slope bound \eqref{eq:code-slope}. That bound converted a small error in the value of a series into a small error in the location of a root. Here we only need such a bound near each point. Suppose $f_\epsilon(x)=z$ and $f_\epsilon'(x)\ne0$. The difference quotient near $x$ has absolute value at least $|f_\epsilon'(x)|/2$. Thus on a short interval
+\[
+ |y-x|\le \frac{2}{|f_\epsilon'(x)|}\,|f_\epsilon(y)-z| .
+\]
+Such an $x$ is called a \emph{simple root} of $f_\epsilon-z$. Two features make this local argument sufficient. Differentiating a factorial series just shifts its signs, so we can treat a multiple root using a derivative. Also, we can shorten the interval to have rational endpoints and round the constant up to an integer. There are only countably many such choices. On each one the earlier covering argument applies with a common bound.
 
 \begin{thm}[Level sets of signed exponential series]\label{thm:levels}
 For every $z\in\R$ and every $s>0$ one has $\mathcal H^s(L_z)=0$. In particular $L_z$ has Hausdorff dimension zero and Lebesgue measure zero.
@@ -245,6 +314,10 @@ The diameters tend to zero as well. Countable subadditivity over the pairs $(I,m
 \end{proof}
 \lean{tail_scale, tail_cost, patch_null, simple_hausdorff, signed_hausdorff, signed_dimension, signed_null}%
 
+To return to the tripod, recall the signed sums from Section~\ref{sec:signed}. A running radius can be represented by the absolute value of a real running total. At each step one can choose the next real sign without revisiting any earlier decision. For instance the first four totals at $U_1$ have radii $1,0,1/2,1/3$, obtained from the real terms $1,-1,1/2,-1/6$.
+
+A set is \emph{nowhere dense} when its closure contains no open ball of positive radius. Here this means that however closely we inspect a piece of a ray, we can find a smaller open interval missing the given level entirely.
+
 \begin{cor}[Fibres on the whole tripod]\label{cor:global}
 For every $r\ge0$ the set $\{x\in\T:\rho(\EP(x))=r\}$ has Hausdorff dimension zero, has zero length and is nowhere dense. The same holds for every fibre $\EP^{-1}(\{p\})$, in particular for the full zero set.
 \end{cor}
@@ -260,3 +333,5 @@ Indeed, if the current signed sum is $u$ and the next radius is $v$, the next tr
 The level at $r$ therefore lies in $\bigcup_{i\in C}B_i(L_r)$. The maps $B_i$ are $1$-Lipschitz, so Theorem~\ref{thm:levels} gives the dimension bound. On each open ray the radii form a Lebesgue null set, hence the total length is zero by the definition in Section~\ref{sec:length}. The level is closed by continuity of $\rho\circ\EP$. Since every open ball of positive radius has positive length by Proposition~\ref{prop:length}, this closed set has empty interior. Each fibre is contained in the level at the radius of its target.
 \end{proof}
 \lean{branch_lipschitz, expRadiusLevel, exp_level_signed, exp_level_subset, exp_level_dimension, exp_level_hausdorff, exp_level_closed, exp_level_length, exp_level_nowhere_dense, exp_fibre_subset, exp_fibre_dimension, exp_fibre_length, exp_fibre_nowhere_dense}%
+
+The homeomorphism with the Cantor set concerns the zeros at radii in $(0,1)$ on each nonidentity ray. The global statement gives a bound on size for all levels. It does not assert the same arrangement of gaps outside that interval.

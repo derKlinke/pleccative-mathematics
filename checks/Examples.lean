@@ -100,6 +100,32 @@ example : specP (applyM (List.finRange 3) (shiftMatrix 2 (U 1))) = ∅ := by
 example : specP (mult₂ threeMatrix) =
     {unit, ray 0 4 (by norm_num), ray 0 5 (by norm_num)} := threeMatrix_spectrum
 
+-- Section 6. Three quadrants meet at (A₂,o). Their tangential
+-- derivatives agree, although their inward derivatives can differ.
+example :
+    let p : Vec (Fin 2) := ![ray 0 3 (by norm_num), ray 2 4 (by norm_num)]
+    let r : RPair := ![2,0]
+    squareGradient p ![0,0] r = ![-2,8] ∧ squareGradient p ![0,1] r = ![-2,8] ∧
+    squareGradient p ![0,2] r = ![-2,-8] ∧ project ![0,0] p = ![p 0,O] := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> funext i <;> fin_cases i <;>
+    norm_num [squareGradient_apply, project, projectR, chart, fold, branch,
+      show (0 : Sign) ≠ 2 by decide, show (1 : Sign) ≠ 2 by decide]
+
+-- Section 6. The entire illustrated square lies in the same Jacobian region.
+example {a b : ℝ} (ha : a ∈ Set.Icc (1:ℝ) 2) (hb : b ∈ Set.Icc (3:ℝ) 4) :
+    actionR paradoxA ![0,0] ![a,b] = ![a+b,b-a] ∧
+      (fderiv ℝ (actionR paradoxA ![0,0]) ![a,b]).det = 2 := by
+  obtain ⟨a₁, a₂⟩ := ha
+  obtain ⟨b₁, b₂⟩ := hb
+  have h : ![a,b] ∈ cell (jacBlock paradoxA ![0,0] ![0,0]) := by
+    rw [paradox_block]
+    constructor <;> intro i <;> fin_cases i <;> simp [asLinear_mul] <;> linarith
+  refine ⟨?_, paradox_jacobian (by simp; linarith) (by simp; linarith)⟩
+  rw [cell_radii _ _ _ h, paradox_block]
+  funext i
+  fin_cases i <;> simp [asLinear_mul]
+  ring
+
 -- On this region the ordinary Jacobian is nonzero, even though the
 -- determinant of radii vanishes and there is a nonzero null vector.
 example : detR paradoxA = 0 ∧
@@ -200,6 +226,57 @@ example : specP (applyM [0,1,2] (orderMatrix unit)) ≠
     specP (applyM [1,0,2] (orderMatrix unit)) := by
   intro e
   exact ordered_kernel_trivial (e.symm ▸ reordered_zero_eigen)
+
+-- Section 7. Six successive terms leave a radius of 3/10 on ray P.
+example :
+    let p := partials (term (U 1))
+    p 1 = unit ∧ p 2 = O ∧ p 3 = ray 2 (1/2) (by norm_num) ∧
+      p 4 = ray 2 (1/3) (by norm_num) ∧ p 5 = ray 2 (7/24) (by norm_num) ∧
+      p 6 = ray 2 (3/10) (by norm_num) := by
+  norm_num [partials, term, U, power_ray, times, plus, Nat.factorial, unit,
+    show (0 : Sign) ≠ 1 by decide, show (2 : Sign) ≠ 0 by decide,
+    show (2 : Sign) ≠ 1 by decide]
+  norm_num [plus, show (2:Sign) ≠ 3 by decide, show (2:Sign) ≠ 4 by decide,
+    show (2:Sign) = 5 by decide]
+  decide
+
+-- Section 8. The first four comparisons at π/4 alternate. The general
+-- coding theorem also describes every subsequent comparison.
+example : List.map (retains (Real.pi/4)) [0,1,2,3] = [false,true,false,true] := by
+  rw [pi_over_four_code]
+  decide
+
+-- Bound all nine displayed lengths by half a unit in the fifth decimal.
+open Real in
+example :
+    let close := fun a b : ℝ => |a - b| < 0.000005
+    let r := fun k => radius (orderedPrefix (π/4) k)
+    let a := taylorSize (π/4)
+    close (r 0) 0.21460 ∧ close (a 2) 0.30843 ∧ close (r 1) 0.09382 ∧
+    close (a 3) 0.08075 ∧ close (r 2) 0.01308 ∧ close (a 4) 0.01585 ∧
+    close (r 3) 0.00278 ∧ close (a 5) 0.00249 ∧ close (r 4) 0.00029 := by
+  have ht : π/4 ∈ unitZeros 1 :=
+    ⟨⟨by positivity, by linarith [pi_lt_four]⟩, pi_over_four_zero.1⟩
+  have hr : radius (orderedPrefix (π/4) 0) = 1 - π/4 := by
+    rw [initial_prefix ht.1]; rfl
+  have step (k : ℕ) := (zero_recursion ht k).1
+  have e₀ := step 0
+  have e₁ := step 1
+  have e₂ := step 2
+  have e₃ := step 3
+  norm_num [pi_over_four_code, stepSign, alternatingCode] at e₀ e₁ e₂ e₃
+  have lo : 0.78539816 ≤ π/4 := by linarith [pi_gt_d20]
+  have hi : π/4 ≤ 0.78539817 := by linarith [pi_lt_d20]
+  have bound (n : ℕ) := And.intro (taylor_mono (by norm_num) lo n)
+    (taylor_mono (by positivity) hi n)
+  have hb := And.intro (bound 2) (And.intro (bound 3) (And.intro (bound 4) (bound 5)))
+  norm_num [taylorSize, Nat.factorial] at hb e₀ e₁ e₂ e₃ ⊢
+  simp only [abs_lt]
+  constructor <;> repeat' first | constructor | linarith
+
+-- The length bound from ten bits, before discarding inadmissible codes.
+example : (2:ℝ)^10 * (12 / (Nat.factorial (10+2) : ℝ)) < 0.000026 := by
+  norm_num [Nat.factorial]
 
 example : 0.298434491 < radius (expP (U 2)) ∧ radius (expP (U 2)) < 0.298434492 := by
   rw [exp_third_unit]
