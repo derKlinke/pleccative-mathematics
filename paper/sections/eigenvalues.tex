@@ -1,5 +1,7 @@
 \section{Spectra of tripod matrix actions}\label{sec:spectrum}
-In a first linear algebra course one usually finds eigenvalues by solving $\det(A-zI)=0$. The argument starts with $Av=zv$ and collects both sides into one matrix. Collecting terms uses precisely the subtraction and regrouping that caused trouble in Section~\ref{sec:det}. The equation $Av=z\g v$ itself still makes sense. It asks for an input whose output is obtained by scaling every radius by the same factor and advancing every nonzero label by the same number of steps, or by sending the whole vector to zero.
+In linear algebra we turn $Av=zv$ into $(A-zI)v=0$ and solve $\det(A-zI)=0$. On the tripod the first step already requires the subtraction and regrouping that caused trouble in Section~\ref{sec:det}. We can still ask directly when $Av=z\g v$.
+
+For $z=[k,u]$ with $u>0$, this means scaling all radii by $u$ and advancing each nonzero coordinate's label by $k$ steps. For $z=o$ it means sending the whole vector to zero.
 
 We define the spectrum of a map $F:\T^n\to\T^n$ by the equation
 \[
@@ -42,6 +44,7 @@ Fix $A=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$ and a nonzero 
  M_{k,t}=
  \begin{pmatrix}F_k(a)&F_{k-t}(b)\\ F_{k+t}(c)&F_k(f)\end{pmatrix}.
 \]
+\Needspace{9\baselineskip}
 \begin{thm}[Reduction to real equations]\label{thm:block}
 The point $z$ is an eigenvalue exactly when at least one of these conditions holds.
 \begin{enumerate}
@@ -91,7 +94,7 @@ Both off-diagonal entries are nonzero, so every eigenvector must have two nonzer
  \quad\Longleftrightarrow\quad
  (u-1)(u-8)=0\quad\text{or}\quad (u-4)(u-5)=0.
 \]
-The three relative input labels give the following tests.
+The table below tests all three choices of $t$.
 \begin{center}
 \renewcommand{\arraystretch}{1.45}
 \begin{tabular}{@{}cccl@{}}
@@ -147,6 +150,7 @@ Suppose $P>0$. The gaps $u-x_k,u-y_k$ of a nonzero eigenvalue are both nonzero. 
 
 In the worked example the relevant diagonal entries are $7$ and $2$. The root $1$ lies below both, $4$ and $5$ lie between them, and the rejected candidate $8$ lies above both. For this last candidate $2k=0$ while $\beta+\gamma=1$, so the first test below explains the rejection.
 
+\Needspace{9\baselineskip}
 \begin{lem}[Exact sign criterion]\label{lem:alignment}
 For $P>0$ and $u>0$, a candidate $[k,u]$ satisfying $|(u-x_k)(u-y_k)|=P$ is an eigenvalue precisely under the following sign conditions.
 \begin{enumerate}

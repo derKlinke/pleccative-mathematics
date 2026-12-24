@@ -1,2 +1,15 @@
+\Needspace{13\baselineskip}
+\pdfbookmark[1]{Conclusion}{conclusion}
+\section*{Conclusion}
+\markboth{Conclusion and formalization}{}
+The equation $\uA7\m z=\uA3$ determines a distance of four and leaves two possible directions. The same loss of information explains the two preimages of the shear in Section~\ref{sec:det}. In both calculations a single output can conceal which ray an input occupied.
+
+Two familiar methods survive this ambiguity. For a two-by-two matrix action we can fix the input and output rays. Wherever these choices remain valid and the coordinates stay nonzero, the signed real matrix in Section~\ref{sec:jac} gives the derivative. Its determinant measures the change in area. For the mean we can test each possible ray in turn. Each test is a real least-squares problem, and the three tests together determine a unique point.
+
+The ordered exponential illustrates the remaining difficulty. Even with the input ray fixed, a partial sum can switch rays many times. Recording those changes turns the question of where the series vanishes into a question about real series. The number of possible records accounts for the abundance of zeros on the unit interval. The factorial decay of the terms accounts for how little space those zeros occupy.
+
+\pdfbookmark[1]{Formalization}{formalization}
 \section*{Formalization}
 The accompanying \href{https://github.com/derKlinke/pleccative-mathematics}{Lean~4 library} uses Mathlib \cite{lean,mathlib}. Definitions fix the three labels, the real radii and the order of evaluation. The proofs use the usual Lean foundations without additional axioms. A \href{https://github.com/derKlinke/pleccative-mathematics/blob/main/docs/formalization.md}{concordance} associates sections of the article with formal declarations. The formal construction of the unit circle uses a quotient of nine intervals with the product topology on the target. The metric calculations use the Euclidean product of the two tree distances. Arc lengths are integrals of chart speed.
+
+The \href{https://github.com/derKlinke/pleccative-mathematics/blob/main/checks/Examples.lean}{worked examples in Lean} include the opening subtraction, the gradients along a shared edge, the decimal comparisons at $\pi/4$ and the threshold in Figure~\ref{fig:mean-threshold}. The formal checks concern the stated Lean propositions. The diagrams and explanations illustrate how to use them.

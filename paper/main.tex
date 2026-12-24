@@ -21,6 +21,7 @@
 \definecolor{ink}{HTML}{183653}
 \definecolor{red}{HTML}{A23B56}
 \usepackage[colorlinks,linkcolor=ink,urlcolor=sea,citecolor=sea,
+ bookmarksopen=true,bookmarksopenlevel=1,
  pdftitle={Pleccative Mathematics — Arithmetic and analysis on the real tripod},
  pdfsubject={Nonassociative arithmetic, matrix spectra, zeros of ordered series and Fréchet means},
  pdfkeywords={pleccative numbers, multisign algebra, metric tripod, eigenvalues, branched spaces, Lean}]{hyperref}
@@ -28,7 +29,11 @@
 \title{Pleccative Mathematics\\[4pt]\large Arithmetic and analysis on the real tripod}
 \renewcommand{\shorttitle}{Pleccative Mathematics}
 \renewcommand{\undertitle}{Preprint}
-\renewcommand{\headeright}{}
+% Current section titles also identify pages printed in isolation.
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[C]{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
 \author{}
 \date{}
 \setcounter{tocdepth}{2}
@@ -90,5 +95,7 @@ The pleccative numbers meme proposes a third sign. We show that ordinary additio
 \input{sections/area}
 \input{sections/probability}
 \input{sections/verification}
+\clearpage
+\pdfbookmark[1]{References}{references}
 \input{references}
 \end{document}

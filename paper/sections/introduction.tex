@@ -59,12 +59,13 @@ The opening equation has two answers because the target lies strictly closer to 
 \paragraph{Related work.}
 The tripod is a three-ray metric spider \cite[Example~3.2]{sturm}. Our addition occurs in Basrak's study of inductive means on trees \cite[p.~1139, Eq.~(4)]{basrak}. The folding maps are the one-dimensional specialization of the open-book construction of Hotz et al.\ \cite[Definition~2.4]{hotz}. Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta \cite{multi} develop multisign arithmetic with general magnitude monoids and arbitrary finite sign counts. Their translation, division and root formulas specialize to the scalar identities in Section~\ref{sec:scalars}. We use additive residues $0,1,2$ for their nonzero sign labels $1,2,3$.
 
-We use the product distance and oriented coordinate products of \cite[Definitions~3.2--3.4]{dot} with explicit parentheses. Kim \cite{kim} studies multivalued addition. Here only the inverse problem of finding a missing summand can have several answers.
+We use the product distance and oriented coordinate products of \cite[Definitions~3.2--3.4]{dot} with explicit parentheses. Kim \cite{kim} studies multivalued addition. Here each sum has one value, while a missing summand can have two.
 
 Among studies motivated by the meme, Regmi \cite{regmi} considers cyclic systems with more signs, and Fouchane \cite{fouchane} compares multiplication rules and obstructions to the ring axioms. An online note \cite[Theorem~2]{plec-note} obtains the cyclic table among the $81$ unital sign tables, assuming that signs multiply independently of magnitudes and that magnitudes multiply as real numbers. Theorem~\ref{thm:axioms} derives both assumptions for an arbitrary binary operation. The Pleccation Hub community \cite{triaxial} gives a Lean formalization of the three-sign arithmetic, including the obstruction to group-valued exponentials. Its flat exponential first collects all terms on each ray. The ordered exponential studied here performs each cancellation before adding the next term.
 
 \clearpage
-\pdfbookmark[2]{Reading guide}{reading-guide}
+\pdfbookmark[1]{Reading guide and notation}{reading-guide}
+\markboth{Reading guide and notation}{}
 \subsection*{Reading guide}
 The calculations use linear algebra, single-variable analysis and multivariable calculus. Two ideas recur throughout. On any \emph{two} rays we may add using signed real numbers. When all \emph{three} rays occur, we must keep track of which pair we used and when we used it.
 
@@ -76,7 +77,7 @@ The calculations use linear algebra, single-variable analysis and multivariable 
 \midrule
 \guideentry{sec:scalars}{How do we subtract, divide and take roots?}
 \guideentry{sec:products}{Which matrices act like linear maps?}
-\guideentry{sec:det}{How can a matrix with an inverse kill a nonzero vector?}
+\guideentry{sec:det}{How can a matrix with an inverse send a nonzero vector to zero?}
 \guideentry{sec:spectrum}{How can a two-by-two matrix have three eigenvalues?}
 \guideentry{sec:deriv}{What does a derivative mean at a junction?}
 \guideentry{sec:series}{What does the Taylor series for the exponential compute?}

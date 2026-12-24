@@ -6,6 +6,18 @@ The [concordance](../docs/formalization.md) links source annotations in the
 article to the corresponding Lean declarations. The manuscript omits an
 author byline and a date. It has not been submitted to a journal or arXiv.
 
+## Reading guide
+
+The [guide on page 3](pleccative.pdf#page=3) links to each numbered
+section after the introduction and lists the notation used throughout.
+The opening equation on page 1 returns in the shear in §4.2 and in the
+mean calculation in §13.1. Readers interested in one topic can start
+with the scalar operations in §2, then use the guide to choose a section.
+
+The [worked calculations](../checks/Examples.lean) include separate Lean
+checks of the inverse problem, the gradients along a shared edge, the
+ordered Taylor sums and the sample mean.
+
 ## Rebuild from the repository root
 
 Use Python 3.10+, GNU Make and a TeX Live installation with pdfLaTeX, Latin

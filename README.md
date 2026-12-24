@@ -11,6 +11,29 @@ The proof library is written in Lean 4 with Mathlib.
 
 [Read the paper](paper/pleccative.pdf) · [LaTeX sources](paper/main.tex) · [Paper-to-proof concordance](docs/formalization.md) · [Theorem index](docs/theorems.md) · [Verification report](checks/axioms.txt) · [Contributing](CONTRIBUTING.md)
 
+## Reading the paper
+
+Start with the equation on page 1. A point seven units out on one ray can
+move back to three units by adding four units on either of the other rays.
+The [reading guide and notation on page 3](paper/pleccative.pdf#page=3)
+link each question to its section. The paper assumes linear algebra,
+single-variable analysis and multivariable calculus.
+
+- **Linear algebra.** In §§4.1 and 6.2 the same matrix has a two-sided
+  matrix inverse, sends a nonzero vector to zero and doubles area on one
+  region. Section 5.2 works through a different matrix with three eigenvalues.
+- **Analysis.** Follow the first six Taylor terms in §7.4, then the four
+  comparisons at π/4 in §8.1. The later proofs explain how a set of
+  uncountably many zeros can have length zero.
+- **Geometry and probability.** Normalize the vector with radii 3 and 4
+  to find a point on the unit circle in §9, then use it to measure a
+  slice of the disc in §12.
+  Section 13 returns to the opening equation to find a unique mean.
+
+The [worked examples in Lean](checks/Examples.lean) check calculations
+alongside the general proofs. The [notation guide](Tripod/README.md)
+relates the symbols in the paper to their Lean names.
+
 ## Explore
 
 | Question | Start here |
@@ -37,9 +60,7 @@ The proof library is written in Lean 4 with Mathlib.
 | Which frequencies can occur with fixed outer endpoints? | [Spectrum of the finite tripod](Tripod/Measure/StarSpectrum.lean) and [multiplicities](Tripod/Measure/StarModes.lean) |
 | When does the sample mean reach the origin and stay there? | [Probability and Fréchet means](Tripod/Probability/README.md) |
 
-The [preprint](paper/pleccative.pdf) gives proofs, diagrams and worked examples.
-Use the [notation guide](Tripod/README.md) to translate formulas into Lean.
-For instance, `kernel_criterion` recognizes a nonzero null vector by taking an
+In the determinant example, `kernel_criterion` recognizes a nonzero null vector by taking an
 ordinary determinant of radii. The example `inverse_paradox` shows why this
 calculation alone cannot tell you whether a two-sided matrix inverse exists.
 
