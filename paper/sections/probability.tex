@@ -1,8 +1,65 @@
 \section{Fréchet means and probability on the tripod}\label{sec:prob}
-For the three units, $(U_0\m U_1)\m U_2=U_2$ and $U_0\m(U_1\m U_2)=U_0$. A mean defined by iterating addition would depend on an ordering and a choice of parentheses. A different construction uses the metric alone. We give direct proofs of the barycenter and variance formulas for the tripod, a special case of the theory in \cite[Propositions~4.3 and~4.4]{sturm}.
+How should we average the three observations $\uA7,\uB4,\p4$ from the opening equation? The two ways to group the sum already disagree,
+\[
+ (\uA7\m\uB4)\m\p4=\uA3\m\p4=\p1,\qquad
+ \uA7\m(\uB4\m\p4)=\uA7\m o=\uA7 .
+\]
+Dividing by $\uA3$ would leave us with two different averages.
+
+On the real line there is another way to recognize the arithmetic mean. Differentiate $n^{-1}\sum_{j=1}^n(x_j-y)^2$ with respect to $y$. Its derivative is $2(y-\bar x)$, so the unique minimum occurs at the usual mean $\bar x$. The \emph{Fréchet mean} uses this least-squares characterization with the distance of the space in question. We give direct proofs for the tripod, a special case of the theory in \cite[Propositions~4.3 and~4.4]{sturm}.
 
 \subsection{The mean in folded coordinates}
-Let $X$ be a $\T$-valued random variable on a probability space and assume $\mathbb E\rho(X)<\infty$. Put
+\paragraph{A calculation with three observations.}
+To test a possible mean on ray $i$, fold all observations at $i$ as in Section~\ref{sec:folds}. The distance from $x$ to a candidate $[i,r]$ is $|F_i(x)-r|$, so the best radius on that ray is the average ruler reading with any negative answer replaced by zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Observation & $F_0$ & $F_1$ & $F_2$\\
+\midrule
+$\uA7$ & $7$ & $-7$ & $-7$\\
+$\uB4$ & $-4$ & $4$ & $-4$\\
+$\p4$ & $-4$ & $-4$ & $4$\\
+\midrule
+Average & $-1/3$ & $-7/3$ & $-7/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three columns give the same best point, $o$. The average squared distance there is $(49+16+16)/3=27$. If we move the first observation to $\uA a$ with $a\ge0$, the three column averages become $(a-8)/3,-a/3,-a/3$. For $a\le8$ the mean stays at $o$. For $a>8$ it moves along $\mathsf A$ to radius $(a-8)/3$. At $a=10$ the mean is $\uA{2/3}$ (Figure~\ref{fig:mean-threshold}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=.43cm,y=.43cm]
+\draw[ink,thick,->] (0,0)--(11,0);
+\draw[ink,thick,->] (0,0)--(135:5);
+\draw[ink,thick,->] (0,0)--(225:5);
+\fill[ink] (135:4) circle(2.3pt) node[left=3pt] {$\uB4$};
+\fill[red] (225:4) circle(2.3pt) node[left=3pt] {$\p4$};
+\fill[ink] (0,0) circle(2pt) node[below=4pt] {$o$};
+\fill[sea] (7,0) circle(2.3pt) node[below=4pt] {$\uA7$};
+\draw[sea,very thick,->] (7,.35) to[bend left=30] (10,.35);
+\draw[sea,thick,fill=white] (10,0) circle(2.3pt) node[below=4pt] {$\uA{10}$};
+\end{scope}
+\begin{scope}[xshift=6.4cm,yshift=-.98cm,x=.40cm,y=1.42cm]
+\draw[ink,->] (-.4,0)--(14.4,0) node[right] {$a$};
+\draw[ink,->] (0,-.17)--(0,2.24) node[above] {Mean radius};
+\draw[ink!40,dashed] (0,.66667)--(10,.66667)--(10,0);
+\draw[sea,very thick] (0,0)--(8,0)--(14,2);
+\foreach \i in {7,8,10}{\draw[ink] (\i,0)--(\i,-.06) node[below] {$\i$};}
+\fill[sea] (7,0) circle(2.3pt);
+\fill[sea] (10,.66667) circle(2.3pt);
+\node[left] at (0,.66667) {$2/3$};
+\node[below left] at (0,0) {$0$};
+\node[sea] at (7.4,1.64) {$(a-8)/3$};
+\draw[sea] (9.55,1.58)--(12.2,1.4);
+\end{scope}
+\end{tikzpicture}
+\caption{Move one observation along $\mathsf A$ while keeping $\uB4$ and $\p4$ fixed. The mean leaves the junction only when the first radius exceeds the sum of the other two.}\label{fig:mean-threshold}
+\end{figure}
+
+\paragraph{From a sample to a distribution.}
+Let $X$ be a random point of the tripod. Expectation $\mathbb E$ means a probability-weighted average. If $X$ takes values $x_j$ with probabilities $p_j$, then $\mathbb E F_i(X)=\sum_j p_j F_i(x_j)$. The general argument also allows continuously distributed radii. Assume $\mathbb E\rho(X)<\infty$ so that each folded average is finite. Put
 \[
  m_i=\mathbb E F_i(X),\qquad
  K=\{v\in\R^C:v_i+v_j\le0\text{ for }i\ne j\}.
@@ -16,6 +73,8 @@ Since $F_i+F_j\le0$ for different labels, $m\in K$. At most one coordinate of a 
 \]
 We write $b_X=b(m)$. The quantity $m_i$ is the expected radius contributed by ray $i$ minus the expected radius contributed by the other rays.
 \lean{feasible, fold_pair, finiteFirst, moments, moments_feasible, feasible.unique, baryPoint, bary_active, bary_origin, meanP, mean_active, mean_origin}%
+
+The next formula compares the squared loss at $y$ with the loss at the junction, observation by observation. Subtracting the baseline before taking an expectation cancels the square of the random radius. Only a first moment, $\mathbb E\rho(X)$, is needed for this comparison. When the second moment $\mathbb E[\rho(X)^2]$ is finite we can also compute the minimum loss itself, called the variance.
 
 \begin{thm}[Mean and variance inequality]\label{thm:mean}
 The function
@@ -51,6 +110,8 @@ For a finite second moment, $V(X)=0$ holds exactly when $X=b_X$ almost surely. F
 \]
 \lean{variance_zero_iff, metric_chebyshev}%
 
+For a real triple $v$, the notation $\|v\|_\infty$ means $\max_i|v_i|$. The next estimate shows that changing each folded average by at most $\varepsilon$ moves the mean by at most $\varepsilon$, even if it changes ray.
+
 \begin{prop}[Stability]\label{prop:mean-stability}
 For $v,w\in K$, $d(b(v),b(w))\le\|v-w\|_\infty$. In particular, if $X,Y$ are defined on the same probability space and have finite first moments, then
 \[
@@ -73,6 +134,8 @@ Suppose that $\mathbb P(X=U_i)=p_i$ with $\sum_i p_i=1$. Then $m_i=2p_i-1$. The 
 \lean{probWeights, unitLaw, unitLaw_probability, integrable_unitLaw, integral_unitLaw, unitLaw_second, unitLaw_moments, unitLaw_origin, unitLaw_active, unitLaw_variance, uniform_unit_mean, uniform_unit_variance}%
 
 \subsection{Sample means and the strong law}
+
+Hats indicate estimates made from the first $n$ observations. The conversion from folded averages to a tripod point is exactly the one used for the three-column table. Each observation now has weight $1/n$.
 For observations $x_0,\ldots,x_{n-1}$, $n\ge1$, set
 \[
  \widehat m_{i,n}=\frac1n\sum_{j=0}^{n-1}F_i(x_j),\qquad
@@ -84,6 +147,8 @@ Applying Theorem~\ref{thm:mean} to the empirical law identifies $\widehat b_n$ a
 \]
 Thus the sample mean is continuous in its entries and defines a random variable for random inputs.
 \lean{sampleFolds, sampleMean, sampleRisk, sample_feasible, sample_risk_formula, sample_variance_gap, sample_minimizer, sample_contraction, sample_continuous, empirical_measurable}%
+
+Suppose we repeat the measurement with the same probability law each time. We assume \emph{pairwise independence}, meaning that every two distinct observations are independent. The real strong law of large numbers says that each column average converges to its expected value \emph{almost surely}, that is, with probability one. We need this familiar real result only three times, once per column.
 
 \begin{thm}[Strong law on the tripod]\label{thm:strong}
 Let $X_0,X_1,\ldots$ be pairwise independent and identically distributed with $\mathbb E\rho(X_0)<\infty$. Write $m_i=\mathbb E F_i(X_0)$. Then $\widehat b_n\to b_{X_0}$ almost surely. The following conclusions hold almost surely for all sufficiently large $n$.
@@ -101,7 +166,7 @@ The real strong law applies to each sequence $F_i(X_j)$ since $|F_i(X_j)|=\rho(X
 The first case is called \emph{sticky} in the terminology of Hotz et al.\ \cite[Theorem~4.3]{hotz}. For the uniform law in Example~\ref{ex:units}, all three moments equal $-1/3$. Almost surely the sample mean eventually equals the vertex for every subsequent sample size. The third case is \emph{partly sticky}. The positive part in $B_k$ matters because convergence of a real sequence to zero does not determine its eventual sign. The convergence assertion also covers laws supported on just two rays, for which two folded moments can vanish simultaneously.
 
 \subsection{A sharp finite-sample bound}\label{sec:finite}
-We compare the empirical mean with an average of planar vectors. Their directions depend on the population law, while their lengths are the observed radii.
+Convergence as $n$ tends to infinity leaves a practical question. How far from the population mean should we expect to be after, say, one hundred observations? We measure the error by squaring the distance from the sample mean $\widehat b_n$ to the population mean $b$ and taking the expectation over repeated samples.
 
 \begin{thm}[Mean squared error]\label{thm:finite}
 In the setting of Theorem~\ref{thm:strong}, assume $\mathbb E\rho(X_0)^2<\infty$ and put $b=b_{X_0}$ and $V=V(X_0)$. For $n\ge1$ and $t>0$,
@@ -112,8 +177,18 @@ In the setting of Theorem~\ref{thm:strong}, assume $\mathbb E\rho(X_0)^2<\infty$
 Equality holds in the first bound if the observations lie almost surely on two fixed closed rays. Thus the constant in the first bound is optimal.
 \end{thm}
 
+\paragraph{Reading the bound.}
+For the uniform distribution on the three unit points we have $b=o$ and $V=1$. At $n=100$ the mean squared error is at most $1/100$, so the root mean squared error is at most $1/10$. The chance of an error of at least half a unit is at most
+\[
+ \frac{1}{100(1/2)^2}=\frac1{25}=4\%.
+\]
+This is an upper bound on the probability. It allows individual samples with larger errors.
+
 For comparison, Brunel and Serres \cite[Theorem~3]{brunel} give the upper bound $2V/n$ for independent identically distributed observations in a general $\mathrm{CAT}(0)$ space. Another bound for independent samples uses the metric variance $V_{\rm pair}=\tfrac12\mathbb E d(X_0,X_0')^2$, where $X_0'$ is an independent copy \cite[Eq.~(3)]{rico}. For the unit masses in Example~\ref{ex:units}, $d(X_0,X_0')$ is two when the signs differ and zero otherwise, giving $V_{\rm pair}=2(1-\sum_i p_i^2)$. In the uniform case $V_{\rm pair}=4/3$ while $V=1$.
 \lean{pairVariance, unitLaw_risk, unitLaw_pair, uniform_unit_pair}%
+
+\paragraph{Why a triangle enters the proof.}
+For ordinary real vectors, expanding the square of a sum of centered observations makes the cross terms vanish in expectation. We want to use this familiar variance calculation. To do so we place each tripod ray along a unit direction in a plane. If a folded mean is nonnegative we can use a single line. Otherwise the expected lengths from the three rays can be arranged as the sides of a triangle, making the vector mean zero. We need the resulting vector error to bound the tripod error from above. Preserving all pairwise distances would be a much stronger requirement.
 
 \begin{proof}[Proof of Theorem~\ref{thm:finite}]
 We construct a continuous map $H:\T\to\R^2$ with
@@ -165,3 +240,11 @@ The tail estimate follows by Markov's inequality. On two fixed rays the fold at 
 \end{proof}
 \lean{avgReal_mean, avgReal_memLp, avgReal_variance, observable_memLp, observable_error, comparison_variances, empirical_risk_bound, empirical_chebyshev}%
 \lean{fold_pair_zero, bary_on_line, sample_on_line, moments_on_line, line_variance, empirical_risk_line}%
+
+\paragraph{The triangle for the opening example.}
+Take the three equally likely observations $\uA7,\uB4,\p4$. The weights $a_i$ in the proof are $7/3,4/3,4/3$. For these weights we can repeat the construction of Figure~\ref{fig:comparison} using symmetry and the Pythagorean theorem. Take $u_0=(1,0)$ and let $u_1,u_2$ be mirror images across the horizontal axis. The horizontal components of $7u_0+4u_1+4u_2$ cancel if each of $u_1,u_2$ has first coordinate $-7/8$. Thus
+\[
+ u_1=\bigl(-7/8,\sqrt{15}/8\bigr),\qquad
+ u_2=\bigl(-7/8,-\sqrt{15}/8\bigr).
+\]
+If the first radius grows to $8$, both directions become $(-1,0)$. The triangle flattens to a line exactly when the folded average on $\mathsf A$ reaches zero. Beyond that point the single fold at $\mathsf A$ suffices.

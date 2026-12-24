@@ -201,6 +201,59 @@ example : areaMeasure.real (disc 1) = 9 * Real.pi / 4 := by
 example : deriv (fun r => areaMeasure.real (disc r)) 1 =
     9 * ∫ t in (0:ℝ)..Q, speed t := area_derivative_unit
 
+-- Section 13. Three observations Aₐ, B₄, P₄. All three folded
+-- averages and the exact location of the mean hold for any positive a.
+example {a : ℝ} (ha : 0 < a) :
+    let x : ℕ → Point := fun j => if j = 0 then ray 0 a ha
+      else if j = 1 then ray 1 4 (by norm_num) else ray 2 4 (by norm_num)
+    sampleFolds x 3 0 = (a-8)/3 ∧ sampleFolds x 3 1 = -a/3 ∧
+      sampleFolds x 3 2 = -a/3 ∧ sampleMean x 3 = branch 0 ((a-8)/3) := by
+  intro x
+  have m : ∀ i, sampleFolds x 3 i = if i = 0 then (a-8)/3 else -a/3 := by
+    intro i
+    have h : ∀ j : Sign, j = 0 ∨ j = 1 ∨ j = 2 := by decide
+    rcases h i with rfl | rfl | rfl <;>
+      norm_num [sampleFolds, Finset.sum_range_succ, x, fold,
+        show (0 : Sign) ≠ 2 by decide, show (2 : Sign) ≠ 0 by decide,
+        show (1 : Sign) ≠ 2 by decide, show (2 : Sign) ≠ 1 by decide]
+    ring
+  have h : ∀ i, i ≠ 0 → sampleFolds x 3 i ≤ 0 := by
+    intro i hi
+    rw [m, ite_eq_right hi]
+    linarith
+  rw [sampleMean, bary_clipped (sample_feasible _ _) h]
+  norm_num [m, show (2:Sign) ≠ 0 by decide]
+
+example :
+    let a := ray 0 7 (by norm_num)
+    let b := ray 1 4 (by norm_num)
+    let p := ray 2 4 (by norm_num)
+    ((a ⊕ₚ b) ⊕ₚ p) = U 2 ∧ a ⊕ₚ (b ⊕ₚ p) = a ∧
+      sampleRisk (fun j => if j = 0 then a else if j = 1 then b else p) 3 O = 27 := by
+  norm_num [sampleRisk, Finset.sum_range_succ, d, radius, U, plus,
+    show (0 : Sign) ≠ 2 by decide, show (1 : Sign) ≠ 2 by decide]
+
+-- Standardized variance, one hundred observations and error at least one half.
+open MeasureTheory ProbabilityTheory in
+example {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : ℕ → Ω → Point} (hx : finiteSecond μ (X 0))
+    (hi : Pairwise fun j k => IndepFun (X j) (X k) μ)
+    (hd : ∀ j, IdentDistrib (X j) (X 0) μ μ) (hv : varianceP μ (X 0) = 1) :
+    μ.real {ω | 1/2 ≤ d (empiricalMean X 100 ω) (meanP μ (X 0))} ≤ 1/25 := by
+  have h := empirical_chebyshev hx hi hd (n := 100) (t := 1/2) (by decide) (by norm_num)
+  norm_num [hv] at h
+  exact h
+
+-- The closing triangle has sides 7, 4, 4. Both oblique directions have
+-- squared length one, and the weighted sum vanishes in each coordinate.
+example :
+    let x : ℝ := -7/8
+    let y : ℝ := Real.sqrt 15 / 8
+    x^2 + y^2 = 1 ∧ x^2 + (-y)^2 = 1 ∧ 7 + 4*x + 4*x = 0 ∧ 4*y + 4*(-y) = 0 := by
+  dsimp
+  rw [neg_sq, div_pow (Real.sqrt 15), Real.sq_sqrt (by norm_num)]
+  norm_num
+
 example : meanP (unitLaw fun _ => 1/3) id = O ∧ varianceP (unitLaw fun _ => 1/3) id = 1 :=
   ⟨uniform_unit_mean,uniform_unit_variance⟩
 
