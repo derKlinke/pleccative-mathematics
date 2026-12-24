@@ -1,4 +1,9 @@
 \section{Length measure and integration}\label{sec:length}
+To measure the length of a subset of the tripod, measure the part on each open ray with an ordinary ruler and add the three real answers. A single point contributes zero length, so leaving out the junction is harmless. To integrate a function, use the same prescription with ordinary one-variable integrals.
+
+\paragraph{Reading the measure notation.}
+The Borel sets are the sets generated from open sets by complements and countable unions. The notation $\lambda|_{(0,\infty)}$ restricts ordinary length to the positive half-line. The pushforward $(B_i)_*$ tells us to measure a set on ray $i$ by looking at the real parameters that land in it.
+
 The closed balls of $\T$ are compact. Indeed, the closed ball of radius $R$ about $x$ is a closed subset of the union of the three images $B_i([0,R+\rho(x)])$. We equip $\T$ with its Borel $\sigma$-algebra. Let $\lambda$ denote Lebesgue measure on $\R$ and define
 \[
  \ell=\sum_{i\in C}(B_i)_*\bigl(\lambda|_{(0,\infty)}\bigr).
@@ -18,6 +23,8 @@ Write $x=[j,a]$, allowing any label when $a=0$. On ray $j$ the preimage of the o
 \end{proof}
 \lean{branch_distance_formula, ball_preimage, ray_ball, length_ball, length_ball_root}%
 
+For example, the open ball of radius two around $\uA3$ lies entirely on $\mathsf A$ and has length four. Increase the radius to five. The ball now covers eight units on $\mathsf A$ and two on each other ray, for a total of twelve. The extra term $(R-\rho(x))_+$ starts contributing precisely when the ball reaches beyond the junction.
+
 \subsection{Integration along rays}
 A Borel function $f:\T\to\R$ is integrable if and only if all three restrictions $f_i=f\circ B_i$ are integrable on $(0,\infty)$. In that case
 \[
@@ -31,6 +38,13 @@ Differentiation with respect to $R>0$ gives $3g(R)$. The integral of $\rho^n$ fo
 \lean{integrable_length_iff, length_integral, root_ball_restrict, length_integral_ball}%
 \lean{continuous_integrable_ball, radial_integral, radial_derivative, radial_moment}%
 
+For instance, $\rho^2$ is a \emph{radial} function, meaning that it depends only on the distance to $o$. Inside the unit ball its integral is
+\[
+ \int_{B(o,1)}\rho(x)^2\,d\ell(x)
+   =\int_0^1 t^2\,dt+\int_0^1 t^2\,dt+\int_0^1 t^2\,dt=1 .
+\]
+The same three contributions appear when we apply the fundamental theorem of calculus.
+
 If $f$ is continuous, each $f_i$ is differentiable on $(0,R)$ and the derivatives are integrable on $[0,R]$, the real fundamental theorem of calculus on the three edges gives
 \[
  \sum_i\int_0^R f_i'(t)\,dt=\sum_i f_i(R)-3f(o).
@@ -39,7 +53,10 @@ The factor three counts incident edges. The vertex itself still has zero length.
 \lean{star_FTC}%
 
 \subsection{Green's identity on a finite star}\label{sec:green}
-Fix $R>0$ and restrict each ray to $[0,R]$. Let $f=(f_i)$ and $g=(g_i)$ be real functions on the resulting star. We assume that their edge profiles have a common vertex value for each function, are twice differentiable on $[0,R]$ with one-sided endpoint derivatives, and have integrable first and second derivatives. Write
+
+Cut the three rays at a common distance $R>0$ from $o$. A function on this finite tripod is specified by three functions on $[0,R]$ that agree at zero. In linear algebra a symmetric matrix satisfies $\langle f,Ag\rangle=\langle Af,g\rangle$. Here functions take the place of vectors, the dot product becomes a sum of integrals, and the operator takes a negative second derivative on each edge. Integration by parts shows precisely what is needed at the endpoints to obtain the same symmetry.
+
+Let $f=(f_i)$ and $g=(g_i)$ be real functions on the resulting star. We assume that their edge profiles have a common vertex value for each function, are twice differentiable on $[0,R]$ with one-sided endpoint derivatives, and have integrable first and second derivatives. Write
 \[
  (f,g)_R=\sum_i\int_0^R f_i(t)g_i(t)\,dt,\qquad
  \mathcal D_R(f,g)=\sum_i\int_0^R f_i'(t)g_i'(t)\,dt,\qquad
@@ -68,6 +85,8 @@ Integrating $-f_i g_i''$ by parts on each interval gives endpoint contributions 
 
 \subsection{The eigenvalues of the finite tripod}\label{sec:star-spectrum}
 We now solve the classical boundary value problem above in the stated class of edge functions. This is the single-generation, three-edge case of the equilateral trees studied by Rozhenko \cite{rozhenko}, with zero potential. Multiplicity means the dimension over $\R$ of the space of solutions on the closed edges, including the zero function.
+
+The eigenvalue equation on each edge is now $-f_i''=\lambda f_i$. Think of each outer tip as fixed, so its displacement is zero. A standing wave can have the centre moving with all three edges in step, or have the centre fixed while the edges move with amplitudes summing to zero. Figure~\ref{fig:modes} shows an example of each. The proof shows that these two types account for all the possibilities.
 
 \begin{thm}[Dirichlet endpoints and a Kirchhoff junction]\label{thm:star-spectrum}
 For $R>0$ the eigenvalues of $L$ are precisely
@@ -101,3 +120,33 @@ A nonzero solution exists precisely when $\sin(2\omega R)=0$, since sine and cos
 
 For example, at $R=\pi/2$ the first two eigenvalues are $1$ and $4$. The common profile $\cos t$ is orthogonal to every profile $b_i\sin(2t)$ with $\sum_i b_i=0$ by Theorem~\ref{thm:green}.
 \lean{distinct_modes}%
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,x=4.55cm,y=1.36cm,font=\small]
+\foreach \shift in {0,1.58}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[ink!28,densely dotted] (0,1)--(1,1)--(1,-1)--(0,-1);
+\draw[ink,->] (-.04,0)--(1.14,0) node[right] {$t$};
+\draw[ink,->] (0,-1.14)--(0,1.27);
+\foreach \i in {1,-1}{\draw[ink] (-.014,\i)--(.014,\i) node[left=3pt] {$\i$};}
+\node[below left] at (0,0) {$0$};
+\node[anchor=north] at (1.04,-.05) {$\pi/2$};
+\end{scope}}
+\draw[sea,very thick,domain=0:1,samples=61] plot (\x,{cos(90*\x)});
+\node[sea,above] at (.5,.77) {$\cos t$};
+\node at (.5,-1.7) {$\lambda=1$ \enspace (all three edges)};
+\begin{scope}[shift={(1.58,0)}]
+\draw[sea,very thick,domain=0:1,samples=81] plot (\x,{sin(180*\x)});
+\draw[red,very thick,domain=0:1,samples=81] plot (\x,{-sin(180*\x)});
+\draw[ink,very thick,dashed] (0,0)--(1,0);
+\node[sea,above] at (.5,1) {$\sin(2t)$};
+\node[red,below] at (.5,-1) {$-\sin(2t)$};
+\node[ink,above] at (.5,0) {$0$};
+\node at (.5,-1.7) {$\lambda=4$ \enspace ($b=(1,-1,0)$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Two standing waves on edges of length $\pi/2$. The horizontal variable is distance from the centre. On the left the same curve describes all three edges. On the right the three profiles share the value zero at the centre and have slopes $2,-2,0$ there.}\label{fig:modes}
+\end{figure}
+
+The right-hand profiles in Figure~\ref{fig:modes} use one choice of $b$. A second independent choice is $(1,0,-1)$. Every balanced triple is a linear combination of these two, which makes the multiplicity two visible in ordinary vector coordinates.

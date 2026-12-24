@@ -1,5 +1,9 @@
 \section{Area on the product of two tripods}\label{sec:area}
-Let $m=\ell\otimes\ell$ be the product measure on $\T^2$. It assigns mass $9ab$ to $B(o,a)\times B(o,b)$ for $a,b\ge0$. Since $\ell$ is locally finite on a countable union of compact balls, it is $\sigma$-finite. For $m$-integrable $f:\T^2\to\R$, Fubini's theorem and the ray formula give
+An ordinary disc splits into four quarter-discs, one per choice of the two signs. A disc centred at $(o,o)$ in $\T^2$ splits into nine, one per pair of ray labels. The shared axes contribute no area, so we expect $9/4$ times the familiar Euclidean answer.
+
+The precise rule is to integrate in one radius at a time, just as in a double integral. The symbol $\otimes$ between measures below denotes the usual product measure. Each rectangle has area equal to the product of its two side lengths.
+
+Let $m=\ell\otimes\ell$ be the product measure on $\T^2$. It assigns mass $9ab$ to $B(o,a)\times B(o,b)$ for $a,b\ge0$. The balls of positive integer radii about $o$ cover the tripod and each has finite length. This is the $\sigma$-finiteness condition used in the following application of Fubini's theorem. For $m$-integrable $f:\T^2\to\R$, the ray formula gives
 \[
  \int_{\T^2} f\,dm
  =\sum_{i\in C}\int_0^\infty
@@ -7,6 +11,8 @@ Let $m=\ell\otimes\ell$ be the product measure on $\T^2$. It assigns mass $9ab$ 
 \]
 The coordinate axes have zero product measure. The inner integral formula is required only for almost every outer coordinate.
 \lean{box_area, tripod_fubini, quadrant_fubini}%
+
+For a slice of the unit disc at $x=\uA{3/5}$, the second radius must be smaller than $4/5$. The three possible second rays give total slice length $3\cdot4/5=12/5$. A slice of the unit circle at the same $x$ consists of only three points, one at each outer end of that slice. The distinction between these two slices is why the circle can have positive length yet zero area.
 
 \begin{thm}[Area and length]\label{thm:area}
 For $R\ge0$, let $\mathcal B_R=\{(x,y):\sqrt{\rho(x)^2+\rho(y)^2}<R\}$. Then
@@ -29,6 +35,8 @@ For $R>0$ the substitution $t=Ru$ reduces the last integral to $R^2$ times the a
 \lean{radius_level_null, circle_area_zero}%
 
 \subsection{Change of variables in radius coordinates}
+
+Return to Figure~\ref{fig:jacobian}. The two side vectors of the unit square map to the columns $(1,-1)$ and $(1,1)$ of $J$. They are perpendicular and both have length $\sqrt2$. The image area is $\sqrt2\cdot\sqrt2=2=|\det J|$. This is exactly the scale factor familiar from multivariable integration.
 Fix the labels and the real matrix $J$ of Theorem~\ref{thm:jac}. For a measurable subset $E\subseteq\Omega(J)$ and ordinary two-dimensional Lebesgue measure $\lambda_2$,
 \[
  \lambda_2(H_\sigma(E))=|\det J|\,\lambda_2(E).

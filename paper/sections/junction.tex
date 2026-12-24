@@ -1,9 +1,13 @@
 \section{Kirchhoff conditions on the tripod}\label{waves}
+Imagine three identical strings joined at one end. A displacement of the common end gives one value shared by all three strings. For small transverse displacements under equal tension, balancing the forces at a junction of negligible mass requires the three outward slopes to sum to zero. These are the two Kirchhoff conditions. They are modelling assumptions on a real function defined along the tripod. The entries of its amplitude vector, the matrix products below and the sums of slopes all use ordinary real arithmetic.
+
 Consider real-valued functions on a single tripod. Let $b:C\to\R$ assign an outward amplitude to each ray. The amplitudes form the real vector space $\R^C$. Define the flux functional and its kernel by
 \[
  J(b)=b_0+b_1+b_2,\qquad W=\ker J.
 \]
 A Kirchhoff junction requires a common value at the vertex and zero sum of outward derivatives. We impose these conditions in the sense of metric graph theory \cite{quantum}.
+
+On a single string the equation $u''=-u$ has solutions $a\cos t+b\sin t$. The coefficients are easy to interpret by evaluating at $t=0$. The value is $a$ and the slope is $b$. At a junction the three values must agree, but the slopes can differ. For instance $a=0$ and $b=(1,-1,0)$ give the profiles $\sin t,-\sin t,0$. The next formula writes all three profiles as one function of a tripod point.
 
 \begin{thm}[Solutions of the Helmholtz equation]
 For $a\in\R$ and $b\in W$, define
@@ -17,12 +21,25 @@ Continuity follows from the radius and fold maps. At $[j,t]$ the weighted sine s
 \end{proof}
 \lean{flux, balanced_iff, mode_cont, mode_ray, profile_deriv, harmonic, mode_derivative}%
 
+\Needspace{14\baselineskip}
 \subsection{The scattering matrix}
 Let $v$ be the incoming real amplitudes and $Sv$ the outgoing amplitudes. Specializing the standard Neumann--Kirchhoff vertex matrix \cite[Eq.~13]{quantum} to degree three gives
 \[
  (Sv)_i=\tfrac23J(v)-v_i,\qquad
  S=\frac13\begin{pmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{pmatrix}.
 \]
+\paragraph{Deriving the entries.}
+Write $w$ for the outgoing amplitudes. At the junction an incoming wave and an outgoing wave contribute their sum to the displacement. Their contributions to the outward derivative have opposite signs, since they travel in opposite directions. The matching equations for waves of the same nonzero frequency are therefore $v_i+w_i=c$ for a common $c$ and $\sum_i(w_i-v_i)=0$. Adding the first three equations gives $3c=2J(v)$. Thus $w_i=2J(v)/3-v_i$.
+
+For a unit wave arriving along ray zero,
+\[
+ S\begin{pmatrix}1\\0\\0\end{pmatrix}
+   =\begin{pmatrix}-1/3\\2/3\\2/3\end{pmatrix},
+ \qquad
+ \left(-\frac13\right)^2+\left(\frac23\right)^2+\left(\frac23\right)^2=1 .
+\]
+The reflected wave changes sign. Each of the other two rays receives the same amplitude. The sum of the squared amplitudes is conserved, as the following calculation shows for arbitrary input.
+
 \begin{prop}
 $S$ is linear, $S^2=I$, and $\sum_i(Sv)_i^2=\sum_i v_i^2$. The values $v_i+(Sv)_i$ agree for all three labels and $Sv-v\in W$.
 \end{prop}

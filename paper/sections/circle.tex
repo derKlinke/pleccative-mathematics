@@ -1,13 +1,19 @@
 \section{The unit circle and trigonometric coordinates}\label{sec:circle}
+On the real line only $-1$ and $1$ have distance one from zero. The familiar unit circle appears when we allow \emph{two} real coordinates. We follow the same construction using two tripod coordinates and the product distance $D$ from Section~\ref{sec:coordinates}.
+
 In a single tripod the unit sphere is $\{U_0,U_1,U_2\}$. Distinct unit points are distance two apart. The term \emph{unit circle} will denote the radius-one level set in the two-coordinate product,
 \[
  \mathcal S=\{(x,y)\in\T^2:\rho(x)^2+\rho(y)^2=1\},\qquad
  X_i=(U_i,o),\qquad Y_j=(o,U_j).
 \]
+Normalize the vector $(\uA3,\p4)$ of Section~\ref{sec:coordinates} by multiplying by $\uA{1/5}$. The result $(\uA{3/5},\p{4/5})$ lies on $\mathcal S$ because $(3/5)^2+(4/5)^2=1$. Within that quadrant we can use the usual angle $t=\arccos(3/5)$. The two ray labels tell us \emph{which} quadrant contains the point.
+
 For $Q=\pi/2$ and $0\le t\le Q$ let
 \[
  \gamma_{ij}(t)=\big(B_i(\cos t),B_j(\sin t)\big).
 \]
+At one end of the arc the second radius is zero, so we forget $j$. At the other end the first radius is zero, so we forget $i$. This joins every $X_i$ to every $Y_j$ once. A graph with two groups of three vertices and all nine connections between the groups is called the \emph{complete bipartite graph} $K_{3,3}$. Its geometric realization includes every point along each edge. The quotient in the proof is the space obtained by gluing the matching ends of the nine intervals together.
+
 \begin{thm}[Nine quarter-circles]\label{thm:unit-graph}
 The nine continuous arcs $\gamma_{ij}$ cover $\mathcal S$. Each joins $X_i$ to $Y_j$. An interior point determines both labels and its parameter uniquely. With the product topology, $\mathcal S$ is homeomorphic to the geometric realization of the complete bipartite graph $K_{3,3}$.
 \end{thm}
@@ -27,18 +33,22 @@ Form the disjoint union of nine copies of $[0,Q]$ indexed by $(i,j)$. Identify t
 \draw[->,ink] (0,0)--(3,0) node[right] {$\rho(x)$};
 \draw[->,ink] (0,0)--(0,3) node[above] {$\rho(y)$};
 \draw[sea,very thick] (2.4,0) arc (0:90:2.4);
-\draw[dashed] (0,1.44)--(1.92,1.44)--(1.92,0);
-\draw (0,0)--(1.92,1.44);
-\fill[red] (1.92,1.44) circle(2pt);
-\node[right] at (1.98,1.48) {$\gamma_{ij}(t)$};
-\node[below] at (2.4,0) {$X_i$}; \node[left] at (0,2.4) {$Y_j$};
-\node at (1.35,-.8) {\small One branch pair};
+\draw[dashed] (0,1.92)--(1.44,1.92)--(1.44,0);
+\draw (0,0)--(1.44,1.92);
+\fill[red] (1.44,1.92) circle(2.3pt);
+\node[right] at (1.67,2.1) {$\gamma_{02}(t)$};
+\node[below] at (1.44,0) {\small $3/5$};
+\node[left] at (0,1.92) {\small $4/5$};
+\node[below] at (2.4,0) {$X_0$}; \node[left] at (0,2.4) {$Y_2$};
+\node at (1.35,-1.12) {\small One branch pair};
 \end{scope}
 \begin{scope}[xshift=3.6cm,yshift=1.35cm]
 \foreach \i in {0,1,2}{
 \coordinate (x\i) at ({90+120*\i}:1.57);
 \coordinate (y\i) at ({150+120*\i}:1.57);}
 \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[ink!50] (x\i)--(y\j);}}
+
+\draw[sea,very thick] (x0)--(y2);
 \foreach \i in {0,1,2}{
 \fill[sea] (x\i) circle(2.5pt);\fill[red] (y\i) circle(2.5pt);
 \node[sea] at ({90+120*\i}:1.95) {$X_{\i}$};
@@ -47,11 +57,11 @@ Form the disjoint union of nine copies of $[0,Q]$ indexed by $(i,j)$. Identify t
 \end{scope}
 \end{tikzpicture}
 
-\caption{A unit arc in radius coordinates and the incidence graph of the unit circle. Unmarked crossings in the graph are not vertices.}\label{fig:circle}
+\caption{The point $(\uA{3/5},\p{4/5})$ lies on the highlighted arc from $X_0$ to $Y_2$. The diagram on the right shows which arcs meet. Only the six marked endpoints are vertices.}\label{fig:circle}
 \end{figure}
 
 \paragraph{Metric and length.} For two points of one arc the squared product distance is
-$(\cos t-\cos u)^2+(\sin t-\sin u)^2=2-2\cos(t-u)$ by the cosine difference identity. This is a chord calculation. Travel along the arc is measured by integrating its speed.
+$(\cos t-\cos u)^2+(\sin t-\sin u)^2=2-2\cos(t-u)$ by the cosine difference identity. This is the squared \emph{chord distance}, measured in the surrounding product. Between $X_i$ and $Y_j$ it gives a distance of $\sqrt2$. Staying on the arc requires travelling farther, as we see by integrating the speed.
 \lean{chart_distance}%
 
 Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean speed is $\sqrt{(-\sin t)^2+\cos^2t}=1$. The integral of this speed over $[0,Q]$ gives $Q$. Both $\int_0^Q\sin t\,dt$ and $\int_0^Q\cos t\,dt$ equal one. In particular the sum of the nine edge lengths, counting each edge once, is $9\pi/2$. The parameter at the midpoint of each arc is $Q/2=\pi/4$. By Corollary~\ref{cor:pi} this is exactly the zero radius selected by alternating switches and retentions. Thus both constructions recover the ordinary real constant $\pi$.
@@ -59,6 +69,8 @@ Inside each radius chart the derivatives are $-\sin t,\cos t$. The Euclidean spe
 
 \subsection{Chord isometries}\label{sec:symmetry}
 Write $\chi(z,w)=D(z,w)^2$ for the squared product distance restricted to $\mathcal S$. In this subsection an isometry is a bijection of $\mathcal S$ preserving this distance. A choice of path along the unit circle raises the question of whether its motion extends to an isometry of the whole circle.
+
+On an ordinary circle a rotation can take any point to any other point. Here three arcs meet at a vertex, but only two directions of travel are available inside an edge. We expect the vertices to be distinguished. The proof detects them using distances alone. Once their images are fixed, the distances to them determine the image of every other point.
 
 \begin{thm}[Symmetries of the unit circle]\label{thm:circle-symmetry}
 Every isometry is given by independent permutations of the ray labels in the two coordinates, followed by a possible exchange of the coordinates. There are exactly $2(3!)^2=72$ isometries. If $h_t$ is a family of isometries indexed by a connected space and $t\mapsto h_t(z)$ is continuous for every $z$, the family is constant.
@@ -85,6 +97,13 @@ Consequently every isometry permutes the six vertices, preserving or exchanging 
 
 \subsection{Periodic coordinates along closed paths}
 Theorem~\ref{thm:circle-symmetry} rules out a nonconstant continuous family of rotations by chord isometries. Trigonometric coordinates can still be defined along a path by specifying which edges it traverses.
+\paragraph{What happens after a quarter turn?}
+Leave $X_0$ along the edge to $Y_0$, arriving at time $\pi/2$. To continue without retracing this edge we may head towards $X_1$ or $X_2$. Another $\pi/4$ units of time puts us halfway along the chosen edge. With $c=\sqrt2/2$, the two possible positions at time $3\pi/4$ are
+\[
+  (\uB c,\uA c)\quad\text{and}\quad(\p c,\uA c).
+\]
+The radii agree, but the first coordinates lie on different rays. Specifying the route resolves this ambiguity.
+
 A route is a continuous map $r:[0,L]\to\mathcal S$ with $L>0$ and specified endpoints. Reversal and concatenation at equal endpoints preserve continuity. For a closed route, the coordinate functions of its periodic extension are denoted by
 \[
  (\operatorname{Cos}_r(t),\operatorname{Sin}_r(t))=r(t\bmod L).
@@ -127,3 +146,5 @@ Matching values at times $0,L$ give a continuous map on $\R/L\Z$. Composing with
 \lean{Route.join, Route.reverse, Route.wave_cont, Route.wave_period, Route.trig}%
 \lean{four_period, six_period, six_at_two_pi, six_not_two_pi}%
 The stated periods are return times of the indicated parametrizations. A choice of route specifies a continuation at each vertex of degree three.
+
+The four-edge example stays on two rays in each coordinate. If we fold each coordinate at $\mathsf A$, the route in Figure~\ref{fig:routes} on the left becomes the usual counterclockwise traversal of the real unit circle. Its period is the familiar $2\pi$. The six-edge example visits all three rays in each coordinate. At time $2\pi$ it reaches $X_2$, so its first coordinate is $\p1$.

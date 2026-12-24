@@ -135,6 +135,56 @@ example : detR paradoxA = 0 ∧
 
 example : ¬ DifferentiableAt ℝ (actionR shear ![0,1]) ![1,1] := shear_cusp
 
+-- Section 9. Normalize (A₃,P₄) to put it on the arc X₀Y₂.
+open Real in
+example : arc 0 2 (arccos (3/5)) =
+    (ray 0 (3/5) (by norm_num), ray 2 (4/5) (by norm_num)) := by
+  unfold arc
+  rw [cos_arccos (by norm_num) (by norm_num), sin_arccos,
+    show 1 - (3/5 : ℝ)^2 = (4/5)^2 by norm_num,
+    sqrt_sq (by norm_num : (0:ℝ) ≤ 4/5), branch_pos _ (by norm_num), branch_pos _ (by norm_num)]
+
+-- At time 3π/4 the first coordinate depends on which way we left Y₀.
+open Real in
+example (j : Sign) :
+    (via 0 0 j).f (3*π/4) = (branch j (√2/2),branch 0 (√2/2)) := by
+  have h : ¬ 3*π/4 ≤ Q := by unfold Q; linarith [pi_pos]
+  simp only [via, Route.join, Route.reverse, forward, ite_eq_right h,
+    show Q - (3*π/4 - Q) = π/4 by unfold Q; ring, arc, cos_pi_div_four, sin_pi_div_four]
+
+-- Section 10. A single incoming pulse has total intensity one.
+example :
+    let v : Amplitude := fun i => if i = 0 then 1 else 0
+    scatter v 0 = -1/3 ∧ scatter v 1 = 2/3 ∧ scatter v 2 = 2/3 ∧
+      intensity (scatter v) = 1 := by
+  norm_num [scatter_formula, total, intensity, show (2:Sign) ≠ 0 by decide]
+
+-- Section 11. The ball starts on A, then reaches both other rays.
+open MeasureTheory in
+example :
+    let x := ray 0 3 (by norm_num)
+    lengthMeasure.real (Metric.ball x 2) = 4 ∧ lengthMeasure.real (Metric.ball x 5) = 12 := by
+  simp only [Measure.real, length_ball _ (by norm_num : (0:ℝ) ≤ 2),
+    length_ball _ (by norm_num : (0:ℝ) ≤ 5), radius]
+  norm_num
+
+-- Section 12. The Jacobian pictured in Section 6 doubles the area of E.
+open MeasureTheory in
+example :
+    let E : Set RPair := Set.Icc ![1,3] ![2,4]
+    volume E = 1 ∧ volume (actionR paradoxA ![0,0] '' E) = 2 := by
+  intro E
+  have h : E ⊆ cell (jacBlock paradoxA ![0,0] ![0,0]) := by
+    intro r hr
+    have bounds := And.intro (And.intro (hr.1 0) (hr.1 1)) (And.intro (hr.2 0) (hr.2 1))
+    norm_num at bounds
+    rw [paradox_block]
+    constructor <;> intro i <;> fin_cases i <;> simp [asLinear_mul] <;> linarith
+  have e : volume E = 1 := by
+    norm_num [E, Real.volume_Icc_pi, Fin.prod_univ_two]
+  rw [cell_image_volume _ _ _ h, paradox_block, e]
+  norm_num [Matrix.det_fin_two]
+
 open MeasureTheory in
 example : (∫ x in Metric.ball O 1, radius x ^ 2 ∂lengthMeasure) = 1 := by
   rw [radial_moment 2 zero_le_one]
